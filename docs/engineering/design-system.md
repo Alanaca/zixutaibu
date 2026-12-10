@@ -1,6 +1,6 @@
 # 设计系统与 UI 组件规范
 
-本文定义太卜的视觉语言、组件边界和交互验收标准。目标是让不同页面像同一个产品，而不是让每个页面各自实现一套按钮、菜单和弹窗。
+本文定义知卜的视觉语言、组件边界和交互验收标准。目标是让不同页面像同一个产品，而不是让每个页面各自实现一套按钮、菜单和弹窗。
 
 基础组件的逐件规格、ASCII 线框和迁移映射见 [基础组件设计](components.md)。
 
@@ -10,9 +10,9 @@
 2. **语义先于字面值**：颜色、尺寸、动效先表达页面、表面、文字、危险、选中、五行等语义，再映射到具体数值。
 3. **交互一致先于局部巧思**：相同动作使用相同控件和键盘行为；特殊交互必须证明公共组件无法表达。
 4. **可访问性属于完成定义**：鼠标可用不等于完成，键盘、焦点、缩放、读屏语义和减少动画同属验收范围。
-5. **保留产品识别度**：shadcn 是源码与组合工具，不是太卜的新视觉主题。现有 claude.ai 对齐规格、五行配色和盘面布局不因组件替换而漂移。
+5. **保留产品识别度**：shadcn 是源码与组合工具，不是知卜的新视觉主题。现有 claude.ai 对齐规格、五行配色和盘面布局不因组件替换而漂移。
 
-## 2. 技术决策：shadcn + Base UI + 太卜令牌
+## 2. 技术决策：shadcn + Base UI + 知卜令牌
 
 ### 2.1 目标架构
 
@@ -20,7 +20,7 @@ UI 基础层采用：
 
 - **shadcn registry**：分发可审查、可修改的组件源码和组合模式；组件进入仓库后由项目维护。
 - **Base UI**：承担 Select、Menu、Popover、Tooltip、Dialog 等复杂组件的无样式行为与可访问性基础。
-- **Tailwind v4 + 太卜 CSS 变量**：负责全部视觉，不引入第二套主题。
+- **Tailwind v4 + 知卜 CSS 变量**：负责全部视觉，不引入第二套主题。
 - **Lucide**：继续作为通用界面图标来源；品牌和专业盘面的定制图形按各自规范维护。
 
 Base UI 的当前包名与 API 以实施时官方文档为准。React Aria Components 可作为复杂日期、国际化日历等场景的备选，但同一类基础组件不得同时引入 Radix、Base UI、React Aria 三套实现。
@@ -28,8 +28,8 @@ Base UI 的当前包名与 API 以实施时官方文档为准。React Aria Compo
 ### 2.2 明确禁止的接入方式
 
 - 禁止导入 shadcn 默认全局主题、`shadcn/tailwind.css` 或整套预设覆盖 `globals.css`。
-- 禁止把 shadcn 的 `--primary`、`--accent` 含义直接套到项目。太卜当前 `primary` 用于主文字、`accent` 用于品牌强调，语义不同。
-- 禁止 CLI 未审查就覆盖已有组件、样式或配置。生成文件必须逐个检查并改为太卜令牌。
+- 禁止把 shadcn 的 `--primary`、`--accent` 含义直接套到项目。知卜当前 `primary` 用于主文字、`accent` 用于品牌强调，语义不同。
+- 禁止 CLI 未审查就覆盖已有组件、样式或配置。生成文件必须逐个检查并改为知卜令牌。
 - 禁止业务页面直接依赖 Base UI/shadcn 内部结构；业务代码只依赖项目共享组件的稳定接口。
 - 禁止为了“使用组件库”把领域命盘、星曜宫格、塔罗牌阵拆成无意义的通用零件。
 
@@ -39,7 +39,7 @@ Base UI 的当前包名与 API 以实施时官方文档为准。React Aria Compo
 
 目标迁移完成的标准不是“目录里出现 shadcn 文件”，而是：公共交互契约一致、业务调用完成迁移、旧实现和死样式删除、回归验证通过。
 
-现状：`src/components/ui` 的组件是按太卜令牌在 Base UI 上实现的，没有原样保留 registry 皮肤。`components.json` 的 `tailwind.css` 指向 `src/app/globals.css` 且 `cssVariables: true`，`shadcn add` 可能往 `globals.css` 写入 shadcn 默认变量（`--primary` 等）；每次 add 后都要审查并回退这类改动，只保留组件源码。
+现状：`src/components/ui` 的组件是按知卜令牌在 Base UI 上实现的，没有原样保留 registry 皮肤。`components.json` 的 `tailwind.css` 指向 `src/app/globals.css` 且 `cssVariables: true`，`shadcn add` 可能往 `globals.css` 写入 shadcn 默认变量（`--primary` 等）；每次 add 后都要审查并回退这类改动，只保留组件源码。
 
 ## 3. 设计令牌
 

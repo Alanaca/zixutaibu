@@ -40,6 +40,6 @@ export function createGuardedAgentModels(model: Model<Api>, stream: PiStreamFn, 
         return output;
     };
     const models = createModels();
-    models.setProvider(createProvider({ id: 'taibu', name: '太卜', models: [...entries.values()].map(entry => entry.model), auth: { apiKey: { name: '服务端模型配置', resolve: async () => ({ auth: {} }) } }, api: { stream: guarded, streamSimple: guarded } }));
+    models.setProvider(createProvider({ id: 'taibu', name: '知卜', models: [...entries.values()].map(entry => entry.model), auth: { apiKey: { name: '服务端模型配置', resolve: async () => ({ auth: {} }) } }, api: { stream: guarded, streamSimple: guarded } }));
     return models;
 }

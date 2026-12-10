@@ -71,7 +71,7 @@ export function SharedConversationView({ share, token }: { share: PublicConversa
         <div className="min-h-screen bg-background text-foreground">
             <header className="sticky top-0 z-10 border-b border-border bg-background/90 backdrop-blur">
                 <div className="mx-auto flex h-14 max-w-3xl items-center justify-between gap-3 px-4">
-                    <Link href="/" className="text-sm font-medium text-foreground">太卜 · 分享的对话</Link>
+                    <Link href="/" className="text-sm font-medium text-foreground">知卜 · 分享的对话</Link>
                     <Link href="/chat" className="rounded-lg border border-border px-3 py-1.5 text-sm text-foreground hover:bg-background-secondary">开始你的对话</Link>
                 </div>
             </header>
@@ -87,7 +87,7 @@ export function SharedConversationView({ share, token }: { share: PublicConversa
                     </li>)}
                 </ol>
                 <footer className="mt-10 border-t border-border pt-6 text-center text-sm text-foreground-secondary">
-                    由 <Link href="/" className="text-foreground underline-offset-2 hover:underline">太卜</Link> 生成 · 分享者可随时删除此链接
+                    由 <Link href="/" className="text-foreground underline-offset-2 hover:underline">知卜</Link> 生成 · 分享者可随时删除此链接
                 </footer>
             </article>
         </div>

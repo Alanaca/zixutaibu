@@ -66,7 +66,7 @@ test('an active link renders the read-only snapshot without any controls', async
     }]);
     const element = await SharedConversationPage(params('V'.repeat(43))) as ReactElement;
     const html = renderToStaticMarkup(element);
-    for (const text of ['太卜 · 分享的对话', '流年咨询', '今年运势如何？', '资料.txt', '八字命盘', '整体平稳', '公开资料', '排八字 · 命盘依据', '分享于 2026年10月19日']) assert.ok(html.includes(text), text);
+    for (const text of ['知卜 · 分享的对话', '流年咨询', '今年运势如何？', '资料.txt', '八字命盘', '整体平稳', '公开资料', '排八字 · 命盘依据', '分享于 2026年10月19日']) assert.ok(html.includes(text), text);
     assert.equal(html.includes('不应出现的系统提示'), false);
     assert.match(html, /rel="noopener noreferrer nofollow"/);
     assert.doesNotMatch(html, /<textarea|<form|contenteditable/);

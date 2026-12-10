@@ -60,7 +60,7 @@ function DailyPageContent() {
     const { user, loading: sessionLoading } = useSessionSafe();
     const { setMenuItems, clearMenuItems } = useHeaderMenu();
     const baziFeatureEnabled = !featureToggleLoading && isFeatureEnabled('bazi');
-    // 与 AIFeatureGate 一致的 fail-closed 判断：开关未加载或关闭时不显示问太卜入口
+    // 与 AIFeatureGate 一致的 fail-closed 判断：开关未加载或关闭时不显示问知卜入口
     const aiEnabled = featureTogglesLoaded && isFeatureEnabled('chat');
     const dateParam = searchParams.get('date');
     const [dateSelection, setDateSelection] = useState(() => ({ param: dateParam, date: parseDateParam(dateParam) }));
@@ -161,7 +161,7 @@ function DailyPageContent() {
         [baziChart, fortune],
     );
 
-    /** 问太卜：带上当天黄历（以及有命盘时的当日运势）进入 AI 对话。 */
+    /** 问知卜：带上当天黄历（以及有命盘时的当日运势）进入 AI 对话。 */
     const handleAsk = useCallback(() => {
         if (!user) { openAuthModal(); return; }
         const dateKey = toLocalDateKey(selectedDate);

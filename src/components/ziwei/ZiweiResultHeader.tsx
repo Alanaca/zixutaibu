@@ -1,5 +1,5 @@
 /**
- * 紫微结果页标题区：标题 + 摘要、命盘视图切换（本命 / 运限 / 飞星）、更多操作与「问太卜」。
+ * 紫微结果页标题区：标题 + 摘要、命盘视图切换（本命 / 运限 / 飞星）、更多操作与「问知卜」。
  *
  * 'use client'：视图切换的方向键导航与「更多」浮层需要 ref 与本地状态。
  */
@@ -35,7 +35,7 @@ interface ZiweiResultHeaderProps {
     status?: ReactNode;
     mode: ZiweiChartMode;
     onModeChange: (mode: ZiweiChartMode) => void;
-    /** 带上当前命盘进入 AI 对话；缺省时跳转 AI 对话「问太卜」。 */
+    /** 带上当前命盘进入 AI 对话；缺省时跳转 AI 对话「问知卜」。 */
     onAsk?: () => void;
     /** 桌面端「更多」菜单项；移动端同一组操作由顶栏三点菜单承载。 */
     actions: HeaderMenuItem[];
@@ -116,14 +116,14 @@ export function ZiweiResultHeader({ title, summary, desktopSuffix, status, mode,
                             <Button unstyled type="button" onClick={onAsk}
                                 className="inline-flex h-8 items-center rounded-md bg-accent px-3.5 text-sm font-medium text-on-accent transition-colors hover:bg-accent-hover"
                             >
-                                问太卜
+                                问知卜
                             </Button>
                         ) : (
                             <Link
                                 href={ASK_TAIBU_HREF}
                                 className="inline-flex h-8 items-center rounded-md bg-accent px-3.5 text-sm font-medium text-on-accent transition-colors hover:bg-accent-hover"
                             >
-                                问太卜
+                                问知卜
                             </Link>
                         )}
                     </AIFeatureGate>

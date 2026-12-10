@@ -39,7 +39,7 @@ import {
 
 const PILLAR_LABELS = ['年', '月', '日', '时'] as const;
 const MENU_ICON_CLASS = 'h-4 w-4';
-const ASK_LABEL = '问太卜';
+const ASK_LABEL = '问知卜';
 
 function pad2(value: number): string {
     return Number.isFinite(value) ? String(value).padStart(2, '0') : '--';
@@ -119,7 +119,7 @@ export default function QimenResultPage() {
     );
     const { isAdmin, jsonCopied, copyJson } = useAdminJsonCopy(canonicalResult);
 
-    /** 保存起局记录（进入页面时自动保存、手动保存与「问太卜」共用），返回记录 ID。 */
+    /** 保存起局记录（进入页面时自动保存、手动保存与「问知卜」共用），返回记录 ID。 */
     const saveChartRecord = useCallback(async (record: QimenSessionData): Promise<string | undefined> => {
         if (!userId || record.recordOwnerId !== userId) return undefined;
         const isCurrent = captureIdentity();
@@ -226,7 +226,7 @@ export default function QimenResultPage() {
         setShowCopyModal(false);
     };
 
-    /** 「问太卜」：未保存时先落库，再带上排盘进入 AI 对话。 */
+    /** 「问知卜」：未保存时先落库，再带上排盘进入 AI 对话。 */
     const handleAskTaibu = async () => {
         if (!result) return;
         const question = result.question?.trim();

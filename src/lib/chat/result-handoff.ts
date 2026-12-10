@@ -50,7 +50,7 @@ export function takeChatHandoff(): ChatHandoffPayload | null {
   }
 }
 
-/** 同一结果页的写入只跑一次：「问太卜」可复用自动保存或手动保存中正在进行的写入。 */
+/** 同一结果页的写入只跑一次：「问知卜」可复用自动保存或手动保存中正在进行的写入。 */
 export function createSaveOnce() {
   let inFlight: Promise<unknown> | null = null;
   return <T>(task: () => Promise<T>): Promise<T> => {
@@ -77,7 +77,7 @@ export function openChatWithResult(
   router.push('/chat');
 }
 
-/** 问太卜的文案：有问题沿用「我问的是…」；没问题先看盘再问所问；卦象没带上时只说明原因。 */
+/** 问知卜的文案：有问题沿用「我问的是…」；没问题先看盘再问所问；卦象没带上时只说明原因。 */
 export function buildAskTaibuText(input: {
   question?: string | null;
   /** 有问题时的后半句，保持各页原有文案。 */

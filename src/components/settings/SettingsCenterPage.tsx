@@ -261,7 +261,7 @@ export function SettingsCenterPage({ children }: { children: React.ReactNode }) 
     <aside id="settings-navigation" className={`settings-sidebar${mobileNavigation ? ' is-open' : ''}`}>
       <div className="settings-sidebar-head">
         <h1 id="settings-center-heading" className="settings-sidebar-title">设置</h1>
-        <Link href="/bazi" className="settings-back" aria-label="返回太卜"><ArrowLeft size={16} /><span>返回太卜</span></Link>
+        <Link href="/bazi" className="settings-back" aria-label="返回知卜"><ArrowLeft size={16} /><span>返回知卜</span></Link>
       </div>
       <nav aria-label="设置分类" className="settings-sidebar-nav">
         {(['account', 'extensions', 'management'] as const).map(group => {

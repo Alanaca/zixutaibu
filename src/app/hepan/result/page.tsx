@@ -86,7 +86,7 @@ export default function HepanResultPage() {
     // 从 result 中提取 chartId（在 early return 之前）
     const chartId = result ? (result as unknown as { chartId?: string }).chartId : undefined;
 
-    /** 问太卜：带上已保存的合盘进入 AI 对话。 */
+    /** 问知卜：带上已保存的合盘进入 AI 对话。 */
     const handleAsk = () => {
         if (!result) return;
         openChatWithResult(router, {
@@ -208,14 +208,14 @@ export default function HepanResultPage() {
                             <Sparkles className="h-[18px] w-[18px] text-clay" />
                             合盘解读
                         </h2>
-                        <p className="text-sm text-foreground-secondary">带上两人的合盘进入 AI 对话，由太卜在对话里展开分析。</p>
+                        <p className="text-sm text-foreground-secondary">带上两人的合盘进入 AI 对话，由知卜在对话里展开分析。</p>
                     </div>
                     <Button unstyled
                         type="button"
                         onClick={handleAsk}
                         className="h-11 rounded-xl bg-accent px-6 text-sm font-medium text-on-accent transition-colors hover:bg-accent-hover"
                     >
-                        问太卜
+                        问知卜
                     </Button>
                 </section>
 

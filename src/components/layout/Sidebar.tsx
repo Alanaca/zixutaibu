@@ -90,9 +90,9 @@ function useSidebarWidth() {
 
 function Brand() {
     return (
-        <Link href="/" aria-label="太卜首页" className="flex items-center gap-2 min-w-0">
-            <BrandMark className="h-[26px] w-[26px] flex-shrink-0 text-foreground" />
-            <span className="font-brand text-[21px] font-medium text-foreground whitespace-nowrap">太卜</span>
+        <Link href="/" aria-label="知卜首页" className="flex items-center gap-2 min-w-0">
+            <BrandMark className="h-[38px] w-[54px] flex-shrink-0 text-foreground" />
+            <span className="font-brand text-[21px] font-medium text-foreground whitespace-nowrap">知卜</span>
         </Link>
     );
 }

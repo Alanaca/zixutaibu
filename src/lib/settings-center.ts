@@ -76,7 +76,7 @@ const SETTINGS_CENTER_TAB_META: Record<SettingsCenterTab, Omit<SettingsCenterTab
   'knowledge-base': { id: 'knowledge-base', label: '知识库', group: 'extensions', description: '把命盘、解读和资料归档到知识库，AI 对话时可以检索引用。' },
   skills: { id: 'skills', label: '技能', group: 'extensions', beta: true, description: '添加自己的 Agent 技能，在相关任务中自动加载，或用 /skill:名称 调用。' },
   connectors: { id: 'connectors', label: '连接器', group: 'extensions', beta: true, description: '接入自己的 MCP 服务，让 Agent 在联网任务中调用它们的工具。' },
-  'mcp-service': { id: 'mcp-service', label: 'Taibu MCP', group: 'extensions', description: '在支持 MCP 的客户端里直接调用太卜的排盘工具。' },
+  'mcp-service': { id: 'mcp-service', label: 'Zhibu MCP', group: 'extensions', description: '在支持 MCP 的客户端里直接调用知卜的排盘工具。' },
   'admin-announcements': { id: 'admin-announcements', label: '公告', group: 'management', description: '发布和编辑站内公告，支持 Markdown，保存后立即生效。' },
   'admin-features': { id: 'admin-features', label: '功能开关', group: 'management', description: '按模块关闭入口与接口，关闭后前后端同时失效。' },
   'admin-billing': { id: 'admin-billing', label: '计费', group: 'management', description: '管理用户余额、套餐、兑换码、订单与充值设置。' },

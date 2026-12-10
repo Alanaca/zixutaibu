@@ -301,7 +301,7 @@ function BaziResultContent() {
         if (!activeLiuYue) setSelectedLiuRiDate('');
     }
 
-    /** 落库（不带提示）：「保存」与「问太卜」共用，返回记录 ID。 */
+    /** 落库（不带提示）：「保存」与「问知卜」共用，返回记录 ID。 */
     const persistChart = async (): Promise<string | null> => {
         if (!baziOutput || isUnknownTime || !userId) return null;
         const payload = {
@@ -363,7 +363,7 @@ function BaziResultContent() {
         if (navigator.share) {
             try {
                 await navigator.share({
-                    title: `${formData.name}的八字命盘 - 太卜`,
+                    title: `${formData.name}的八字命盘 - 知卜`,
                     text: `查看${formData.name}的八字命盘分析`,
                     url,
                 });
@@ -556,7 +556,7 @@ function BaziResultContent() {
 
     const dayMasterDescription = getDayMasterDescription(canonicalBazi.基本信息.日主 as Parameters<typeof getDayMasterDescription>[0]);
 
-    /** 问太卜：未保存时先落库，再带上命盘进入 AI 对话。 */
+    /** 问知卜：未保存时先落库，再带上命盘进入 AI 对话。 */
     const handleAsk = async () => {
         const name = formData.name?.trim() || '未命名';
         const birth = formatDateParts(formData.birthYear, formData.birthMonth, formData.birthDay);
@@ -590,7 +590,7 @@ function BaziResultContent() {
                     onCopy={handleCopy}
                     onCopyJson={() => { void copyJson(); }}
                     onShare={handleShare}
-                    ask={{ label: '问太卜', onClick: handleAsk }}
+                    ask={{ label: '问知卜', onClick: handleAsk }}
                 >
                     <ProfileSummaryCard
                         meta={baziMeta}
@@ -648,7 +648,7 @@ function BaziResultContent() {
                     saveDisabled={isUnknownTime}
                     saveLabel={isUnknownTime ? '需时辰' : '保存'}
                     onSave={handleSave}
-                    ask={{ label: '问太卜', onClick: handleAsk }}
+                    ask={{ label: '问知卜', onClick: handleAsk }}
                 />
             </div>
 

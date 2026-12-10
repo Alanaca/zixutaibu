@@ -11,7 +11,7 @@ export interface ResultSaveControl {
 }
 
 export interface ResultAskControl {
-    /** 结果页统一的「问太卜」。 */
+    /** 结果页统一的「问知卜」。 */
     label: string;
     onClick: () => void;
     disabled?: boolean;
@@ -27,8 +27,8 @@ interface ResultHeaderActionsProps {
 }
 
 /**
- * 结果页标题区右侧（桌面端）：更多 · 保存 ·（可选）问太卜。
- * 移动端对应的保存与问太卜在底部操作栏（ResultMobileActions）。
+ * 结果页标题区右侧（桌面端）：更多 · 保存 ·（可选）问知卜。
+ * 移动端对应的保存与问知卜在底部操作栏（ResultMobileActions）。
  */
 export function ResultHeaderActions({ actions, actionsLabel, save, ask }: ResultHeaderActionsProps) {
     return (

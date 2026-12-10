@@ -44,7 +44,7 @@ import type { ChartTextDetailLevel } from '@/lib/divination/detail-level';
 import { saveDivinationAction } from '@/lib/divination/save-client';
 
 const MENU_ICON_CLASS = 'h-4 w-4';
-const ASK_LABEL = '问太卜';
+const ASK_LABEL = '问知卜';
 const NUMEROLOGY_SLOTS = [
     { key: 'personalityCard', label: '人格牌' },
     { key: 'soulCard', label: '灵魂牌' },
@@ -210,7 +210,7 @@ function TarotResultContent() {
     const saved = resultOwnerId === userId && Boolean(readingId);
     const saveOnce = useMemo(() => createSaveOnce(), []);
 
-    /** 落库（不带提示）：「保存」与「问太卜」共用，返回记录 ID。 */
+    /** 落库（不带提示）：「保存」与「问知卜」共用，返回记录 ID。 */
     const persistReading = useCallback(async (): Promise<string | null> => {
         if (!selectedSpread || drawnCards.length === 0 || sessionLoading) return null;
         if (readingId) return readingId;
@@ -268,7 +268,7 @@ function TarotResultContent() {
     // 移动端顶栏标题为牌阵名，桌面端由页内标题承担
     useHeaderTitle(selectedSpread?.name ?? null);
 
-    /** 「问太卜」：先把牌面全部翻开；未保存时先落库，再带上牌阵进入 AI 对话。 */
+    /** 「问知卜」：先把牌面全部翻开；未保存时先落库，再带上牌阵进入 AI 对话。 */
     const handleAskTaibu = async () => {
         if (drawnCards.length === 0) return;
         setRevealedCards(drawnCards.map((_, i) => i));
@@ -364,10 +364,10 @@ function TarotResultContent() {
                 <TarotMeaningList entries={revealedMeaningEntries} className="lg:hidden" />
 
                 {/* 解读入口：页内不再生成解读，统一进入 AI 对话 */}
-                <section aria-label="太卜解读" className="flex scroll-mt-24 flex-wrap items-center gap-x-5 gap-y-3 rounded-2xl border-[0.5px] border-border bg-sidebar px-4 py-4 lg:px-[22px] lg:py-[18px]">
+                <section aria-label="知卜解读" className="flex scroll-mt-24 flex-wrap items-center gap-x-5 gap-y-3 rounded-2xl border-[0.5px] border-border bg-sidebar px-4 py-4 lg:px-[22px] lg:py-[18px]">
                     <div className="flex min-w-0 flex-[1_1_320px] flex-col gap-1">
-                        <h2 className="font-display text-[17px] font-normal">让太卜结合牌阵解读</h2>
-                        <p className="text-sm text-foreground-secondary">带上牌阵进入 AI 对话；如果还没说明所问，太卜会先看牌阵再询问你。</p>
+                        <h2 className="font-display text-[17px] font-normal">让知卜结合牌阵解读</h2>
+                        <p className="text-sm text-foreground-secondary">带上牌阵进入 AI 对话；如果还没说明所问，知卜会先看牌阵再询问你。</p>
                     </div>
                     <Button unstyled
                         type="button"

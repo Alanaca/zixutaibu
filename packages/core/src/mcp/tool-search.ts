@@ -114,7 +114,7 @@ export function getToolGatewayDefinitions(): ToolDefinition[] {
   return [{
     name: TOOL_SEARCH_NAME,
     title: '查找工具',
-    description: '按中文关键词查找没有直接列出的低频太卜工具：八字的关系、五行、流年扫描详查，大运、四柱反推与推算出生时辰，紫微宫位、运限与飞星，择日，以及奇门、大六壬、占星、六爻的局部详查。'
+    description: '按中文关键词查找没有直接列出的低频知卜工具：八字的关系、五行、流年扫描详查，大运、四柱反推与推算出生时辰，紫微宫位、运限与飞星，择日，以及奇门、大六壬、占星、六爻的局部详查。'
       + '返回各工具的用途与参数 schema，再用 tool_call 调用。已列出的排盘工具直接调用，不必查找。',
     inputSchema: {
       type: 'object',
@@ -161,7 +161,7 @@ export function renderToolSearchResult(matches: readonly ToolDefinition[]): stri
 /** Server instructions: where the reading methods are, and in `core` mode how to reach the tools not listed. */
 export function getServerInstructions(mode: ToolListMode): string {
   return [
-    '太卜提供命理、术数与占卜计算工具。工具结果同时包含规范文本与 canonical JSON。',
+    '知卜提供命理、术数与占卜计算工具。工具结果同时包含规范文本与 canonical JSON。',
     '解读结果前先用 load_analysis_method 加载对应体系的方法，按方法中的断法、工具流程与输出要求组织解读；用户也可以选用与方法同名的 prompt。',
     '技法与体系方法同用：出生时辰未知时加载 birth-hour（推理时柱），先推时辰、经用户确认后再排盘；断语要以用户经历校准时加载 past-events（验证前事）。',
     ...(mode === 'core' ? ['低频的详查、大运、运限、飞星与择日工具没有直接列出：用 tool_search 按中文关键词查找，再用 tool_call 调用。'] : []),

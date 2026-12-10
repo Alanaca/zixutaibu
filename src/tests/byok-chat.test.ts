@@ -37,7 +37,7 @@ function setup(t: TestContext, model: ResolvedByokModel | null = ownModel()) {
   t.mock.method(chatRequest, 'prepareBrowserDirectChatRequest', async (_request: unknown, body: import('../lib/server/chat/request').ChatRequestBody) => ({
     body, userId: 'user-1', metered: false, requestedModelId: String(body.model), reasoningEnabled: body.reasoning === true,
     sanitizedMessages: [{ role: 'system', content: 'client system' }, { role: 'user', content: '今天运势？' }, { role: 'assistant', content: '先看日柱。' }, { role: 'user', content: '继续' }],
-    systemPrompt: '太卜系统提示', metadata: { sources: [], kbSearchEnabled: false, kbHitCount: 0 }, promptKnowledgeBases: [] }) as never);
+    systemPrompt: '知卜系统提示', metadata: { sources: [], kbSearchEnabled: false, kbHitCount: 0 }, promptKnowledgeBases: [] }) as never);
   const managed = t.mock.method(chatRequest, 'prepareChatRequest', async () => { throw new Error('own models never take the platform path'); });
   t.mock.method(store, 'resolveByokModel', async () => model);
   const sent: Array<{ url: string; auth: string | null; body: Record<string, unknown> }> = [];
@@ -73,7 +73,7 @@ test('a chat turn on a stored-key own model is sent from this server and streame
   assert.equal(request.body.reasoning_effort, 'high', 'medium moves to the nearest level the model has');
   const messages = request.body.messages as Array<{ role: string; content: unknown }>;
   assert.deepEqual(messages.map(item => item.role), ['system', 'user', 'assistant', 'user']);
-  assert.equal(messages[0].content, '太卜系统提示', 'the site\'s prompt, not one the client sent');
+  assert.equal(messages[0].content, '知卜系统提示', 'the site\'s prompt, not one the client sent');
   assert.deepEqual(usage.mock.calls[0]!.arguments[0], {
     userId: 'user-1', model: 'deepseek-chat', usage: { input: 30, output: 4, cacheRead: 0, cacheWrite: 0 }, source: 'chat',
     referenceType: 'conversation', referenceId: 'conv-1',

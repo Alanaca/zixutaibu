@@ -62,7 +62,7 @@ const DAY = 86_400_000;
 
 // Wallets in USD; the newcomer starts at $0 to show the spent-balance state.
 const users = [
-  { id: ADMIN, email: 'admin@taibu.local', name: '管理员', nickname: '太卜管理员', walletUsd: 100, admin: true },
+  { id: ADMIN, email: 'admin@taibu.local', name: '管理员', nickname: '知卜管理员', walletUsd: 100, admin: true },
   { id: DEMO, email: 'demo@taibu.local', name: '演示用户', nickname: '阿卜', walletUsd: 5, admin: false },
   { id: NEWBIE, email: 'newbie@taibu.local', name: '新用户', nickname: '初来乍到', walletUsd: 0, admin: false },
 ];

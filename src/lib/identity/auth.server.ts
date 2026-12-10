@@ -5,6 +5,7 @@ import { createAuthMiddleware, APIError, isAPIError } from 'better-auth/api';
 import { nextCookies } from 'better-auth/next-js';
 import { emailOTP } from 'better-auth/plugins';
 import { createAuthPool } from '@/lib/db/pool.server';
+import { grantSignupBonusQuietly } from '@/lib/billing/signup-bonus.server';
 import { renderExistingAccountEmail, renderOtpEmail } from '@/lib/email/templates';
 import { enqueueEmail } from '@/lib/email/queue.server';
 import {
@@ -158,6 +159,17 @@ function buildAuth() {
         }
         await clearLoginFailures(email);
       }),
+    },
+    // 注册成功后立即发放新人体验金（金额见 SIGNUP_BONUS_USD，默认 $1）。
+    // 失败只记日志，绝不让计费问题把注册流程挡回去。
+    databaseHooks: {
+      user: {
+        create: {
+          after: async (user) => {
+            await grantSignupBonusQuietly(user.id);
+          },
+        },
+      },
     },
     plugins: [
       linuxdoPlugin(),

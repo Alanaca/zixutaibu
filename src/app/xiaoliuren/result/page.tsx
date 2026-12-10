@@ -2,7 +2,7 @@
  * 小六壬结果页
  *
  * 桌面端：标题区（更多操作）+ 起课表单（原地重新起课），左栏掌诀推演，右栏最终落宫与掐数明细；
- * 移动端：起课摘要卡（重新起课回入口页），保存与问太卜在底部操作栏；解读统一进入 AI 对话。
+ * 移动端：起课摘要卡（重新起课回入口页），保存与问知卜在底部操作栏；解读统一进入 AI 对话。
  * 'use client'：结果来自 sessionStorage，含自动保存与原地换课等交互状态。
  */
 'use client';
@@ -32,7 +32,7 @@ type XiaoliurenSession = { resultData?: XiaoliurenWebBundle; divinationId?: stri
 type LoadedSession = XiaoliurenSession & { resultData: XiaoliurenWebBundle };
 
 const SESSION_KEY = 'xiaoliuren_result';
-const ASK_LABEL = '问太卜';
+const ASK_LABEL = '问知卜';
 const MENU_ICON_CLASS = 'h-4 w-4';
 
 /** `YYYY-MM-DDTHH:mm:ss` → `YYYY-MM-DD HH:mm`（仅展示，不做时区换算）。 */
@@ -156,7 +156,7 @@ function XiaoliurenResultView({ session: storedSession, onRecalculated, isCurren
     showToast(savedId ? 'success' : 'error', savedId ? '已保存到命理记录' : '保存失败，请重试');
   };
 
-  /** 让太卜解读：未保存时先落库，再把课盘带进 AI 对话。 */
+  /** 让知卜解读：未保存时先落库，再把课盘带进 AI 对话。 */
   const handleAsk = async () => {
     const question = result.question?.trim();
     const savedId = divinationId ?? (userId ? await saveOnce(saveRecord) : null);

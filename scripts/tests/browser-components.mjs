@@ -1808,14 +1808,14 @@ export async function run(existingPage, bundlePath) {
     page.removeAllListeners('dialog');
     let leavePrompts = 0;
     page.on('dialog', dialog => { leavePrompts += 1; return dialog.dismiss(); });
-    await page.getByRole('link', { name: '返回太卜', exact: true }).click();
+    await page.getByRole('link', { name: '返回知卜', exact: true }).click();
     check('Cancelling leave keeps the dirty settings draft', new URL(page.url()).pathname === '/settings/general' && await instructions.inputValue() === 'Dirty same-account draft' && leavePrompts === 1);
     await page.evaluate(() => { history.replaceState(null, '', '#settings/personalization'); window.dispatchEvent(new HashChangeEvent('hashchange')); });
     check('AI draft survives switching categories and cancelling leave', await instructions.inputValue() === 'Dirty same-account draft');
     page.removeAllListeners('dialog');
     leavePrompts = 0;
     page.on('dialog', dialog => { leavePrompts += 1; return dialog.accept(); });
-    await page.getByRole('link', { name: '返回太卜', exact: true }).click();
+    await page.getByRole('link', { name: '返回知卜', exact: true }).click();
     await until(() => location.pathname === '/bazi');
     check('A dirty settings draft produces one confirmation on accepted leave', leavePrompts === 1);
     readsBeforeClose = settingsReads;
@@ -2252,13 +2252,13 @@ export async function run(existingPage, bundlePath) {
     check('Its detail says the member\'s own key paid for it', await byokDetail.getByText('自带密钥，本站不扣费', { exact: true }).isVisible());
     await byokDetail.getByRole('button', { name: '关闭对话框', exact: true }).click();
     // An Agent charge names its source for the member but hides the internal run id and ledger id.
-    check('An Agent charge reads 太卜Agent in the member log', await usageList.getByText('太卜Agent', { exact: true }).isVisible());
+    check('An Agent charge reads 知卜Agent in the member log', await usageList.getByText('知卜Agent', { exact: true }).isVisible());
     await usageList.getByRole('button', { name: '查看', exact: true }).nth(2).click();
     const agentDetail = page.getByRole('dialog', { name: /流水详情/u });
     await agentDetail.waitFor();
     const agentDetailText = await agentDetail.innerText();
-    check('The member detail names 太卜Agent and hides the run id and the ledger id',
-      agentDetailText.includes('太卜Agent') && !agentDetailText.includes('agent_run') &&
+    check('The member detail names 知卜Agent and hides the run id and the ledger id',
+      agentDetailText.includes('知卜Agent') && !agentDetailText.includes('agent_run') &&
       !agentDetailText.includes('7b1d4c3e-2f6a-4b8c-9d0e-1a2b3c4d5e6f') && !agentDetailText.includes('流水 ID') &&
       !agentDetailText.includes('ledger-entry-agent'));
     await agentDetail.getByRole('button', { name: '关闭对话框', exact: true }).click();
@@ -2466,7 +2466,7 @@ export async function run(existingPage, bundlePath) {
     await page.waitForTimeout(40);
     check('Logout/login same-ID stale PATCH cannot reset draft or local preferences', await aiDraft.inputValue() === 'New login same Alice' && await page.evaluate(() => localStorage.getItem('chartStyle')) === 'modern');
     check('Aborted settings completion does not emit old mutation effects', (await page.evaluate(() => window.fixture.invalidations)).length === 0);
-    await page.getByRole('link', { name: '返回太卜', exact: true }).click();
+    await page.getByRole('link', { name: '返回知卜', exact: true }).click();
     await page.locator('.settings-page').waitFor({ state: 'hidden' });
     await page.getByRole('button', { name: 'Open actual settings', exact: true }).click();
     await page.getByText('推送通知', { exact: true }).waitFor();
@@ -2490,7 +2490,7 @@ export async function run(existingPage, bundlePath) {
     reminderFail.release();
     await until(() => !document.querySelector('[role="switch"][aria-label="节气提醒"]').disabled);
     check('Failed reminder rolls back only its item', await reminderSwitch.getAttribute('aria-checked') === 'true' && await fortuneSwitch.getAttribute('aria-checked') === 'true');
-    await page.getByRole('link', { name: '返回太卜', exact: true }).click();
+    await page.getByRole('link', { name: '返回知卜', exact: true }).click();
 
     // Controlled interleavings invoke real ConversationListProvider actions.
     rows.alice = Array.from({ length: 12 }, (_, index) => ({ id: 'race-' + (index + 1), user_id: 'alice', title: 'Race ' + (index + 1), created_at: '2026-01-01', updated_at: '2026-01-01', source_type: 'chat' }));
@@ -2649,7 +2649,7 @@ export async function run(existingPage, bundlePath) {
     check('The login prompt asks the page to open the auth dialog', true);
     await page.evaluate(() => window.fixture.mount.guestComposer(false));
 
-    // Agent 的 + 菜单：内置技能只有太卜占术一条只读行，管理员连接器标「内置」。
+    // Agent 的 + 菜单：内置技能只有知卜占术一条只读行，管理员连接器标「内置」。
     await page.evaluate(() => { window.fixtureAgentIO.skills = [{ name: 'case-review', description: '复盘案例', scope: 'user' }]; window.fixture.mount.agentComposer(true); });
     const agentComposer = page.getByTestId('agent-composer');
     await agentComposer.getByRole('button', { name: '添加图片或文本资料' }).click();
@@ -2659,9 +2659,9 @@ export async function run(existingPage, bundlePath) {
     const agentSkillsMenu = page.getByRole('menu', { name: '技能', exact: true });
     await agentSkillsMenu.waitFor();
     check('The + skills menu lists the one built-in skill as an always-on row, not a method command',
-      await agentSkillsMenu.getByRole('list', { name: '内置技能' }).getByText('太卜占术', { exact: true }).isVisible()
+      await agentSkillsMenu.getByRole('list', { name: '内置技能' }).getByText('知卜占术', { exact: true }).isVisible()
       && await agentSkillsMenu.getByText('子平八字', { exact: true }).count() === 0
-      && await agentSkillsMenu.getByRole('menuitem').filter({ hasText: '太卜占术' }).count() === 0
+      && await agentSkillsMenu.getByRole('menuitem').filter({ hasText: '知卜占术' }).count() === 0
       && await agentSkillsMenu.getByRole('menuitem').filter({ hasText: 'case-review' }).count() === 1);
     await page.keyboard.press('Escape');
     await page.keyboard.press('Escape');
@@ -2929,7 +2929,7 @@ export async function run(existingPage, bundlePath) {
       requests.filter(item => item.pathname === '/api/user/charts' || /^\/api\/bazi\/charts/.test(item.pathname))
         .every(item => item.expectedUserId === 'alice' || item.expectedUserId === 'bob'));
     await setPicker(false);
-    await page.getByRole('link', { name: '返回太卜', exact: true }).click();
+    await page.getByRole('link', { name: '返回知卜', exact: true }).click();
     await page.evaluate(() => { window.fixture.mount.selected(false); });
     await page.getByRole('button', { name: 'Fixture Alice', exact: true }).evaluate(button => button.click());
     await until(() => window.fixture.user === 'alice');
@@ -3544,7 +3544,7 @@ export async function run(existingPage, bundlePath) {
     // 有位置清单时，说明与清单一起收进「N 处」；展开后才出现。
     const focusChips = interactive.locator('.agent-board-chips-toggle');
     await focusChips.click();
-    check('A native chart action highlights the exact day branch and says the model is being followed', await interactive.locator('.agent-board-focus').innerText().then(text => text.includes('太卜正在查看') && text.includes('跟随中')) &&
+    check('A native chart action highlights the exact day branch and says the model is being followed', await interactive.locator('.agent-board-focus').innerText().then(text => text.includes('知卜正在查看') && text.includes('跟随中')) &&
       await interactive.locator('.agent-board-focus-detail').innerText().then(text => text.includes('模型查看日支')));
     await focusChips.click();
     await interactive.locator('[data-chart-target="bazi:cell:2:0"]').click();
@@ -3569,8 +3569,8 @@ export async function run(existingPage, bundlePath) {
     check('Adjacent pairs are linked directly between the glyphs, so the stem row needs no band, and labels are row headers', await interactive.locator('[data-chart-kind="bazi"] tbody th[scope="row"]').count() >= 5 &&
       await interactive.locator('.agent-chart-scroll [data-relation-edge][data-relation-shape="inline"]').count() === adjacentStemFlow + 1 &&
       await interactive.locator('[data-chart-kind="bazi"] tr[data-row="stem"] > td').evaluateAll(cells => cells.every(cell => !cell.style.paddingTop)));
-    // 太卜在看日支：宿主带 data-relation-spotlight，只有日支亮着，没在看的线与字退后（透明度由样式给出，这里验标记）。
-    // 上面点过日干，指针还停在盘上；悬停优先于太卜在看的位置，先把指针移出盘面再看。
+    // 知卜在看日支：宿主带 data-relation-spotlight，只有日支亮着，没在看的线与字退后（透明度由样式给出，这里验标记）。
+    // 上面点过日干，指针还停在盘上；悬停优先于知卜在看的位置，先把指针移出盘面再看。
     await page.mouse.move(0, 0);
     await renderBarrier();
     const lit = () => interactive.locator('.agent-chart-scroll [data-relation-cell][data-relation-lit]').evaluateAll(nodes => nodes.map(node => node.dataset.relationCell).sort());
@@ -3578,7 +3578,7 @@ export async function run(existingPage, bundlePath) {
     check('While the model looks at the day branch, the other lines and glyphs recede', await interactive.locator('.agent-interactive-chart[data-viewing]').count() === 1 &&
       await interactive.locator('.agent-chart-scroll [data-relation-spotlight]').count() === 1 && JSON.stringify(await lit()) === JSON.stringify(['日柱:地支']) &&
       (await litEdges()).length === 0 && await edges.evaluateAll(nodes => nodes.every(node => node.getAttribute('opacity') === '0.12')));
-    // 悬停优先：指着丑辰相破时只亮这条线与丑、辰，太卜在看的日支之外的字都退后；移开即回到太卜在看的位置。
+    // 悬停优先：指着丑辰相破时只亮这条线与丑、辰，知卜在看的日支之外的字都退后；移开即回到知卜在看的位置。
     await breakBadge.hover();
     check('Pointing at a line lights only it and its glyphs, over what the model is looking at', JSON.stringify(await lit()) === JSON.stringify(['日柱:地支', '月柱:地支']) &&
       JSON.stringify(await litEdges()) === JSON.stringify([await breakEdge.getAttribute('data-relation-edge')]) && await breakEdge.getAttribute('opacity') === '1');
@@ -3625,7 +3625,7 @@ export async function run(existingPage, bundlePath) {
     });
     await page.evaluate(() => window.fixture.baziDrilldowns());
     await renderBarrier();
-    check('While following, the board names the drilldown it is viewing and keeps relations and flow drawn together', await interactive.locator('.agent-board-focus').innerText().then(text => text.includes('太卜正在查看')) &&
+    check('While following, the board names the drilldown it is viewing and keeps relations and flow drawn together', await interactive.locator('.agent-board-focus').innerText().then(text => text.includes('知卜正在查看')) &&
       await interactive.locator('.agent-board-focus-detail').innerText().then(text => text.includes('八字五行旺衰')) &&
       await edges.count() === wuxingFacts.lines + 1 && await breakEdge.count() === 1);
     // 紧凑与宽松两种藏干写法都在 DOM 里（样式只显示一种），所以每个标记计两次；无根只写在宽松的十神旁。
@@ -3643,10 +3643,10 @@ export async function run(existingPage, bundlePath) {
     await renderBarrier();
     // 详查结果落在盘面上，规范文本在对话步骤里展开；命盘标签不再重复列一遍详查。
     check('The chart tab does not repeat the drilldowns below the board', await page.locator('#agent-workspace-panel .agent-ws-drilldowns').count() === 0);
-    // 详查还在跑时，盘面已经说明太卜正在看什么；关系与流通仍在盘上，不再切换模式。
+    // 详查还在跑时，盘面已经说明知卜正在看什么；关系与流通仍在盘上，不再切换模式。
     await page.evaluate(() => window.fixture.baziDrilldownRunning());
     await renderBarrier();
-    check('A running drilldown already shows what the model is looking at', await interactive.locator('.agent-board-focus').innerText().then(text => text.includes('太卜正在查看') && text.includes('详查中 · 八字岁运刑冲合害')));
+    check('A running drilldown already shows what the model is looking at', await interactive.locator('.agent-board-focus').innerText().then(text => text.includes('知卜正在查看') && text.includes('详查中 · 八字岁运刑冲合害')));
     await page.evaluate(() => window.fixture.baziDrilldowns(false));
     await renderBarrier();
     check('There is no separate dimming toggle: the board recedes by itself while the model looks', await interactive.getByRole('button', { name: '只看相关位置', exact: true }).count() === 0 &&
@@ -3673,7 +3673,7 @@ export async function run(existingPage, bundlePath) {
       await interactive.locator('[data-chart-target="' + targets[0].id + '"][aria-pressed=true]').waitFor();
       const missing = await interactive.evaluate((panel, targets) => targets.filter(target => ![...panel.querySelectorAll('[data-chart-target]')].some(node => node.dataset.chartTarget === target.id)).map(target => target.id), targets);
       check(kind + ' exposes every returned target in its real chart and follows model focus', missing.length === 0);
-      // 太卜在看时其余单元退后：交互盘的单元总写出是否在看（样式据此调暗），黄历只有可点的目标。
+      // 知卜在看时其余单元退后：交互盘的单元总写出是否在看（样式据此调暗），黄历只有可点的目标。
       const units = await interactive.locator('[data-chart-kind="' + kind + '"] [data-chart-selected]').evaluateAll(nodes => nodes.map(node => node.getAttribute('data-chart-selected')));
       check(kind + ' marks every unit as looked at or not while the model looks', await interactive.locator('.agent-interactive-chart[data-viewing]').count() === 1 &&
         units.every(value => value === 'true' || value === 'false') && (kind === 'almanac' || (units.includes('true') && units.includes('false'))));
@@ -3747,7 +3747,7 @@ export async function run(existingPage, bundlePath) {
     await results.getByRole('button', { name: /任务过程/ }).waitFor();
     check('History remount keeps chart results out of the transcript without new API operations', resultOperations() === callsBeforeResults &&
       await results.locator('.agent-result-card').count() === 0);
-    // Phones fold a running task's process to its count; what runs now sits beside 太卜, and wider screens open the steps.
+    // Phones fold a running task's process to its count; what runs now sits beside 知卜, and wider screens open the steps.
     await page.setViewportSize({ width: 390, height: 844 });
     await page.evaluate(() => window.fixture.agentRunStatus('running'));
     await results.locator('.agent-heading-live').waitFor();
@@ -4372,13 +4372,13 @@ export async function run(existingPage, bundlePath) {
     await createEditor.getByRole('button', { name: '高级', exact: true }).click();
     await createEditor.getByLabel('任务名称').fill('周末整理');
     check('The editor asks for the request in plain language, with no tool names or template variables',
-      await createEditor.getByLabel('要太卜做什么').count() === 1 &&
-      await createEditor.getByText(/绑定命盘会像聊天里的资料引用一起交给太卜/u).count() === 1 &&
+      await createEditor.getByLabel('要知卜做什么').count() === 1 &&
+      await createEditor.getByText(/绑定命盘会像聊天里的资料引用一起交给知卜/u).count() === 1 &&
       await createEditor.getByText(/\{\{/u).count() === 0 &&
       await createEditor.getByRole('button', { name: /\{\{/u }).count() === 0);
     check('A custom schedule brings no chart unless one is chosen',
       (await createEditor.getByLabel('绑定命盘').innerText()).includes('不绑定'));
-    await createEditor.getByLabel('要太卜做什么').fill('整理本周记录并列出下周重点。');
+    await createEditor.getByLabel('要知卜做什么').fill('整理本周记录并列出下周重点。');
     // 重复选「固定间隔」：不再让用户选时间，从当前时刻起算。
     await createEditor.getByLabel('执行频率').click();
     await page.getByRole('option', { name: '固定间隔', exact: true }).click({ force: true });
@@ -4635,11 +4635,11 @@ export async function run(existingPage, bundlePath) {
     await page.getByText('已启用 0 / 3 个技能', { exact: true }).waitFor();
     const builtinSkill = page.getByRole('list', { name: '内置技能' }).getByRole('listitem');
     check('Settings shows the built-in skill as one read-only card without method texts',
-      await builtinSkill.getByText('太卜占术').first().isVisible()
+      await builtinSkill.getByText('知卜占术').first().isVisible()
       && await builtinSkill.getByText('taibu-divination', { exact: true }).isVisible()
       && await builtinSkill.getByText('官方', { exact: true }).isVisible()
       && await builtinSkill.getByRole('button').count() === 0
-      && await page.getByRole('list', { name: '太卜占术的方法' }).count() === 0);
+      && await page.getByRole('list', { name: '知卜占术的方法' }).count() === 0);
     const skillFolders = await mkdtemp(resolve(tmpdir(), 'taibu-skills-'));
     const skillFolder = resolve(skillFolders, 'case-review');
     await mkdir(skillFolder, { recursive: true });

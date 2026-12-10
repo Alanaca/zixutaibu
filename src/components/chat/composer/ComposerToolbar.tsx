@@ -156,10 +156,10 @@ export function ComposerToolbar(props: ComposerToolbarProps) {
                     {agentMode && (userId ? <MenuSub>
                         <MenuSubTrigger><SkillIcon size={18} /><span className="chat-plus-label">技能</span><BetaBadge /></MenuSubTrigger>
                         <MenuSubContent className="chat-plus-menu chat-extension-menu" aria-label="技能">
-                            {/* 内置技能只有太卜占术一个，始终随任务加载，因此是只读行而不是可插入的命令。 */}
+                            {/* 内置技能只有知卜占术一个，始终随任务加载，因此是只读行而不是可插入的命令。 */}
                             <ul className="chat-plus-connector-list" aria-label="内置技能">
                                 <li title="内置技能：随版本提供，Agent 会按问题自动调用其中的方法">
-                                    <SkillIcon size={16} /><span>太卜占术</span><small>官方</small><Check size={14} aria-hidden="true" />
+                                    <SkillIcon size={16} /><span>知卜占术</span><small>官方</small><Check size={14} aria-hidden="true" />
                                 </li>
                             </ul>
                             {extensions.skills.map(skill => (

@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="public/favicon.svg" alt="太卜" width="80" height="80">
+<img src="public/favicon.svg" alt="知卜" width="80" height="80">
 
-# 太卜
+# 知卜
 
 **开源、可自托管的 AI 命理术数平台**
 
@@ -25,7 +25,7 @@
 
 ## 简介
 
-太卜把传统命理术数做成可以复现、可以核对的工具，再让 AI 在工具结果上做解读。
+知卜把传统命理术数做成可以复现、可以核对的工具，再让 AI 在工具结果上做解读。
 
 - **排盘由代码完成**：`taibu-core` 实现 11 个体系的历法与排盘规则，输出规范文本与 canonical JSON，口径写在 [ALGORITHM_RULES.md](packages/core/ALGORITHM_RULES.md)。模型不手算干支、卦象与星曜。
 - **解读由 AI 完成**：普通对话、后台 Agent、协作成员与定时任务都使用同一组工具和 15 个解读方法。
@@ -291,7 +291,7 @@ pnpm verify                       # 完整验收：构建、全部测试、数�
 
 <div align="center">
 
-**太卜** · 用 AI 解读命运，用科技传承文化
+**知卜** · 用 AI 解读命运，用科技传承文化
 
 Made with ❤️ by [hhszzzz](https://github.com/hhszzzz)
 

@@ -1,7 +1,7 @@
 /**
  * 服务条款页面
  *
- * 阐述太卜服务的使用条款和条件
+ * 阐述知卜服务的使用条款和条件
  */
 import { LegalDocument, type LegalDocumentContent } from '@/components/common/LegalDocument';
 import { getSettingsCenterRouteTarget } from '@/lib/settings-center';
@@ -9,12 +9,12 @@ import { getSettingsCenterRouteTarget } from '@/lib/settings-center';
 const TERMS_OF_SERVICE: LegalDocumentContent = {
     title: '服务条款',
     updatedAt: '2026 年 2 月 13 日',
-    intro: '欢迎使用太卜（以下简称"本服务"）。本服务条款是您与太卜之间的法律协议，规定了使用本服务的条款和条件。在使用本服务前，请仔细阅读以下条款。您使用本服务即表示您同意接受本服务条款的约束。',
+    intro: '欢迎使用知卜（以下简称"本服务"）。本服务条款是您与知卜之间的法律协议，规定了使用本服务的条款和条件。在使用本服务前，请仔细阅读以下条款。您使用本服务即表示您同意接受本服务条款的约束。',
     sections: [
         {
             id: 'services',
             title: '服务说明',
-            lead: '太卜提供以下命理相关服务：',
+            lead: '知卜提供以下命理相关服务：',
             items: [
                 '八字命理排盘与分析',
                 '紫微斗数命盘分析',
@@ -66,7 +66,7 @@ const TERMS_OF_SERVICE: LegalDocumentContent = {
             id: 'ip',
             title: '知识产权',
             paragraphs: [
-                '本服务及其内容（包括但不限于文字、图片、图标、设计、代码）的知识产权归太卜所有或已获得合法授权。未经我们书面许可，您不得复制、修改、传播、公开展示或使用本服务的任何内容。我们尊重他人的知识产权，如果您认为您的作品被侵权，请联系我们进行处理。',
+                '本服务及其内容（包括但不限于文字、图片、图标、设计、代码）的知识产权归知卜所有或已获得合法授权。未经我们书面许可，您不得复制、修改、传播、公开展示或使用本服务的任何内容。我们尊重他人的知识产权，如果您认为您的作品被侵权，请联系我们进行处理。',
             ],
         },
         {

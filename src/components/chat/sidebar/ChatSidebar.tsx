@@ -106,9 +106,9 @@ export function ChatSidebarPanel({ markers, onLogin, onClose, heading }: {
     return (
         <div className="chat-nav-panel" onClick={closeOnLink} onClickCapture={closeOnLinkCapture}>
             <div className="chat-nav-brand">
-                <Link href="/" className="chat-nav-home" aria-label="太卜首页">
+                <Link href="/" className="chat-nav-home" aria-label="知卜首页">
                     <BrandMark className="chat-nav-logo" />
-                    <span className="chat-nav-name">太卜</span>
+                    <span className="chat-nav-name">知卜</span>
                 </Link>
                 {heading}
                 <ModeSwitch />

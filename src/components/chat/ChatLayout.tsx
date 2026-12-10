@@ -464,7 +464,7 @@ export function ChatLayout(props: ChatLayoutProps) {
         const agentOn = !!agent?.capabilities.ready && isFeatureEnabled('agent');
         const items: (FeaturePromoItem | false)[] = [
             agentOn && !isAgentMode && {
-                id: 'agent', label: 'Agent', title: 'Agent：自己动手的太卜',
+                id: 'agent', label: 'Agent', title: 'Agent：自己动手的知卜',
                 description: '交给它一个问题，它会自己排盘、查资料、调用工具，一步步推理到结论。',
                 highlights: ['排盘、检索、调用工具一气呵成', '推理过程实时可见，随时可以停下', '成果在右侧工作区展开'],
                 actionLabel: '切换到 Agent', onAction: () => changeMode('agent'),
@@ -479,7 +479,7 @@ export function ChatLayout(props: ChatLayoutProps) {
             },
             agentOn && isFeatureEnabled('memory') && isFeatureEnabled('ai-personalization') && {
                 id: 'memory', label: '长期记忆', title: '长期记忆',
-                description: '开启后，太卜会记住你的偏好与重要经历，并能检索过往对话。',
+                description: '开启后，知卜会记住你的偏好与重要经历，并能检索过往对话。',
                 highlights: ['值得记住的内容自动写入', '随时查看、添加或删除', '关闭不会删除已保存的记忆'],
                 actionLabel: '管理记忆', onAction: () => openSettingsCenter('personalization'),
                 icon: size => <MemoryIcon size={size} />,

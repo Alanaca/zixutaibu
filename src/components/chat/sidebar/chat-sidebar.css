@@ -35,7 +35,7 @@
 .chat-nav-brand { display: flex; align-items: center; gap: 4px; padding: 0 0 12px 6px; }
 .chat-nav-home { display: flex; min-width: 0; align-items: center; gap: 10px; margin-right: auto; color: var(--foreground); }
 .chat-nav-logo, .chat-rail-logo { display: block; flex-shrink: 0; color: var(--foreground); }
-.chat-nav-logo { width: 30px; height: 30px; }
+.chat-nav-logo { width: 40px; height: 28px; }
 .chat-nav-name { font-family: var(--font-brand); font-size: 21px; font-weight: 500; letter-spacing: .06em; white-space: nowrap; }
 .chat-nav-icon { position: relative; display: flex; flex-shrink: 0; width: 32px; height: 32px; align-items: center; justify-content: center; border-radius: 8px; color: var(--foreground-secondary); }
 .chat-nav-icon:hover { background: var(--fill-ghost-hover); color: var(--foreground); }

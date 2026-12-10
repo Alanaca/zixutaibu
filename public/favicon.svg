@@ -1,4 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
-  <title id="title">太卜</title>
-  <path fill="#0B0B0B" d="M 19 18 H 89 V 88 A 70 70 0 0 1 19 18 Z M 111 18 H 167 V 238 A 56 56 0 0 1 111 182 Z M 189 18 A 49 49 0 0 1 189 116 Z M 189 140 A 49 49 0 0 1 189 238 Z M 54 166 A 36 36 0 1 1 54 238 A 36 36 0 1 1 54 166 Z"/>
+  <title id="title">知卜</title>
+  <defs><mask id="m" maskUnits="userSpaceOnUse" x="0" y="0" width="400" height="270"><rect x="0" y="0" width="400" height="270" fill="black"/><circle cx="150" cy="140" r="112" fill="white"/><circle cx="216" cy="126" r="106" fill="black"/></mask></defs>
+  <g transform="translate(0 42) scale(0.64)">
+    <circle cx="150" cy="140" r="112" fill="#0B0B0B" mask="url(#m)"/>
+    
+    <path d="M112 140 Q188 94 266 140 Q188 186 112 140 Z" fill="#FFFFFF" stroke="#0B0B0B" stroke-width="7" stroke-linejoin="round"/>
+    
+    <circle cx="188" cy="140" r="26" fill="#0B0B0B"/>
+    <path d="M188 123 Q190 137 205 140 Q190 143 188 157 Q186 143 171 140 Q186 137 188 123 Z" fill="#FFFFFF"/>
+    <path d="M300 126 Q302 136 312 138 Q302 140 300 151 Q298 140 288 138 Q298 136 300 126 Z" fill="#0B0B0B"/>
+  </g>
 </svg>

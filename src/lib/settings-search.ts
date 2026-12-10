@@ -52,7 +52,7 @@ export const SETTINGS_SEARCH_ITEMS: readonly SettingsSearchItem[] = [
     { id: 'knowledge-base-import', tab: 'knowledge-base', anchor: 'kb-import', label: '导入外部资料', description: '上传文件或导入内容', keywords: ['导入', '上传', '文件'] },
     { id: 'skills', tab: 'skills', anchor: 'panel:skills', label: '技能', description: 'Agent 技能与方法', keywords: ['技能', '方法', 'skill'] },
     { id: 'connectors', tab: 'connectors', anchor: 'panel:connectors', label: '连接器', description: '自己的 MCP 服务', keywords: ['连接器', 'MCP'] },
-    { id: 'mcp-service', tab: 'mcp-service', anchor: 'panel:mcp-service', label: 'Taibu MCP', description: '在其他客户端调用排盘工具', keywords: ['MCP', '客户端', '接口'] },
+    { id: 'mcp-service', tab: 'mcp-service', anchor: 'panel:mcp-service', label: 'Zhibu MCP', description: '在其他客户端调用排盘工具', keywords: ['MCP', '客户端', '接口'] },
     { id: 'help', tab: 'help', anchor: 'panel:help', label: '帮助', description: '常见问题与联系方式', keywords: ['帮助', '常见问题', '联系'] },
     { id: 'admin-announcements', tab: 'admin-announcements', anchor: 'panel:admin-announcements', label: '公告', description: '站内公告管理', keywords: ['公告', '通知'] },
     { id: 'admin-features', tab: 'admin-features', anchor: 'panel:admin-features', label: '功能开关', description: '按模块关闭入口与接口', keywords: ['功能开关', '模块', '关闭'] },

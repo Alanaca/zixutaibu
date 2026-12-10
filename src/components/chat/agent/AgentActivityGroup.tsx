@@ -41,7 +41,7 @@ function useLiveSeconds(startedAt: number | undefined) {
     return startedAt === undefined ? null : Math.max(0, Math.floor((now - startedAt) / 1000));
 }
 
-/** 实时状态放在「太卜」名字右侧：正在思考 / 整理回答 / 执行工具，思考时带实时秒数。 */
+/** 实时状态放在「知卜」名字右侧：正在思考 / 整理回答 / 执行工具，思考时带实时秒数。 */
 export function AgentLiveStatus({ data }: { data: AgentMessageData }) {
     const activity = data.status === 'running' ? data.runtime?.activity : undefined;
     const seconds = useLiveSeconds(activity?.phase === 'thinking' ? activity.startedAt : undefined);
@@ -406,7 +406,7 @@ export function AgentActivityGroup({ parts, data, active = false }: { parts: Age
     // 任务进行中新加的步骤淡入；展开时已有的步骤、重新挂载的步骤不重放。
     useEntranceMotion(stepsRef, { selector: ':scope > .agent-step', preset: 'fade', scope: `${data.runId}:${tools.length > 0}`, ready: open });
     const thinking = summarizeThinkingTime(parts);
-    // 实时状态由「太卜」右侧的 AgentLiveStatus 负责；过程条只给进度或结果摘要。
+    // 实时状态由「知卜」右侧的 AgentLiveStatus 负责；过程条只给进度或结果摘要。
     // 「已」只出现一次：有「已思考」时统计跟在后面，不再带。
     const count = !tools.length && !questions
         ? (streaming ? '任务过程' : thinking ?? '已思考')

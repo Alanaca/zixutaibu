@@ -507,7 +507,7 @@ export function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps) {
             <div className="auth-shell">
                 {/* 品牌栏：宽屏才显示 */}
                 <aside className="auth-brand" aria-hidden="true">
-                    <div className="auth-brand-logo"><BrandMark className="auth-brand-mark" />太卜</div>
+                    <div className="auth-brand-logo"><BrandMark className="auth-brand-mark" />知卜</div>
                     <div className="auth-brand-hero">
                         <AuthEmblem size={236} />
                         <div className="auth-brand-quote">
@@ -532,7 +532,7 @@ export function AuthModal({ isOpen, onClose, onSuccess }: AuthModalProps) {
 
                     <div className="auth-scroll">
                         <div className="auth-body" key={mode}>
-                            <div className="auth-compact-brand"><BrandMark className="auth-compact-mark" />太卜</div>
+                            <div className="auth-compact-brand"><BrandMark className="auth-compact-mark" />知卜</div>
                             <div className="auth-heading">
                                 <h2 id="auth-title" className="auth-title">{title}</h2>
                                 <p className="auth-subtitle">{subtitle}</p>

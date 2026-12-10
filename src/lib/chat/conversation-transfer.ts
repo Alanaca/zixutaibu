@@ -35,7 +35,7 @@ export function conversationMarkdown(title: string, messages: ChatMessage[], too
         if (message.role === 'system') continue;
         // The timeout reminder is the system talking, not a question the user asked.
         if (isAskTimeoutReminder(message)) continue;
-        sections.push(`## ${message.role === 'user' ? '提问' : '太卜'}\n\n${message.content}`);
+        sections.push(`## ${message.role === 'user' ? '提问' : '知卜'}\n\n${message.content}`);
         for (const part of message.agent?.parts ?? []) {
             if (part.type === 'artifact') sections.push(`### ${part.title}\n\n${part.chartId ? `命盘 ID：${part.chartId}（${part.chartType ?? ''}）` : ''}`);
             if (part.type === 'source' && /^https?:\/\//iu.test(part.url)) sections.push(`来源：${part.title || part.url}\n${part.url}\n\n${part.content ?? ''}`);

@@ -66,7 +66,7 @@ export function AgentPreferencesPanel({ userId }: { userId: string }) {
     return <>{memoryAvailable ? <section className="settings-form-section settings-form-section-divided" data-settings-highlight="personalization-memory" aria-label="记忆设置">
         <div className="settings-form-heading">
             <h3>记忆<BetaBadge /></h3>
-            <p>让太卜记住你的偏好和事实，随时可以查看或删除。</p>
+            <p>让知卜记住你的偏好和事实，随时可以查看或删除。</p>
         </div>
         <div className="settings-form-body">
           {error && <p role="alert" className="settings-alert">{error}</p>}
@@ -74,7 +74,7 @@ export function AgentPreferencesPanel({ userId }: { userId: string }) {
               <SettingsRow
                   label="长期记忆"
                   description="开启后可检索过往对话，并把值得记忆的经历写入，关闭不会删除已保存内容。"
-                  control={<SettingsSwitch label="允许太卜使用长期记忆" checked={memoryEnabled} disabled={busy || !preferences} onToggle={() => setMemoryEnabled(enabled => !enabled)} />}
+                  control={<SettingsSwitch label="允许知卜使用长期记忆" checked={memoryEnabled} disabled={busy || !preferences} onToggle={() => setMemoryEnabled(enabled => !enabled)} />}
               />
               <SettingsRow
                   label="已保存记忆"

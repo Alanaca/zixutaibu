@@ -1,7 +1,7 @@
 /**
  * 六爻解卦结果页面
  *
- * 标题区「本卦 之 变卦」+ 保存 / 问太卜，四柱旬空、卦盘、卦辞与盘面要点、用神分析；解读统一进入 AI 对话。
+ * 标题区「本卦 之 变卦」+ 保存 / 问知卜，四柱旬空、卦盘、卦辞与盘面要点、用神分析；解读统一进入 AI 对话。
  * 'use client'：结果来自 sessionStorage，且含多处交互状态。
  */
 'use client';
@@ -181,7 +181,7 @@ function LiuyaoResultContent({ isCurrent }: { isCurrent: () => boolean }) {
         }
     };
 
-    /** 落库（不带提示）：「保存」与「问太卜」共用，返回记录 ID。 */
+    /** 落库（不带提示）：「保存」与「问知卜」共用，返回记录 ID。 */
     const persistResult = useCallback(async (): Promise<string | null> => {
         if (!result || divinationId || saving || sessionLoading || missingYongShenTargets) return divinationId;
         if (!user) return null;
@@ -224,7 +224,7 @@ function LiuyaoResultContent({ isCurrent }: { isCurrent: () => boolean }) {
         showToast(id ? 'success' : 'error', id ? '已保存到命理记录' : '保存起卦记录失败');
     };
 
-    /** 问太卜：未保存时先落库，再带上卦象进入 AI 对话；未选用神时先在页内补齐。 */
+    /** 问知卜：未保存时先落库，再带上卦象进入 AI 对话；未选用神时先在页内补齐。 */
     const handleAskTaibu = async () => {
         if (sessionLoading) return;
         if (missingYongShenTargets) {
@@ -350,7 +350,7 @@ function LiuyaoResultContent({ isCurrent }: { isCurrent: () => boolean }) {
                                 disabled={askDisabled}
                                 className="mt-auto hidden h-11 w-full items-center justify-center rounded-xl bg-foreground text-sm text-background transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-50 lg:flex"
                             >
-                                让太卜断这一卦
+                                让知卜断这一卦
                             </Button>
                         )}
                     />
@@ -387,7 +387,7 @@ function LiuyaoResultContent({ isCurrent }: { isCurrent: () => boolean }) {
                 saved={saveState.saved}
                 saveDisabled={saveState.disabled}
                 onSave={saveState.onSave}
-                ask={{ label: '问太卜', onClick: handleAskTaibu, disabled: askDisabled }}
+                ask={{ label: '问知卜', onClick: handleAskTaibu, disabled: askDisabled }}
             />
 
             <AuthModal isOpen={showAuthModal} onClose={() => setShowAuthModal(false)} />

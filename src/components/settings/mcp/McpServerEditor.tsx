@@ -297,7 +297,7 @@ export function McpServerEditor({ scope, seed, onClose, onSubmit }: {
                   测试连接
                 </Button>
               </div>
-              {selfHosted ? <p className="mcp-notice is-wide" role="status">太卜已经有这个 MCP 了，不需要重复导入；可以直接在「Taibu MCP」页复制配置。</p> : null}
+              {selfHosted ? <p className="mcp-notice is-wide" role="status">知卜已经有这个 MCP 了，不需要重复导入；可以直接在「Zhibu MCP」页复制配置。</p> : null}
               <Field label="用途说明" wide hint={scope === 'platform' ? '写给模型看：这个服务能做什么、什么时候用。' : '写给 Agent 看：什么时候该用这个连接器。'}>
                 {props => <Textarea {...props} rows={3} maxLength={2000} value={draft.description} onChange={event => set({ description: event.target.value })} />}
               </Field>

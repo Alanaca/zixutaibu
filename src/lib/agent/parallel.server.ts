@@ -127,8 +127,8 @@ export function createParallelExtension(kit: MemberKit, session: () => Harness, 
                 const member = collaborators.find(item => item.id === task.agentId);
                 if (member && task.agent !== undefined && task.agent !== roleOf(member)) throw new Error(`成员「${member.name}」的角色由用户设为 ${roleOf(member)}，agent 不填或填写相同角色`);
                 const profile = kit.role(member ? roleOf(member) : task.agent, 'parallel');
-                const identity = profile.name === DEFAULT_AGENT_PROFILE && task.system ? `你是太卜${systemTitle(task.system)}专项分析助手。`
-                    : `你是太卜协作成员，角色是${profile.displayName}${task.system ? `，以 ${task.system}（${systemTitle(task.system)}）方法为准` : ''}。`;
+                const identity = profile.name === DEFAULT_AGENT_PROFILE && task.system ? `你是知卜${systemTitle(task.system)}专项分析助手。`
+                    : `你是知卜协作成员，角色是${profile.displayName}${task.system ? `，以 ${task.system}（${systemTitle(task.system)}）方法为准` : ''}。`;
                 const setup = await kit.setup({ profile, system: task.system, identity });
                 // A role's own model stands in for a platform model only: a member on the user's own model keeps it.
                 return { member, setup: member && isByokRef(member.model) ? { ...setup, model: undefined } : setup };

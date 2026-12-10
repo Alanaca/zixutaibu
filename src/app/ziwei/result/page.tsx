@@ -290,7 +290,7 @@ function ZiweiResultContent() {
         router.push(`/ziwei?${params.toString()}`);
     }, [resolvedFormData, chartId, router]);
 
-    /** 落库（不带提示）：「保存」与「问太卜」共用，返回记录 ID。 */
+    /** 落库（不带提示）：「保存」与「问知卜」共用，返回记录 ID。 */
     const persistChart = useCallback(async (): Promise<string | null> => {
         if (!output || !resolvedFormData || !userId) return null;
         const payload = {
@@ -331,7 +331,7 @@ function ZiweiResultContent() {
         router.replace(`/ziwei/result?chart=${savedId}`);
     }, [output, persistChart, resolvedFormData, router, saveOnce, saving, showToast, userId]);
 
-    /** 问太卜：未保存时先落库，再带上命盘进入 AI 对话。 */
+    /** 问知卜：未保存时先落库，再带上命盘进入 AI 对话。 */
     const handleAsk = useCallback(async () => {
         if (!resolvedFormData || !output) return;
         const savedId = chartId ?? (userId ? await saveOnce(persistChart) : null);
@@ -355,7 +355,7 @@ function ZiweiResultContent() {
         }
         const url = window.location.href;
         if (navigator.share) {
-            try { await navigator.share({ title: `${resolvedFormData.name}的紫微命盘 - 太卜`, text: `查看${resolvedFormData.name}的紫微斗数命盘`, url }); } catch { }
+            try { await navigator.share({ title: `${resolvedFormData.name}的紫微命盘 - 知卜`, text: `查看${resolvedFormData.name}的紫微斗数命盘`, url }); } catch { }
         } else {
             try { await navigator.clipboard.writeText(url); showToast('success', '链接已复制到剪贴板'); } catch { showToast('error', '复制链接失败'); }
         }
@@ -505,7 +505,7 @@ function ZiweiResultContent() {
                                 <div className="min-w-0">
                                     <p className="font-display text-[17px]">点任意宫位，三方四正连线随之切换</p>
                                     <AIFeatureGate>
-                                        <p className="mt-1 text-[13px] text-foreground-secondary">也可以直接问太卜：「我现在这个大限适合创业吗？」</p>
+                                        <p className="mt-1 text-[13px] text-foreground-secondary">也可以直接问知卜：「我现在这个大限适合创业吗？」</p>
                                     </AIFeatureGate>
                                 </div>
                                 <div className="flex shrink-0 gap-2">
@@ -547,7 +547,7 @@ function ZiweiResultContent() {
                 </div>
             </div>
 
-            <ResultMobileActions saving={saving} saved={saved} onSave={() => { void handleSave(); }} ask={{ label: '问太卜', onClick: handleAsk }} />
+            <ResultMobileActions saving={saving} saved={saved} onSave={() => { void handleSave(); }} ask={{ label: '问知卜', onClick: handleAsk }} />
             <CopyTextModal
                 isOpen={showCopyModal}
                 value={copyDetailLevel}

@@ -133,13 +133,13 @@ export function Header() {
 
     // 获取当前页面标题
     const getPageTitle = () => {
-        if (!pathname) return '太卜';
+        if (!pathname) return '知卜';
         for (const key of ROUTE_LABEL_KEYS) {
             if (pathname.startsWith(key)) {
                 return ROUTE_LABELS[key];
             }
         }
-        return '太卜';
+        return '知卜';
     };
 
     // 页面可通过 useHeaderTitle 提供更具体的标题（如命盘主人姓名）

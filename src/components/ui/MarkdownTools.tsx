@@ -76,7 +76,7 @@ export function MarkdownTable({ children }: { children: ReactNode }) {
     const copy = async () => { try { await navigator.clipboard.writeText(rows().map(row => row.join('\t')).join('\n')); showToast('success', '已复制表格'); } catch { showToast('error', '复制失败'); } };
     const csv = () => {
         const url = URL.createObjectURL(new Blob([tableCsv(rows())], { type: 'text/csv;charset=utf-8' }));
-        const link = document.createElement('a'); link.href = url; link.download = '太卜-表格.csv'; link.click();
+        const link = document.createElement('a'); link.href = url; link.download = '知卜-表格.csv'; link.click();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
     };
     return <div className="markdown-table-container">

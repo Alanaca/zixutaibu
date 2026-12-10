@@ -1,6 +1,6 @@
-# 太卜工程与设计规范
+# 知卜工程与设计规范
 
-本目录是太卜研发规范的统一入口。它约束新代码、重构和评审，也解释为什么项目采用当前的模块边界与验证方式。
+本目录是知卜研发规范的统一入口。它约束新代码、重构和评审，也解释为什么项目采用当前的模块边界与验证方式。
 
 > 本文描述规范本身；运行架构见 [项目架构](../manual/Architecture.md)，Agent 专项契约见 [Agent 手册](../manual/Agent.md)，算法口径见 `packages/core/ALGORITHM_RULES.md`。
 
@@ -47,7 +47,7 @@
 - TypeScript strict、ESLint、架构守卫和分层测试；
 - Better Auth、ScopedDb、PostgreSQL RLS、Redis/BullMQ 与 Worker 边界。
 
-Base UI + 太卜令牌已用于基础组件建设（`components.json` 保留了 shadcn CLI 配置，组件源码均已按太卜令牌改写）：设置中心、后台管理、通用业务页、聊天菜单/浮层与表单控件已迁移；`src/components/ui` 之外不再有原生按钮、文本输入或 textarea。聊天 composer 与 Agent 工作区的实测几何、盘面与占术专用控件保留领域样式，但交互统一走共享组件。可用组件、覆盖范围与例外以 `components.md` 与 `src/components/ui` 当前源码为准；必须保留太卜视觉令牌，不能导入 shadcn 默认主题把全站换成另一套皮肤。
+Base UI + 知卜令牌已用于基础组件建设（`components.json` 保留了 shadcn CLI 配置，组件源码均已按知卜令牌改写）：设置中心、后台管理、通用业务页、聊天菜单/浮层与表单控件已迁移；`src/components/ui` 之外不再有原生按钮、文本输入或 textarea。聊天 composer 与 Agent 工作区的实测几何、盘面与占术专用控件保留领域样式，但交互统一走共享组件。可用组件、覆盖范围与例外以 `components.md` 与 `src/components/ui` 当前源码为准；必须保留知卜视觉令牌，不能导入 shadcn 默认主题把全站换成另一套皮肤。
 
 ## 5. 变更的基本工作流
 
@@ -103,6 +103,6 @@ Base UI + 太卜令牌已用于基础组件建设（`components.json` 保留了 
 
 ## 8. 外部参考的使用原则
 
-本项目参考 Supabase 的共享 UI 与模块化规则、Cal.com 的严格类型和可审查变更实践，并采用 W3C、OWASP、Conventional Commits 等公开标准。参考不等于复制：其他项目的数据库、部署、翻译、PR 大小或许可流程不自动成为太卜规则。
+本项目参考 Supabase 的共享 UI 与模块化规则、Cal.com 的严格类型和可审查变更实践，并采用 W3C、OWASP、Conventional Commits 等公开标准。参考不等于复制：其他项目的数据库、部署、翻译、PR 大小或许可流程不自动成为知卜规则。
 
 关键外部依据链接在各专项文档末尾给出。经验性建议若没有项目内验证，不应包装成绝对结论。

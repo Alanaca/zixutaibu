@@ -49,7 +49,7 @@ function MBTIResultContent() {
     const isTestMode = result ? (!isViewMode && result.scores && result.percentages) : false;
     const readingId = result?.readingId;
 
-    /** 问太卜：带上已保存的 MBTI 结果进入 AI 对话。 */
+    /** 问知卜：带上已保存的 MBTI 结果进入 AI 对话。 */
     const handleAsk = () => {
         if (!result) return;
         openChatWithResult(router, {
@@ -95,9 +95,9 @@ function MBTIResultContent() {
                     <section className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border-[0.5px] border-border bg-surface px-4 py-4 lg:px-6">
                         <div className="flex min-w-0 flex-col gap-1">
                             <h2 className="inline-flex items-center gap-2 font-display text-[17px] font-medium"><Sparkles className="h-4 w-4 text-clay" aria-hidden="true" />AI 深度分析</h2>
-                            <p className="text-sm text-foreground-secondary">带上你的 MBTI 结果进入 AI 对话，由太卜在对话里展开分析。</p>
+                            <p className="text-sm text-foreground-secondary">带上你的 MBTI 结果进入 AI 对话，由知卜在对话里展开分析。</p>
                         </div>
-                        <Button unstyled type="button" onClick={handleAsk} className="h-11 rounded-xl bg-accent px-6 text-sm font-medium text-on-accent transition-colors hover:bg-accent-hover">问太卜</Button>
+                        <Button unstyled type="button" onClick={handleAsk} className="h-11 rounded-xl bg-accent px-6 text-sm font-medium text-on-accent transition-colors hover:bg-accent-hover">问知卜</Button>
                     </section>
                 )}
 

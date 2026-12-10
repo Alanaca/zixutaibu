@@ -145,7 +145,7 @@ function evidenceHeading(item: AgentEvidence) {
         meta: [AGENT_EVIDENCE_LABELS[item.kind], item.result.source, item.result.method && SEARCH_METHOD_LABELS[item.result.method]].filter(Boolean).join(' · '),
     };
     const saved = parseChartReference(item.focus.reference)?.source !== 'artifact';
-    return { title: getAgentEvidenceTitle(item), meta: saved ? '已存资料' : '太卜 Core 计算结果' };
+    return { title: getAgentEvidenceTitle(item), meta: saved ? '已存资料' : '知卜 Core 计算结果' };
 }
 
 /**
@@ -406,7 +406,7 @@ export function HistoryView({ tools, runStatus, step }: { tools: AgentToolPart[]
                 {hits.map((hit, index) => <li key={`${hit.conversationId}:${hit.messageId ?? index}`}>
                     <strong>
                         <Link href={historyConversationHref(hit)}>{hit.title}</Link>
-                        <small>{[hit.updatedAt && new Date(hit.updatedAt).toLocaleDateString('zh-CN'), hit.role === 'user' ? '你的提问' : '太卜的回答'].filter(Boolean).join(' · ')}</small>
+                        <small>{[hit.updatedAt && new Date(hit.updatedAt).toLocaleDateString('zh-CN'), hit.role === 'user' ? '你的提问' : '知卜的回答'].filter(Boolean).join(' · ')}</small>
                     </strong>
                     <blockquote>{hit.excerpt}</blockquote>
                     {hit.role === 'user' && hit.reply && <small>回答：{hit.reply}</small>}
@@ -464,7 +464,7 @@ export function MethodView({ tools, runStatus, step }: { tools: AgentToolPart[];
     const guide = getAgentMethod(tool);
     return <section className="agent-ws-view" aria-labelledby={id}>
         <WorkspaceViewHeading id={id} kicker={kickerOf(step, '内置方法', guide && `版本 ${guide.version}`, '只读')} title={guide?.title ?? inputText(tool, 'name') ?? inputText(tool, 'id') ?? '方法'}>
-            方法只规定解读步骤；排盘仍由太卜 Core 计算，不增加任何执行权限。
+            方法只规定解读步骤；排盘仍由知卜 Core 计算，不增加任何执行权限。
         </WorkspaceViewHeading>
         {tool.status !== 'completed' ? <WorkspaceToolPending tool={tool} runStatus={runStatus} running="正在加载方法…" />
             : !guide ? <WorkspaceTextFallback tool={tool} note="方法格式无法识别，已显示原始返回。" />

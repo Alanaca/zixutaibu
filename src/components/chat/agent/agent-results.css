@@ -231,7 +231,7 @@
 .agent-archive-receipt { display: flex; align-items: flex-start; gap: 8px; margin: 0; font-size: calc(12.5 / 16 * 1rem); color: var(--foreground-secondary); overflow-wrap: anywhere; }
 .agent-archive-receipt > svg { flex-shrink: 0; margin-top: 3px; color: var(--accent-hover); }
 .agent-archive-list { display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; list-style: none; }
-/* 「太卜正在查看」：跟随进行中的任务时，模型的焦点落到一处，那一格由内向外闪两下，读者的视线跟着落过去；
+/* 「知卜正在查看」：跟随进行中的任务时，模型的焦点落到一处，那一格由内向外闪两下，读者的视线跟着落过去；
    定位图标随之呼吸，焦点说明与位置标签淡入。焦点每换一次，新亮起的格子重新播放。
    回看已结束的任务、切换标签重新挂载时只静态高亮，不再闪。 */
 @keyframes agent-look-ping { from { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--accent) 55%, transparent); } to { box-shadow: inset 0 0 0 14px transparent; } }

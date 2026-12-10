@@ -66,7 +66,7 @@ jobs:
             echo "suffix=" >> "$GITHUB_OUTPUT"
             echo "latest=auto" >> "$GITHUB_OUTPUT"
           fi
-          description="太卜 $TAG：将传统命理文化与 AI 深度融合的自托管应用（Next.js、PostgreSQL、Redis）。更新说明见 $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/$TAG"
+          description="知卜 $TAG：将传统命理文化与 AI 深度融合的自托管应用（Next.js、PostgreSQL、Redis）。更新说明见 $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases/tag/$TAG"
           echo "description=$description" >> "$GITHUB_OUTPUT"
 
       - name: Image metadata
@@ -83,12 +83,12 @@ jobs:
           tags: |
             type=semver,pattern={{raw}},value=${{ inputs.tag || github.ref_name }}
           labels: |
-            org.opencontainers.image.title=太卜
+            org.opencontainers.image.title=知卜
             org.opencontainers.image.description=${{ steps.release.outputs.description }}
             org.opencontainers.image.licenses=AGPL-3.0-only
             org.opencontainers.image.documentation=${{ github.server_url }}/${{ github.repository }}/blob/${{ inputs.tag || github.ref_name }}/docs/manual/Self-Hosting.md
           annotations: |
-            org.opencontainers.image.title=太卜
+            org.opencontainers.image.title=知卜
             org.opencontainers.image.description=${{ steps.release.outputs.description }}
             org.opencontainers.image.licenses=AGPL-3.0-only
             org.opencontainers.image.documentation=${{ github.server_url }}/${{ github.repository }}/blob/${{ inputs.tag || github.ref_name }}/docs/manual/Self-Hosting.md
@@ -150,4 +150,4 @@ jobs:
           prerelease=()
           case "$VERSION" in *-*) prerelease=(--prerelease) ;; esac
           gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag \
-            --title "太卜 $TAG" --notes-file "$notes" "${prerelease[@]}"
+            --title "知卜 $TAG" --notes-file "$notes" "${prerelease[@]}"

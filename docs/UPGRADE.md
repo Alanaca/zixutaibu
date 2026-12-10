@@ -70,7 +70,7 @@ sudo ROOT=/opt/taibu/source deploy/install-updater.sh
 并在 `compose.env` 写入 `TAIBU_RUN_DIR=/run/taibu`，让 Web 容器与主机共用信号目录。之后：
 
 1. 系统每 6 小时向 GitHub Releases 查询一次最新版本（超时 3 秒，失败时沿用缓存，不影响站点）；
-2. 管理员点侧栏「太卜」右侧的版本号，在弹窗中查看发布说明与升级须知；
+2. 管理员点侧栏「知卜」右侧的版本号，在弹窗中查看发布说明与升级须知；
 3. 没有进行中的 Agent 任务时点「立即更新」。主机服务接到请求后执行 `deploy/deploy.sh <tag>`，结果写入「设置 → 日志 → 部署日志」。
 
 不想立即更新时点「忽略此版本」，提示会隐藏到下一个版本发布。

@@ -258,10 +258,10 @@ export function ScheduleEditor({
 
         <div className="sched-body">
           <div className="sched-prompt-block">
-            <Textarea className="sched-prompt" rows={6} aria-label="要太卜做什么" value={draft.prompt} maxLength={AGENT_SCHEDULE_PROMPT_MAX}
+            <Textarea className="sched-prompt" rows={6} aria-label="要知卜做什么" value={draft.prompt} maxLength={AGENT_SCHEDULE_PROMPT_MAX}
               disabled={saving} placeholder="说明…例如：结合我的命盘，每天早上给我今天的工作与生活提示。"
               onChange={event => patch({ prompt: event.target.value })} />
-            <p className="sched-hint">像平时聊天一样写需求即可；绑定命盘会像聊天里的资料引用一起交给太卜。</p>
+            <p className="sched-hint">像平时聊天一样写需求即可；绑定命盘会像聊天里的资料引用一起交给知卜。</p>
           </div>
 
           <div className="sched-group" role="group" aria-label="运行时间">

@@ -14,7 +14,7 @@ export async function downloadConversationExport(conversationId: string, format:
     const url = URL.createObjectURL(await response.blob());
     const link = document.createElement('a');
     link.href = url;
-    link.download = `太卜-对话.${format}`;
+    link.download = `知卜-对话.${format}`;
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

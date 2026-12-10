@@ -189,7 +189,7 @@ export function AgentQuestionDock({ question, questions: supplied, questionId, s
         const done = questions.filter(answered).length;
         return <div className="agent-question-strip" role="group" aria-label="等待回答">
             <span className="agent-question-pulse" aria-hidden="true" />
-            <span>{done > 0 ? <>太卜在等你回答<small> · 已答 {done}/{questions.length}</small></> : `太卜在等你回答 ${questions.length} 个问题`}</span>
+            <span>{done > 0 ? <>知卜在等你回答<small> · 已答 {done}/{questions.length}</small></> : `知卜在等你回答 ${questions.length} 个问题`}</span>
             <Button unstyled type="button" className="agent-question-strip-stop" disabled={disabled} onClick={onStop}>停止任务</Button>
             <Button unstyled ref={expandRef} type="button" className="agent-question-strip-answer" onClick={expand}>{done > 0 ? '继续回答' : '回答问题'}</Button>
         </div>;
@@ -205,11 +205,11 @@ export function AgentQuestionDock({ question, questions: supplied, questionId, s
     const keys = options.length > 1 ? <><kbd>1</kbd>–<kbd>{Math.min(options.length, 9)}</kbd>{current.multiple ? '勾选' : '选择'}</>
         : current.allowCustom && !options.length ? <><kbd>Shift</kbd>+<kbd>Enter</kbd>换行</> : null;
 
-    return <section className="agent-question-dock" aria-label="太卜的问题" onKeyDown={onKeyDown}>
+    return <section className="agent-question-dock" aria-label="知卜的问题" onKeyDown={onKeyDown}>
         <header className="agent-question-head">
             <span className="agent-question-eyebrow">
                 <span className="agent-question-pulse" aria-hidden="true" />
-                <span>{current.header ?? (questions.length > 1 ? `第 ${step + 1} 题` : '太卜想确认')}</span>
+                <span>{current.header ?? (questions.length > 1 ? `第 ${step + 1} 题` : '知卜想确认')}</span>
                 {/* 单选还是多选不在这里标：题干由模型写、常常自带说明，底栏的「选择 / 勾选」已经说明操作方式。 */}
                 {effective[current.id] === null && <small>已跳过</small>}
             </span>

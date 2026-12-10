@@ -126,12 +126,12 @@ export function getMethodToolDefinition(): ToolDefinition {
   return {
     name: METHOD_TOOL_NAME,
     title: '加载方法',
-    description: '解读太卜结果前加载对应的方法：该体系、流派或技法的角色、断法、工具流程与输出要求，附解读通则与工具约定；每个体系首次解读前加载一次。'
-      + `id 填方法 ID，或填刚调用的太卜工具名（得到该体系的默认方法）；${METHOD_CHOICE_RULE}`
+    description: '解读知卜结果前加载对应的方法：该体系、流派或技法的角色、断法、工具流程与输出要求，附解读通则与工具约定；每个体系首次解读前加载一次。'
+      + `id 填方法 ID，或填刚调用的知卜工具名（得到该体系的默认方法）；${METHOD_CHOICE_RULE}`
       + `方法：${methods.join('、')}。`,
     inputSchema: {
       type: 'object',
-      properties: { id: { type: 'string', minLength: 1, description: '方法 ID 或太卜工具名' } },
+      properties: { id: { type: 'string', minLength: 1, description: '方法 ID 或知卜工具名' } },
       required: ['id'],
       additionalProperties: false,
     },
@@ -154,7 +154,7 @@ export function renderMethodPrompt(name: string, question?: string): MethodPromp
   if (!method) throw new Error(`未知的方法：${name}`);
   const asked = question?.trim();
   const text = [
-    `以下是太卜「${method.title}」方法。请按方法中的断法与工具流程处理我的问题：盘面一律用太卜工具计算，不凭记忆推算干支、卦象、星曜。`,
+    `以下是知卜「${method.title}」方法。请按方法中的断法与工具流程处理我的问题：盘面一律用知卜工具计算，不凭记忆推算干支、卦象、星曜。`,
     renderMethod(method.name),
     asked ? `我的问题：\n\n${asked}` : '请先问我要问的事，并补齐方法需要的资料，再按流程计算与解读。',
   ].join('\n\n');

@@ -83,7 +83,7 @@ test('static HTML exports render GFM tables and block executable HTML, URLs and 
 test('private input contains stable attachment IDs without embedding upload data', () => {
     const message={content:'请查看资料',createdAt:'2026-10-24T15:51:30.000Z',attachments:{ids:['00000000-0000-4000-8000-000000000001'],fileName:'file'}} as Pick<ChatMessage, 'content'|'attachments'|'createdAt'>;
     const text=agentInputContent(message);
-    assert.match(text,/太卜资料:00000000/); assert.ok(!text.includes('base64')); assert.ok(!text.includes('http'));
+    assert.match(text,/知卜资料:00000000/); assert.ok(!text.includes('base64')); assert.ok(!text.includes('http'));
     assert.ok(!text.includes('发送时间'), 'undated without a time zone');
 });
 

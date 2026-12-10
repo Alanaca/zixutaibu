@@ -579,7 +579,7 @@ BEGIN
           IF NOT EXISTS(SELECT 1 FROM public.agent_schedule_runs sr WHERE sr.agent_run_id=r.id)
             AND coalesce((SELECT notifications_enabled AND notify_site FROM public.user_settings WHERE user_id=r.user_id),true) THEN
             INSERT INTO public.notifications(user_id,type,title,content,link,event_key,event_data)
-              VALUES(r.user_id,'system','太卜任务已结束','等待回答超时，任务已自动结束；可重新发起任务。',
+              VALUES(r.user_id,'system','知卜任务已结束','等待回答超时，任务已自动结束；可重新发起任务。',
                 '/chat?id='||r.conversation_id::text||'&mode=agent&message='||coalesce(r.public_message->>'id',''),
                 'agent-expired:'||r.id::text,
                 jsonb_build_object('kind','agent','conversationId',r.conversation_id,'messageId',r.public_message->>'id','status','cancelled','reason','ask_timeout'))
@@ -1392,7 +1392,7 @@ BEGIN
   IF NEW.status IN ('completed','failed') AND EXISTS(SELECT 1 FROM public.agent_schedule_runs WHERE agent_run_id=NEW.id) THEN RETURN NEW; END IF;
   IF NOT coalesce((SELECT notifications_enabled AND notify_site FROM public.user_settings WHERE user_id=NEW.user_id),true) THEN RETURN NEW; END IF;
   event:='agent:'||NEW.id::text||':'||NEW.status||CASE WHEN NEW.status='awaiting_input' THEN ':'||coalesce(NEW.checkpoint->>'questionId','legacy') ELSE '' END;
-  heading:=CASE NEW.status WHEN 'completed' THEN '太卜任务完成' WHEN 'failed' THEN '太卜任务未完成' ELSE '太卜需要你补充信息' END;
+  heading:=CASE NEW.status WHEN 'completed' THEN '知卜任务完成' WHEN 'failed' THEN '知卜任务未完成' ELSE '知卜需要你补充信息' END;
   target_message:=NEW.public_message->>'id';
   INSERT INTO public.notifications(user_id,type,title,content,link,event_key,event_data)
     VALUES(NEW.user_id,'system',heading,coalesce(NEW.input->>'title','打开对话查看任务'),'/chat?id='||NEW.conversation_id::text||'&mode=agent&message='||coalesce(target_message,''),event,jsonb_build_object('kind','agent','conversationId',NEW.conversation_id,'messageId',target_message,'questionId',NEW.checkpoint->>'questionId','status',NEW.status))

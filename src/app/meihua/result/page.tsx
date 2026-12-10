@@ -1,7 +1,7 @@
 /**
  * 梅花易数结果页
  *
- * 标题区以体用关系为题（所问 · 起卦方式 · 时间），桌面端右侧为更多 · 保存 · 问太卜；
+ * 标题区以体用关系为题（所问 · 起卦方式 · 时间），桌面端右侧为更多 · 保存 · 问知卜；
  * 干支月令条、本互变三卦、体用推演；解读统一进入 AI 对话。
  * 'use client'：结果来自 sessionStorage，含自动保存等交互状态。
  */
@@ -182,7 +182,7 @@ function MeihuaResultContent({ isCurrent }: { isCurrent: () => boolean }) {
     showToast(savedId ? 'success' : 'error', savedId ? '已保存到命理记录' : '保存失败，请重试');
   };
 
-  /** 问太卜：未保存时先落库，再带上卦象进入 AI 对话，由对话侧接手解读。 */
+  /** 问知卜：未保存时先落库，再带上卦象进入 AI 对话，由对话侧接手解读。 */
   const handleAsk = async () => {
     if (!bundle) return;
     const question = bundle.result.question?.trim();
@@ -237,14 +237,14 @@ function MeihuaResultContent({ isCurrent }: { isCurrent: () => boolean }) {
             <h1 className="hidden font-display text-[1.875rem] font-normal leading-tight lg:block">{relationTitle}</h1>
             <span className={`rounded-md px-2 py-0.5 text-[0.8125rem] lg:hidden ${result.bodyUseRelation.favorable ? 'bg-wood-soft text-success' : 'bg-fire-soft text-danger'}`}>{relationTitle}</span>
           </div>
-          <ResultHeaderActions actions={resultActions} actionsLabel="卦盘操作" save={saveState} ask={{ label: '问太卜', onClick: handleAsk }} />
+          <ResultHeaderActions actions={resultActions} actionsLabel="卦盘操作" save={saveState} ask={{ label: '问知卜', onClick: handleAsk }} />
         </header>
 
         <MeihuaChart chart={bundle.canonicalJson} showDerived={false} showFacts={false} />
 
       </div>
 
-      <ResultMobileActions saving={saving} saved={Boolean(divinationId)} saveDisabled={sessionLoading} onSave={saveState.onSave} ask={{ label: '问太卜', onClick: handleAsk }} />
+      <ResultMobileActions saving={saving} saved={Boolean(divinationId)} saveDisabled={sessionLoading} onSave={saveState.onSave} ask={{ label: '问知卜', onClick: handleAsk }} />
       <AuthModal isOpen={showAuthModal} onClose={() => setShowAuthModal(false)} />
     </div>
   );

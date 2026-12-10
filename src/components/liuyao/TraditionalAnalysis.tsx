@@ -15,7 +15,7 @@ import { wuxingTextClass } from '@/components/liuyao/wuxing-tone';
 
 interface TraditionalAnalysisProps {
     analysis: LiuyaoCanonicalJSON;
-    /** 盘面要点卡底部的操作（如「让太卜断这一卦」），作为卡片纵向 flex 的末项渲染，可用 mt-auto 贴底。 */
+    /** 盘面要点卡底部的操作（如「让知卜断这一卦」），作为卡片纵向 flex 的末项渲染，可用 mt-auto 贴底。 */
     highlightAction?: ReactNode;
 }
 

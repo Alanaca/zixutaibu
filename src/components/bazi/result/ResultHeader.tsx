@@ -47,7 +47,7 @@ export function ResultHeader({
     onCopy: () => void;
     onCopyJson?: () => void;
     onShare: () => void;
-    /** 覆盖默认的「问太卜」链接：传入后改为按钮，用于把当前命盘带进 AI 对话。 */
+    /** 覆盖默认的「问知卜」链接：传入后改为按钮，用于把当前命盘带进 AI 对话。 */
     ask?: { label: string; onClick: () => void };
     /** 标题区（姓名 + 出生信息），渲染在操作按钮左侧 */
     children?: ReactNode;
@@ -126,7 +126,7 @@ export function ResultHeader({
                                 href={ASK_TAIBU_HREF}
                                 className="inline-flex h-8 items-center rounded-md bg-accent px-3.5 text-sm font-medium text-on-accent transition-colors duration-150 hover:bg-accent-hover"
                             >
-                                问太卜
+                                问知卜
                             </Link>
                         )}
                     </AIFeatureGate>
@@ -137,12 +137,12 @@ export function ResultHeader({
 }
 
 /**
- * 移动端底部操作栏容器：左侧次要操作（children）+ 右侧问太卜主操作（桌面端由各页标题区承担）。
+ * 移动端底部操作栏容器：左侧次要操作（children）+ 右侧问知卜主操作（桌面端由各页标题区承担）。
  * 固定在底部导航之上；页面容器需在移动端预留约 6rem 的底部留白。
  */
 export function MobileActionBar({ children, ask }: {
     children: ReactNode;
-    /** 页内主操作（如六爻「问太卜」直接发起解读）；缺省时跳转 AI 对话「问太卜」，null 表示不显示。 */
+    /** 页内主操作（如六爻「问知卜」直接发起解读）；缺省时跳转 AI 对话「问知卜」，null 表示不显示。 */
     ask?: { label: string; onClick: () => void; disabled?: boolean } | null;
 }) {
     return (
@@ -160,7 +160,7 @@ export function MobileActionBar({ children, ask }: {
                     </Button>
                 ) : (
                     <Link href={ASK_TAIBU_HREF} className={MOBILE_ASK_CLASS}>
-                        问太卜
+                        问知卜
                     </Link>
                 )}
             </AIFeatureGate>}
@@ -168,7 +168,7 @@ export function MobileActionBar({ children, ask }: {
     );
 }
 
-/** 移动端底部操作栏：保存 + 问太卜。 */
+/** 移动端底部操作栏：保存 + 问知卜。 */
 export function ResultMobileActions({
     saving,
     saved,

@@ -129,7 +129,7 @@ export function createBackgroundAgents(kit: MemberKit, timeZone = DEFAULT_DIVINA
     const roleOf = (agent: Pick<BackgroundAgent, 'profile'>) => roles.find(role => role.name === (agent.profile ?? DEFAULT_AGENT_PROFILE));
     const label = (agent: Pick<BackgroundAgent, 'profile' | 'system'>) => memberTitle(roleOf(agent) ?? { name: agent.profile ?? DEFAULT_AGENT_PROFILE, displayName: agent.profile ?? '' }, agent.system);
     const prepare = (name: string, profile: AgentProfileView, system?: string) => kit.setup({ profile, system,
-        identity: `你是太卜后台子分析「${name}」，${profile.name === DEFAULT_AGENT_PROFILE && system ? `专攻${systemTitle(system)}` : `角色是${profile.displayName}${system ? `，以 ${system}（${systemTitle(system)}）方法为准` : ''}`}；主任务会陆续交给你任务，你记得此前的任务与结论。` });
+        identity: `你是知卜后台子分析「${name}」，${profile.name === DEFAULT_AGENT_PROFILE && system ? `专攻${systemTitle(system)}` : `角色是${profile.displayName}${system ? `，以 ${system}（${systemTitle(system)}）方法为准` : ''}`}；主任务会陆续交给你任务，你记得此前的任务与结论。` });
     /** Owned by an anchor of the main conversation, it starts as a copy of the main agent, then takes its role. */
     const createSubagent = async (tx: Tx, mainId: ConversationId, setup: MemberSetup) => {
         const anchor = await tx.createTask(Anchor, null, { ...BACKGROUND, conversationId: mainId });

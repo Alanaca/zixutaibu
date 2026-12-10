@@ -56,7 +56,7 @@ const positive = (value: unknown): number | undefined => (
   typeof value === 'number' && Number.isFinite(value) && value > 0 ? Math.round(value) : undefined
 );
 
-/** models.dev 的努力档位名字（low/medium/high/max…）→ 太卜的思考等级。 */
+/** models.dev 的努力档位名字（low/medium/high/max…）→ 知卜的思考等级。 */
 function thinkingLevelsOf(record: ModelsDevModelRecord): AIReasoningEffort[] {
   if (record.reasoning !== true || !Array.isArray(record.reasoning_options)) return [];
   const values = new Set<string>();

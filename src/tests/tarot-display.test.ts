@@ -58,15 +58,15 @@ test('tarot interpret entry only reveals the element summary once every card is 
 
     assert.deepEqual(getTarotInterpretCopy({ elements: fire, allRevealed: true, hasQuestion: true }), {
         title: '三张牌都是火元素',
-        description: '让太卜结合你的问题，把三张牌串成一个完整的故事',
+        description: '让知卜结合你的问题，把三张牌串成一个完整的故事',
     });
     assert.deepEqual(getTarotInterpretCopy({ elements: fire, allRevealed: false, hasQuestion: false }), {
         title: '把这三张牌串起来',
-        description: '让太卜把三张牌串成一个完整的故事',
+        description: '让知卜把三张牌串成一个完整的故事',
     });
     assert.equal(getTarotInterpretCopy({ elements: ['火', '水'], allRevealed: true, hasQuestion: false }).title, '把这两张牌串起来');
     assert.deepEqual(getTarotInterpretCopy({ elements: ['水'], allRevealed: true, hasQuestion: false }), {
         title: '听听这张牌的提醒',
-        description: '让太卜说说这张牌想提醒你什么',
+        description: '让知卜说说这张牌想提醒你什么',
     });
 });

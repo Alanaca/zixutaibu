@@ -105,9 +105,9 @@ export function AgentInteractiveChart({ value, tool, reference, focus, followMod
     ? { layout: board, located, locatedCells, marks, onSelect: reference && onAsk ? askEdge : undefined }
     : undefined;
   const text = getAgentToolText(tool);
-  // 盘面上方只留一行「太卜正在查看」，与追问、复制同一行；说明与位置清单收在「N 处」里。
+  // 盘面上方只留一行「知卜正在查看」，与追问、复制同一行；说明与位置清单收在「N 处」里。
   // 任务结束后不再说「正在」，改称它查看过的位置（与工具栏图标的说明一致）。
-  const label = model ? live ? '太卜正在查看' : '太卜查看的位置' : null;
+  const label = model ? live ? '知卜正在查看' : '知卜查看的位置' : null;
   const caption = model?.caption ?? null;
   const hasFocus = Boolean(label);
   // Agent 正在看某些位置时，盘面其余位置自动退后；指着任一位置时只亮它（样式见 agent-results.css）。

@@ -70,8 +70,8 @@ export function getTarotInterpretCopy({ elements, allRevealed, hasQuestion }: {
     const lead = hasQuestion ? '结合你的问题，' : '';
     const summary = allRevealed && getUniformTarotElement(elements) ? summarizeTarotElements(elements) : null;
     if (count <= 1) {
-        return { title: summary ?? '听听这张牌的提醒', description: `让太卜${lead}说说这张牌想提醒你什么` };
+        return { title: summary ?? '听听这张牌的提醒', description: `让知卜${lead}说说这张牌想提醒你什么` };
     }
     const cards = formatTarotCardCount(count);
-    return { title: summary ?? `把这${cards}牌串起来`, description: `让太卜${lead}把${cards}牌串成一个完整的故事` };
+    return { title: summary ?? `把这${cards}牌串起来`, description: `让知卜${lead}把${cards}牌串成一个完整的故事` };
 }

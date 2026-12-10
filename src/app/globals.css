@@ -2,7 +2,7 @@
 @import "./cds-tokens.css";
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* 品牌字（侧栏「太卜」）：霞鹜文楷，只子集了这两个字，1KB。 */
+/* 品牌字（侧栏「知卜」）：霞鹜文楷，只子集了这两个字，1KB。 */
 @font-face {
   font-family: "Taibu Brand";
   src: url("/fonts/taibu-brand-zh.woff2") format("woff2");
@@ -317,7 +317,7 @@
   --font-mono: "SFMono-Regular", "JetBrains Mono", "Menlo", "Monaco", "Consolas", "Liberation Mono", monospace;
   /* claude 的衬线字体只有 Latin（anthropic-serif）；CJK 实际回退到 PingFang 无衬线。这里按同一行为：Latin Georgia，CJK 回退 sans。 */
   --font-display: Georgia, "Times New Roman", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
-  /* 品牌名用楷体；子集只含「太卜」，其余字符回退系统楷体再回退衬线。 */
+  /* 品牌名用楷体；子集只含「知卜」，其余字符回退系统楷体再回退衬线。 */
   --font-brand: "Taibu Brand", "Kaiti SC", "STKaiti", "KaiTi", "TW-Kai", Georgia, "Times New Roman", serif;
   /* 圆角刻度（Claude cds 实测：chip 5 / 控件 6 / 行 8 / 卡片 10 / 输入框 14） */
   --radius-md: .375rem;
@@ -623,3 +623,14 @@ body,
 
 /* Beta 标记：灰色小字，不占交互。 */
 .beta-badge { display: inline-flex; flex-shrink: 0; align-items: center; font-size: 9px; line-height: 1; font-weight: 500; letter-spacing: .04em; color: var(--foreground-tertiary); transform: translateY(2px); }
+
+/* ===== 知卜品牌符号：月牙眼光 · 流光动效（v4） =====
+   底图是透明 PNG（黑线），深色模式 invert 反相成白线；光效由 SVG SMIL 驱动。
+   本文件只负责：主题反相、深色下光效提亮、减少动效时隐藏光效。 */
+.zb-brand-mark { display: block; overflow: visible; }
+.zb-brand-mark .zb-logo-img { display: block; }
+.dark .zb-brand-mark .zb-logo-img { filter: invert(1); }
+.dark .zb-brand-mark .zb-fx { filter: brightness(1.12) saturate(1.05); }
+@media (prefers-reduced-motion: reduce) {
+  .zb-brand-mark .zb-fx { display: none; }
+}

@@ -1,7 +1,7 @@
 /**
  * 隐私政策页面
  *
- * 阐述太卜如何收集、使用、保护用户个人信息
+ * 阐述知卜如何收集、使用、保护用户个人信息
  */
 import { LegalDocument, type LegalDocumentContent } from '@/components/common/LegalDocument';
 import { getSettingsCenterRouteTarget } from '@/lib/settings-center';
@@ -9,7 +9,7 @@ import { getSettingsCenterRouteTarget } from '@/lib/settings-center';
 const PRIVACY_POLICY: LegalDocumentContent = {
     title: '隐私政策',
     updatedAt: '2026 年 2 月 13 日',
-    intro: '太卜（以下简称"我们"）非常重视用户的隐私保护。本隐私政策阐述了我们如何收集、使用、存储和保护您的个人信息。我们承诺按照相关法律法规的要求，为用户提供安全可靠的服务。',
+    intro: '知卜（以下简称"我们"）非常重视用户的隐私保护。本隐私政策阐述了我们如何收集、使用、存储和保护您的个人信息。我们承诺按照相关法律法规的要求，为用户提供安全可靠的服务。',
     sections: [
         {
             id: 'collection',

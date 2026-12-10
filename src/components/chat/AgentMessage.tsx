@@ -78,7 +78,7 @@ export function AgentMessage({ data, actions, citationLabels }: { data: AgentMes
     <div className="agent-message" data-agent-run-id={data.runId} data-agent-status={data.status}>
       <div className="agent-message-heading">
         <BrandMark className="agent-avatar" compact />
-        <span className="agent-name">太卜</span>
+        <span className="agent-name">知卜</span>
         <AgentLiveStatus data={data} />
         {/* 进行中由底部那一行实时说明，失败由错误提示说明；这里只给没有别处交代的结局：已停止、没有原因的失败。 */}
         {(data.status === 'cancelled' || (data.status === 'failed' && !data.error)) && <AgentStatus status={data.status} />}

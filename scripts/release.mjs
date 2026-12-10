@@ -201,7 +201,7 @@ async function prepare(options) {
   await git('add', 'package.json', 'CHANGELOG.md');
   await git('commit', '-m', `chore(release): ${tag}`);
   // verbatim: the default cleanup would strip the notes' ### headings as comments.
-  await git('tag', '-a', tag, '--cleanup=verbatim', '-m', `太卜 ${tag}\n\n${extractSection(section, version)}`);
+  await git('tag', '-a', tag, '--cleanup=verbatim', '-m', `知卜 ${tag}\n\n${extractSection(section, version)}`);
   const branch = (await git('rev-parse', '--abbrev-ref', 'HEAD')).trim();
   console.log(`已在本地提交并打上标签 ${tag}，没有推送。核对 CHANGELOG.md 后执行：`);
   console.log(`  git push origin ${branch} ${tag}`);

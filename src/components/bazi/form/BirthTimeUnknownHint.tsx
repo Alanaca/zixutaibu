@@ -26,7 +26,7 @@ export function BirthTimeUnknownHint({ formData, className = '' }: { formData?: 
         <span className={`text-[13px] leading-relaxed text-foreground-tertiary ${className}`}>
             不知道出生时辰？
             <Link href={`/chat?mode=agent&draft=${encodeURIComponent(draft)}`} className="text-accent underline-offset-2 hover:underline">
-                让太卜帮帮你
+                让知卜帮帮你
             </Link>
         </span>
     );

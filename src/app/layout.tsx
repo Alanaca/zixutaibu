@@ -73,23 +73,23 @@ const themeInitScript = `
 // SEO 元数据配置
 export const metadata: Metadata = {
   title: {
-    default: "太卜",
-    template: "%s | 太卜"
+    default: "知卜",
+    template: "%s | 知卜"
   },
   description: "将传统命理文化与前沿AI技术深度融合，为您提供专业、私密、便捷的命理咨询服务。八字精批、紫微斗数、塔罗占卜等多种命理体系。",
   keywords: ["命理", "八字", "AI算命", "紫微斗数", "塔罗", "运势", "命盘分析"],
-  authors: [{ name: "太卜" }],
-  creator: "太卜",
+  authors: [{ name: "知卜" }],
+  creator: "知卜",
   openGraph: {
     type: "website",
     locale: "zh_CN",
-    siteName: "太卜",
-    title: "太卜",
+    siteName: "知卜",
+    title: "知卜",
     description: "AI 驱动的命理分析与占术解读，记忆式对话与可核查的排盘依据",
   },
   twitter: {
     card: "summary_large_image",
-    title: "太卜",
+    title: "知卜",
     description: "AI驱动的个性化命理分析",
   },
   icons: {

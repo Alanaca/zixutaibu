@@ -37,7 +37,7 @@ const history: ChatMessage[] = [
         chartInfo: { baziName: '张三' },
     },
     {
-        id: 'a1', role: 'assistant', content: '最终回答', createdAt: '2026-10-19T00:00:02.000Z', model: 'private-model-key', modelName: '太卜演示',
+        id: 'a1', role: 'assistant', content: '最终回答', createdAt: '2026-10-19T00:00:02.000Z', model: 'private-model-key', modelName: '知卜演示',
         reasoning: '思考过程', metadata: { sources: [{ type: 'mention', name: '张三' }], promptDiagnostics: { prompt: '系统提示词' } },
         versions: [{ userContent: '旧问题', aiContent: '旧版本', createdAt: '2026-10-18T00:00:00.000Z' }], currentVersionIndex: 1,
         agent,
@@ -71,7 +71,7 @@ test('snapshot keeps the visible branch only and strips ids, names, versions and
     const snapshot = buildShareSnapshot(history, { includeCharts: false });
     assert.deepEqual(snapshot, [
         { role: 'user', content: '帮我看看这个盘', createdAt: '2026-10-19T00:00:01.000Z', attachments: ['资料.txt'], mentionTypes: ['bazi_chart'] },
-        { role: 'assistant', content: '最终回答', createdAt: '2026-10-19T00:00:02.000Z', modelName: '太卜演示', references: 1, sources: [{ title: '公开资料', url: 'https://example.com/a' }] },
+        { role: 'assistant', content: '最终回答', createdAt: '2026-10-19T00:00:02.000Z', modelName: '知卜演示', references: 1, sources: [{ title: '公开资料', url: 'https://example.com/a' }] },
     ]);
     const serialized = JSON.stringify(snapshot);
     for (const secret of ['系统提示词', 'chart-private-id', '张三', 'attachment-private-id', 'private-model-key', '思考过程', '旧版本', 'run-private', '内部推理', 'sk-secret', 'private-output', '年柱', '补充出生时间', 'javascript:', '来源全文']) {

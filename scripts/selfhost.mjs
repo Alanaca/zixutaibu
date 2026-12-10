@@ -195,7 +195,7 @@ async function writeEnvironment(config) {
     SMTP_HOST: 'mailpit',
     SMTP_PORT: '1025',
     SMTP_SECURE: 'false',
-    SMTP_FROM: 'Taibu <no-reply@taibu.local>',
+    SMTP_FROM: 'Zhibu <no-reply@taibu.local>',
     INTERNAL_API_SECRET: config.INTERNAL_API_SECRET,
     AGENT_CREDENTIAL_ENCRYPTION_KEY: config.AGENT_CREDENTIAL_ENCRYPTION_KEY,
     AGENT_WORKER_CONCURRENCY: '2',

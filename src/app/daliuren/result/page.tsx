@@ -34,7 +34,7 @@ import {
 
 const PILLAR_LABELS = ['年', '月', '日', '时'] as const;
 const MENU_ICON_CLASS = 'h-4 w-4';
-const ASK_LABEL = '问太卜';
+const ASK_LABEL = '问知卜';
 
 type DaliurenSessionParams = Record<string, unknown> & {
     date?: string;
@@ -161,7 +161,7 @@ function DaliurenResultContent({ isCurrent }: { isCurrent: () => boolean }) {
         showToast(savedId ? 'success' : 'error', savedId ? '已保存到命理记录' : '保存失败，请重试');
     };
 
-    /** 「问太卜」：未保存时先落库，再带上课盘进入 AI 对话。 */
+    /** 「问知卜」：未保存时先落库，再带上课盘进入 AI 对话。 */
     const handleAskTaibu = async () => {
         const question = canonicalResult?.基本信息.占事?.trim();
         const savedId = divinationId ?? (userId && sessionParams && result ? await saveOnce(() => saveDivinationRecord(sessionParams, result)) : undefined);
@@ -215,8 +215,8 @@ function DaliurenResultContent({ isCurrent }: { isCurrent: () => boolean }) {
     };
 
     const aiEntry = (
-        <section aria-label="太卜推演" className="flex scroll-mt-24 flex-col gap-2.5 rounded-2xl border-[0.5px] border-border bg-panel px-5 py-[18px]">
-            <h2 className="font-display text-[17px] font-normal">让太卜推演事态</h2>
+        <section aria-label="知卜推演" className="flex scroll-mt-24 flex-col gap-2.5 rounded-2xl border-[0.5px] border-border bg-panel px-5 py-[18px]">
+            <h2 className="font-display text-[17px] font-normal">让知卜推演事态</h2>
             <p className="text-sm leading-relaxed text-foreground-secondary">结合三传、四课与本命行年，说明这件事的来龙去脉。</p>
             <Button unstyled type="button" onClick={handleAskTaibu} className="inline-flex h-[42px] items-center justify-center rounded-xl bg-foreground text-sm text-background transition-opacity hover:opacity-90">
                 {ASK_LABEL}

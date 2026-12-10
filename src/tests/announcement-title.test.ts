@@ -5,8 +5,8 @@ const load = () => require('../lib/announcement') as typeof import('../lib/annou
 
 test('公告标题取首个标题行，正文是它后面的内容', () => {
   const { getAnnouncementTitle, getAnnouncementBody } = load();
-  const content = '# 太卜 v1.2 发布\n\n本次更新了记录页与通知面板。\n\n- 第一条';
-  assert.equal(getAnnouncementTitle(content), '太卜 v1.2 发布');
+  const content = '# 知卜 v1.2 发布\n\n本次更新了记录页与通知面板。\n\n- 第一条';
+  assert.equal(getAnnouncementTitle(content), '知卜 v1.2 发布');
   assert.equal(getAnnouncementBody(content), '本次更新了记录页与通知面板。\n\n- 第一条');
 });
 
