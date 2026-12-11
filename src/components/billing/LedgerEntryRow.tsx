@@ -10,7 +10,7 @@ import { Button } from '@/components/ui/Button';
 import { ModelIcon } from '@/components/ui/ModelIcon';
 import type { LedgerEntryView } from '@/lib/billing/config';
 import { describeFunding, describeUsage, formatBillingTime, ledgerEntryTitle } from '@/lib/billing/format';
-import { formatUsd } from '@/lib/billing/money';
+import { formatCredits } from '@/lib/billing/credits';
 
 export function LedgerMarks({ entry }: { entry: Pick<LedgerEntryView, 'kind' | 'amountMicros' | 'usage'> }) {
     return <>
@@ -23,7 +23,7 @@ export function LedgerMarks({ entry }: { entry: Pick<LedgerEntryView, 'kind' | '
 export function LedgerAmount({ micros, signed = true }: { micros: number; signed?: boolean }) {
     return (
         <span className={`shrink-0 text-sm font-medium tabular-nums ${micros > 0 ? 'text-success' : 'text-foreground'}`}>
-            {formatUsd(micros, { precise: true, signed })}
+            {formatCredits(micros, { precise: true, signed })}
         </span>
     );
 }

@@ -20,7 +20,7 @@ import type { AgentAdminRun, AgentTaskConversation, AgentTaskNode, AgentTaskSubm
 import { formatAgentDuration } from '@/lib/agent/admin-metrics';
 import type { ReferenceCost } from '@/lib/billing/config';
 import { formatCount } from '@/lib/billing/format';
-import { formatUsd } from '@/lib/billing/money';
+import { formatCredits } from '@/lib/billing/credits';
 import { AgentPerformancePanel } from '@/components/admin/AgentPerformancePanel';
 import { Button } from '@/components/ui/Button';
 import { FilterChip } from '@/components/ui/FilterChip';
@@ -251,7 +251,7 @@ function RunDetailView({ detail, now, onClose }: { detail: RunDetail; now: numbe
                 <Field label="配置">{runModes(run)}</Field>
                 <Field label="Worker">{`${run.workerId ?? '无'} · fence ${run.fence}`}{run.cancelRequested ? ' · 已请求停止' : ''}</Field>
                 <Field label="租约至">{formatTime(run.leaseUntil)}</Field>
-                <Field label="计费">{BILLING[run.billing]}{detail.cost ? ` · ${formatUsd(detail.cost.spentMicros, { precise: true })}（${formatCount(detail.cost.calls)} 次调用）` : ''}</Field>
+                <Field label="计费">{BILLING[run.billing]}{detail.cost ? ` · ${formatCredits(detail.cost.spentMicros, { precise: true })}（${formatCount(detail.cost.calls)} 次调用）` : ''}</Field>
                 <Field label="创建 / 更新">{`${formatTime(run.createdAt)} / ${formatTime(run.updatedAt)}`}</Field>
             </dl>
             <div className="flex flex-wrap items-center justify-between gap-2">

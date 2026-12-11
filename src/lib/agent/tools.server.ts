@@ -26,7 +26,7 @@ import { imagePriceMicros, generateByokImageSet, generateImages, resolveImageMod
 import { MODEL_REQUEST_USER_AGENT } from "@/lib/ai/providers/ai-sdk-provider";
 import type { ByokKeyedModel } from "@/lib/byok/agent.server";
 import { agentSafeFetch } from "./safe-fetch.server";
-import { formatUsd } from "@/lib/billing/money";
+import { formatCredits } from "@/lib/billing/credits";
 import { GENERATED_IMAGE_MAX_COUNT, GENERATED_IMAGE_SIZES, type GeneratedImageSize } from "@/lib/images/generated";
 import { normalizeUserSettings } from "@/lib/user/settings";
 import { formatUserTime, resolveUserTimeZone } from "@/lib/ai/prompt-time";
@@ -733,7 +733,7 @@ export async function createAgentTools(
   const platformImage = options.images !== false && options.imageModel && 'platform' in options.imageModel ? options.imageModel.platform : null;
   const imageModel = options.images === false || ownImage ? null : await resolveImageModel(platformImage).catch(() => null);
   if (ownImage || imageModel) tools.push(
-    wrap('generate_image', `根据文字描述生成图片（文生图）：prompt 写清主体、场景与风格；size 可选 ${GENERATED_IMAGE_SIZES.join('、')}，默认 1024x1024；n 为本次张数，最多 ${GENERATED_IMAGE_MAX_COUNT}。单次任务最多生成 4 张，${imageModel ? `每张 ${formatUsd(imagePriceMicros(imageModel), { precise: true })}，从用户余额扣除` : '使用用户自己的生图模型，不计费'}。只在用户明确要求图片时使用，不要主动生图`,
+    wrap('generate_image', `根据文字描述生成图片（文生图）：prompt 写清主体、场景与风格；size 可选 ${GENERATED_IMAGE_SIZES.join('、')}，默认 1024x1024；n 为本次张数，最多 ${GENERATED_IMAGE_MAX_COUNT}。单次任务最多生成 4 张，${imageModel ? `每张 ${formatCredits(imagePriceMicros(imageModel), { precise: true })}，从用户余额扣除` : '使用用户自己的生图模型，不计费'}。只在用户明确要求图片时使用，不要主动生图`,
       obj({
         prompt: str({ minLength: 1, maxLength: GENERATED_IMAGE_PROMPT_MAX }),
         size: opt(literals(GENERATED_IMAGE_SIZES)),

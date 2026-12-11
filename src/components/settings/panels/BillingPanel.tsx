@@ -21,11 +21,12 @@ import { SoundWaveLoader } from '@/components/ui/SoundWaveLoader';
 import { useToast } from '@/components/ui/Toast';
 import { buyPlan, fetchBillingOrders, fetchBillingOverview, redeemCode, saveDeductOrder, startCheckout, submitCheckout } from '@/lib/billing/client';
 import {
-    DEDUCT_ORDERS, DEDUCT_ORDER_LABELS, MAX_TOPUP_USD, PAYMENT_ORDER_STATUS_LABELS, cnyForUsd, describePlanDuration,
+    DEDUCT_ORDERS, DEDUCT_ORDER_LABELS, MAX_TOPUP_USD, PAYMENT_ORDER_STATUS_LABELS, describePlanDuration,
     type BillingOverview, type BillingSummary, type DeductOrder, type PaymentOrderView, type SubscriptionPlanView,
 } from '@/lib/billing/config';
 import { formatBillingDay, formatBillingTime, windowLabel } from '@/lib/billing/format';
-import { formatUsd, isCentAmount, usdToMicros } from '@/lib/billing/money';
+import { isCentAmount, usdToMicros } from '@/lib/billing/money';
+import { formatCredits, formatCny } from '@/lib/billing/credits';
 
 const SECTION_HEADING = 'text-[13px] font-medium text-foreground-tertiary';
 const CARD = 'rounded-2xl border border-border bg-surface';
@@ -46,22 +47,22 @@ function BalanceCard({ summary, onDeductOrder }: { summary: BillingSummary; onDe
             <div className="flex flex-wrap items-end justify-between gap-4">
                 <div className="flex flex-col gap-1.5">
                     <span className="text-[13px] text-foreground-secondary">可用额度</span>
-                    <span className="font-display text-[2.5rem] leading-none tabular-nums text-foreground">{formatUsd(summary.spendableMicros)}</span>
+                    <span className="font-display text-[2.5rem] leading-none tabular-nums text-foreground">{formatCredits(summary.spendableMicros)}</span>
                 </div>
                 <dl className="flex gap-8 text-[13px]">
                     <div>
                         <dt className="flex items-center gap-1.5 text-foreground-tertiary"><WalletIcon size={14} />余额</dt>
-                        <dd className="mt-0.5 tabular-nums text-foreground">{formatUsd(summary.walletMicros)}</dd>
+                        <dd className="mt-0.5 tabular-nums text-foreground">{formatCredits(summary.walletMicros)}</dd>
                     </div>
                     <div>
                         <dt className="flex items-center gap-1.5 text-foreground-tertiary"><SubscriptionIcon size={14} />订阅剩余</dt>
-                        <dd className="mt-0.5 tabular-nums text-foreground">{formatUsd(summary.subscriptionMicros)}</dd>
+                        <dd className="mt-0.5 tabular-nums text-foreground">{formatCredits(summary.subscriptionMicros)}</dd>
                     </div>
                 </dl>
             </div>
             {summary.walletMicros < 0 ? (
                 <p className="text-[13px] leading-relaxed text-warning">
-                    上一次调用超出了余额，欠 {formatUsd(-summary.walletMicros, { precise: true })}，下次充值或兑换时抵扣。
+                    上一次调用超出了余额，欠 {formatCredits(-summary.walletMicros, { precise: true })}，下次充值或兑换时抵扣。
                 </p>
             ) : null}
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-border pt-4">
@@ -73,7 +74,7 @@ function BalanceCard({ summary, onDeductOrder }: { summary: BillingSummary; onDe
                 ))}
             </div>
             <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-                <p className="text-[13px] leading-relaxed text-foreground-secondary">免费模型记为 $0；自带 API Key 的自定义模型同样记一条日志，不扣费。</p>
+                <p className="text-[13px] leading-relaxed text-foreground-secondary">免费模型记为 0 积分；自带 API Key 的自定义模型同样记一条日志，不扣费。</p>
                 <SettingsCenterLink tab="usage-log" className="text-[13px] font-medium text-accent hover:underline">查看用量日志</SettingsCenterLink>
             </div>
         </section>
@@ -95,7 +96,7 @@ function Subscriptions({ summary }: { summary: BillingSummary }) {
                             <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
                                 <span className="text-sm font-medium text-foreground">{subscription.title}</span>
                                 <span className="text-[13px] tabular-nums text-foreground-secondary">
-                                    剩余 {formatUsd(left)} / {formatUsd(allowance)}
+                                    剩余 {formatCredits(left)} / {formatCredits(allowance)}
                                 </span>
                             </div>
                             <ul className="flex flex-col gap-2">
@@ -113,7 +114,7 @@ function Subscriptions({ summary }: { summary: BillingSummary }) {
                                                     <div className="h-full rounded-full bg-accent" style={{ width: `${usedPercent}%` }} />
                                                 </div>
                                                 <span className="shrink-0 text-[13px] tabular-nums text-foreground-secondary">
-                                                    剩余 {formatUsd(Math.max(limit.allowanceMicros - limit.usedMicros, 0))} / {formatUsd(limit.allowanceMicros)}
+                                                    剩余 {formatCredits(Math.max(limit.allowanceMicros - limit.usedMicros, 0))} / {formatCredits(limit.allowanceMicros)}
                                                 </span>
                                             </div>
                                             <span className="col-start-2 text-xs text-foreground-tertiary sm:col-start-3">
@@ -132,10 +133,11 @@ function Subscriptions({ summary }: { summary: BillingSummary }) {
     );
 }
 
-function PlanCard({ plan, payment, busy, onBuy, onPay }: {
+function PlanCard({ plan, payment, busy, cnyPerUsd, onBuy, onPay }: {
     plan: SubscriptionPlanView;
     payment: BillingOverview['payment'];
     busy: string | null;
+    cnyPerUsd: number;
     onBuy: (plan: SubscriptionPlanView) => void;
     onPay: (plan: SubscriptionPlanView, method: string) => void;
 }) {
@@ -146,12 +148,12 @@ function PlanCard({ plan, payment, busy, onBuy, onPay }: {
                 {plan.subtitle ? <span className="text-pretty text-[13px] text-foreground-secondary">{plan.subtitle}</span> : null}
             </div>
             <div className="flex items-baseline gap-1.5">
-                <span className="font-display text-2xl tabular-nums text-foreground">{plan.priceUsd ? formatUsd(usdToMicros(plan.priceUsd)) : '免费'}</span>
+                <span className="font-display text-2xl tabular-nums text-foreground">{plan.priceUsd ? formatCny(plan.priceUsd, cnyPerUsd) : '免费'}</span>
                 <span className="text-[13px] text-foreground-tertiary">/ {describePlanDuration(plan)}</span>
             </div>
             <ul className="text-[13px] leading-[1.7] text-foreground">
                 {plan.limits.map(limit => (
-                    <li key={limit.period}>{windowLabel(limit.period)} {formatUsd(limit.allowanceMicros)}</li>
+                    <li key={limit.period}>{windowLabel(limit.period)} {formatCredits(limit.allowanceMicros)}</li>
                 ))}
                 {plan.features.map(feature => <li key={feature}>{feature}</li>)}
             </ul>
@@ -180,7 +182,7 @@ function Orders({ orders }: { orders: PaymentOrderView[] }) {
                     <li key={order.id} className="flex items-center justify-between gap-4 border-t border-border px-4 py-3 first:border-t-0">
                         <div className="flex min-w-0 flex-col gap-0.5">
                             <span className="truncate text-sm text-foreground">
-                                {order.kind === 'topup' ? `充值 ${formatUsd(order.creditMicros ?? 0)}` : `购买「${order.planTitle ?? '套餐'}」`}
+                                {order.kind === 'topup' ? `充值 ${formatCredits(order.creditMicros ?? 0)}` : `购买「${order.planTitle ?? '套餐'}」`}
                             </span>
                             <span className="truncate text-xs text-foreground-tertiary">{formatBillingTime(order.createdAt)} · {order.tradeNo}</span>
                         </div>
@@ -262,7 +264,7 @@ function BillingContent() {
             setCode('');
             showToast('success', result.kind === 'subscription'
                 ? `已开通「${result.planTitle ?? '套餐'}」`
-                : `已到账 ${formatUsd(result.amountMicros)}`);
+                : `已到账 ${formatCredits(result.amountMicros)}`);
             updated(summary);
         } catch (failure) {
             showToast('error', failure instanceof Error ? failure.message : '兑换失败');
@@ -320,7 +322,7 @@ function BillingContent() {
     }
 
     const { summary, plans, settings, payment } = overview;
-    const amountError = amount ? topupError(amount, settings.minTopupUsd) : null;
+    const amountError = amount ? topupError(String(Number(amount) / settings.cnyPerUsd), settings.minTopupUsd) : null;
     return (
         <div className="space-y-8">
             <BalanceCard summary={summary} onDeductOrder={order => void changeDeductOrder(order)} />
@@ -331,7 +333,7 @@ function BillingContent() {
                     <h3 id="billing-plans-heading" className={SECTION_HEADING}>订阅套餐</h3>
                     <div className="grid grid-cols-[repeat(auto-fit,minmax(14rem,1fr))] gap-3">
                         {plans.map(plan => (
-                            <PlanCard key={plan.id} plan={plan} payment={payment} busy={checkoutBusy} onBuy={setBuying}
+                            <PlanCard key={plan.id} plan={plan} payment={payment} busy={checkoutBusy} cnyPerUsd={settings.cnyPerUsd} onBuy={setBuying}
                                 onPay={(target, method) => void checkout(`${target.id}:${method}`, { kind: 'subscription', planId: target.id, method })} />
                         ))}
                     </div>
@@ -345,23 +347,24 @@ function BillingContent() {
                         <div className={`flex flex-col gap-4 p-[18px] ${CARD}`}>
                             <div role="group" aria-label="充值金额" className="flex flex-wrap gap-2">
                                 {settings.topupOptionsUsd.map(usd => (
-                                    <FilterChip key={usd} pressed={amount === String(usd)} onClick={() => setAmount(String(usd))} className="settings-filter">
-                                        ${usd}
+                                    <FilterChip key={usd} pressed={amount === String(Number((usd * settings.cnyPerUsd).toFixed(2)))}
+                                        onClick={() => setAmount(String(Number((usd * settings.cnyPerUsd).toFixed(2))))} className="settings-filter">
+                                        ¥{Number((usd * settings.cnyPerUsd).toFixed(2))}
                                     </FilterChip>
                                 ))}
                             </div>
                             <div className="flex flex-col gap-1.5">
-                                <label htmlFor="billing-topup-amount" className="text-sm font-medium text-foreground">金额（美元）</label>
+                                <label htmlFor="billing-topup-amount" className="text-sm font-medium text-foreground">充值金额（元）</label>
                                 <Input id="billing-topup-amount" inputMode="decimal" value={amount} onChange={event => setAmount(event.target.value.trim())}
-                                    placeholder={`最低 $${settings.minTopupUsd}`} aria-invalid={amountError ? true : undefined} className="max-w-xs tabular-nums" />
+                                    placeholder={`最低 ¥${(settings.minTopupUsd * settings.cnyPerUsd).toFixed(2)}`} aria-invalid={amountError ? true : undefined} className="max-w-xs tabular-nums" />
                                 <p className={`text-[13px] ${amountError ? 'text-danger' : 'text-foreground-secondary'}`}>
-                                    {amountError ?? (amount ? `需支付 ¥${cnyForUsd(Number(amount), settings).toFixed(2)}` : `按 1 美元 = ${settings.cnyPerUsd} 元人民币支付`)}
+                                    {amountError ?? (amount ? `支付 ¥${Number(amount).toFixed(2)}，到账 ${formatCredits(usdToMicros(Number(amount) / settings.cnyPerUsd))}` : '按积分到账，1 元 ≈ 342 积分')}
                                 </p>
                             </div>
                             <div className="flex flex-wrap gap-2">
                                 {payment.methods.map(method => (
                                     <Button key={method.id} size="sm" disabled={!amount || !!amountError || !!checkoutBusy} loading={checkoutBusy === `topup:${method.id}`}
-                                        onClick={() => void checkout(`topup:${method.id}`, { kind: 'topup', amountUsd: Number(amount), method: method.id })}>
+                                        onClick={() => void checkout(`topup:${method.id}`, { kind: 'topup', amountUsd: Number(amount) / settings.cnyPerUsd, method: method.id })}>
                                         {method.label}
                                     </Button>
                                 ))}
@@ -390,7 +393,7 @@ function BillingContent() {
                 loading={buyingBusy}
                 title={buying ? `开通「${buying.title}」` : ''}
                 description={buying
-                    ? `${buying.priceUsd ? `将从余额扣除 ${formatUsd(usdToMicros(buying.priceUsd))}，` : ''}立即生效，有效期 ${describePlanDuration(buying)}。`
+                    ? `${buying.priceUsd ? `将从余额扣除 ${formatCredits(usdToMicros(buying.priceUsd))}，` : ''}立即生效，有效期 ${describePlanDuration(buying)}。`
                     : ''}
                 confirmText={buying?.priceUsd ? '确认购买' : '确认开通'}
             />

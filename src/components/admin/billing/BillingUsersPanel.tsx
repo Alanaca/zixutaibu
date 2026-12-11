@@ -25,7 +25,7 @@ import {
     PAYMENT_ORDER_STATUS_LABELS, type AdminBillingUserView, type BillingSubscription, type LedgerEntryView, type SubscriptionPlanView,
 } from '@/lib/billing/config';
 import { formatBillingDay, formatBillingTime, windowLabel } from '@/lib/billing/format';
-import { formatUsd, usdToMicros } from '@/lib/billing/money';
+import { formatCredits, creditsToMicros, CREDITS_PER_USD } from '@/lib/billing/credits';
 
 const CARD = 'rounded-2xl border border-border bg-surface';
 const HEADING = 'text-[13px] font-medium text-foreground-tertiary';
@@ -85,15 +85,15 @@ function UserDetail({ userId, plans, onClose, onChanged }: {
 
     const adjust = async (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-        const usd = Number(amount);
-        if (!amount.trim() || !Number.isFinite(usd) || usd === 0) {
-            showToast('error', '请输入不为 0 的金额；负数表示扣减');
+        const credits = Number(amount);
+        if (!amount.trim() || !Number.isFinite(credits) || credits === 0) {
+            showToast('error', '请输入不为 0 的积分数；负数表示扣减');
             return;
         }
         setBusy('adjust');
         try {
-            await changeAdminUser(userId, { action: 'adjust', amountUsd: usd, description: note.trim() });
-            showToast('success', usd > 0 ? `已加款 ${formatUsd(usdToMicros(usd))}` : `已扣减 ${formatUsd(usdToMicros(-usd))}`);
+            await changeAdminUser(userId, { action: 'adjust', amountUsd: credits / CREDITS_PER_USD, description: note.trim() });
+            showToast('success', credits > 0 ? `已加 ${formatCredits(creditsToMicros(Math.abs(credits)))}` : `已扣 ${formatCredits(creditsToMicros(Math.abs(credits)))}`);
             setAmount('');
             setNote('');
             await load();
@@ -166,7 +166,7 @@ function UserDetail({ userId, plans, onClose, onChanged }: {
                     <div key={label}>
                         <dt className="text-xs text-foreground-tertiary">{label}</dt>
                         <dd className={`mt-0.5 text-[15px] font-medium tabular-nums ${micros < 0 ? 'text-warning' : 'text-foreground'}`}>
-                            {formatUsd(micros, { precise: micros < 0 })}
+                            {formatCredits(micros, { precise: micros < 0 })}
                         </dd>
                     </div>
                 ))}
@@ -176,13 +176,13 @@ function UserDetail({ userId, plans, onClose, onChanged }: {
                 <form onSubmit={event => void adjust(event)} className="flex flex-col gap-2">
                     <span className={HEADING}>加减余额</span>
                     <div className="flex flex-wrap gap-2">
-                        <Input inputMode="decimal" value={amount} onChange={event => setAmount(event.target.value.trim())} placeholder="美元，负数为扣减"
-                            aria-label="调整金额（美元）" className="w-40 tabular-nums" size="sm" />
+                        <Input inputMode="decimal" value={amount} onChange={event => setAmount(event.target.value.trim())} placeholder="积分，负数为扣减"
+                            aria-label="调整积分" className="w-40 tabular-nums" size="sm" />
                         <Input value={note} onChange={event => setNote(event.target.value)} placeholder="说明（可选）" maxLength={200}
                             aria-label="调整说明" className="min-w-0 flex-1" size="sm" />
                         <Button type="submit" size="sm" loading={busy === 'adjust'} disabled={!!busy || !amount}>确定</Button>
                     </div>
-                    <p className="text-xs text-foreground-tertiary">扣减不会让余额低于 0；用户会在用量日志里看到这条调整。</p>
+                    <p className="text-xs text-foreground-tertiary">按积分数加减；正数为加，负数为扣。扣减不会让余额低于 0，用户会在用量日志里看到这条调整。</p>
                 </form>
                 <form onSubmit={event => void grant(event)} className="flex flex-col gap-2">
                     <span className={HEADING}>赠送套餐</span>
@@ -207,7 +207,7 @@ function UserDetail({ userId, plans, onClose, onChanged }: {
                                 <div className="flex min-w-0 flex-col gap-0.5">
                                     <span className="text-sm text-foreground">{subscription.title}</span>
                                     <span className="text-xs text-foreground-tertiary">
-                                        {subscription.limits.map(limit => `${windowLabel(limit.period)} ${formatUsd(limit.usedMicros)} / ${formatUsd(limit.allowanceMicros)}`).join(' · ')}
+                                        {subscription.limits.map(limit => `${windowLabel(limit.period)} ${formatCredits(limit.usedMicros)} / ${formatCredits(limit.allowanceMicros)}`).join(' · ')}
                                         {` · ${formatBillingDay(subscription.endsAt)} 到期`}
                                     </span>
                                 </div>
@@ -241,7 +241,7 @@ function UserDetail({ userId, plans, onClose, onChanged }: {
                         {orders.map(order => (
                             <li key={order.id} className="flex items-center justify-between gap-3 border-t border-border px-4 py-2.5 text-[13px] first:border-t-0">
                                 <span className="min-w-0 truncate text-foreground">
-                                    {order.kind === 'topup' ? `充值 ${formatUsd(order.creditMicros ?? 0)}` : `购买「${order.planTitle ?? '套餐'}」`}
+                                    {order.kind === 'topup' ? `充值 ${formatCredits(order.creditMicros ?? 0)}` : `购买「${order.planTitle ?? '套餐'}」`}
                                     <span className="ml-2 text-xs text-foreground-tertiary">{formatBillingTime(order.createdAt)}</span>
                                 </span>
                                 <span className="shrink-0 tabular-nums text-foreground-secondary">¥{order.payAmount.toFixed(2)} · {PAYMENT_ORDER_STATUS_LABELS[order.status]}</span>
@@ -320,7 +320,7 @@ export function BillingUsersPanel() {
                                     {user.nickname ? <span className="truncate text-xs text-foreground-tertiary">{user.nickname}</span> : null}
                                 </span>
                                 <span className="flex shrink-0 items-center gap-2 text-[13px] tabular-nums text-foreground-secondary">
-                                    余额 {formatUsd(user.walletMicros, { precise: user.walletMicros < 0 })}
+                                    余额 {formatCredits(user.walletMicros, { precise: user.walletMicros < 0 })}
                                     {user.walletMicros < 0 ? <Badge variant="warning">欠费</Badge> : null}
                                 </span>
                             </Button>

@@ -6,7 +6,7 @@ import { SoundWaveLoader } from '@/components/ui/SoundWaveLoader';
 import { BustIcon, GaugeIcon, LogoutIcon } from '@/lib/navigation/nav-icons';
 import { Menu, MenuContent, MenuItem, MenuSeparator, MenuSub, MenuSubContent, MenuSubTrigger, MenuTrigger } from '@/components/ui/Menu';
 import { signOut } from '@/lib/auth';
-import { formatUsd } from '@/lib/billing/money';
+import { formatCredits } from '@/lib/billing/credits';
 import { useFeatureToggles } from '@/lib/hooks/useFeatureToggles';
 import type { AuthUser } from '@/lib/auth';
 import { SettingsCenterLink } from '@/components/settings/SettingsCenterLink';
@@ -128,7 +128,7 @@ export function SidebarUserCard({ user, collapsed = false, appearance = 'card' }
     ? '...'
     : profileError || !balance
       ? '加载失败'
-      : formatUsd(balance.spendableMicros);
+      : formatCredits(balance.spendableMicros);
 
   // 余额卡片：悬停打开，指针离开卡片后收回，不跟用户抢住弹层。
   const [balanceOpen, setBalanceOpen] = useState(false);
@@ -206,15 +206,15 @@ export function SidebarUserCard({ user, collapsed = false, appearance = 'card' }
                         <div className="px-1.5 py-1">
                           <div className="flex items-baseline justify-between gap-3 px-1.5 pt-1">
                             <strong className="text-[13px] font-medium leading-[1.4] text-foreground">可用额度</strong>
-                            <span className="text-[13px] font-medium tabular-nums leading-[1.4] text-foreground">{balance ? formatUsd(balance.spendableMicros) : '—'}</span>
+                            <span className="text-[13px] font-medium tabular-nums leading-[1.4] text-foreground">{balance ? formatCredits(balance.spendableMicros) : '—'}</span>
                           </div>
                           <div className="flex items-center justify-between gap-3 px-1.5 pt-1.5 text-xs leading-[1.4]">
                             <span className="text-foreground-secondary">余额</span>
-                            <span className={`tabular-nums ${balance && balance.walletMicros < 0 ? 'text-danger' : 'text-foreground-tertiary'}`}>{balance ? formatUsd(balance.walletMicros) : '—'}</span>
+                            <span className={`tabular-nums ${balance && balance.walletMicros < 0 ? 'text-danger' : 'text-foreground-tertiary'}`}>{balance ? formatCredits(balance.walletMicros) : '—'}</span>
                           </div>
                           <div className="flex items-center justify-between gap-3 px-1.5 py-1.5 text-xs leading-[1.4]">
                             <span className="text-foreground-secondary">订阅剩余</span>
-                            <span className="tabular-nums text-foreground-tertiary">{balance ? formatUsd(balance.subscriptionMicros) : '—'}</span>
+                            <span className="tabular-nums text-foreground-tertiary">{balance ? formatCredits(balance.subscriptionMicros) : '—'}</span>
                           </div>
                           <p className="px-1.5 pb-1 pt-1 text-[11px] leading-[1.5] text-foreground-tertiary">平台模型按实际用量计费，先扣订阅额度再扣余额；使用自己的 API 不计费。</p>
                           <div className="mx-1.5 my-1 h-px bg-border" />

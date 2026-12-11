@@ -27,7 +27,7 @@ import {
     AGENT_SCHEDULE_RUN_STATUS_LABELS, AGENT_SCHEDULE_SKIP_REASON_LABELS, describeAgentScheduleCadence, type AgentScheduleRunStatus,
 } from '@/lib/agent/schedules/config';
 import { formatBillingSecond, formatBillingTime, formatCount } from '@/lib/billing/format';
-import { formatUsd } from '@/lib/billing/money';
+import { formatCredits } from '@/lib/billing/credits';
 
 type Range = 'all' | 'today' | '7d' | '30d';
 
@@ -70,7 +70,7 @@ function RunDetailDialog({ run, onClose }: { run: AgentScheduleRunAdminView; onC
                 {run.agentRunId ? <DetailRow label="Agent 任务" mono copy={run.agentRunId}
                     action={<Link href={taskHref(run.agentRunId)} className="text-accent hover:underline" onClick={onClose}>查看任务</Link>}>{run.agentRunId}</DetailRow> : null}
                 {run.conversationId ? <DetailRow label="对话" mono copy={run.conversationId}>{run.conversationId}</DetailRow> : null}
-                {run.cost ? <DetailRow label="费用">{`${formatUsd(run.cost.spentMicros, { precise: true })}（${formatCount(run.cost.calls)} 次调用）`}</DetailRow> : null}
+                {run.cost ? <DetailRow label="费用">{`${formatCredits(run.cost.spentMicros, { precise: true })}（${formatCount(run.cost.calls)} 次调用）`}</DetailRow> : null}
                 <DetailRow label="记录 ID" mono copy={run.id}>{run.id}</DetailRow>
             </DetailSection>
             <DetailSection title="定时任务">
@@ -213,7 +213,7 @@ export function AgentScheduleRunsPanel({ active = true }: { active?: boolean }) 
                                     </td>
                                     <td className={`${TD} whitespace-nowrap tabular-nums`}>{durationOf(run) ?? '—'}</td>
                                     <td className={`${TD} whitespace-nowrap text-right tabular-nums text-foreground`}>
-                                        {run.cost ? formatUsd(run.cost.spentMicros, { precise: true }) : '—'}
+                                        {run.cost ? formatCredits(run.cost.spentMicros, { precise: true }) : '—'}
                                     </td>
                                     <td className="py-2 pl-3 pr-5 text-right">
                                         <Button variant="ghost" size="xs" aria-haspopup="dialog" onClick={() => setDetail(run)}>详情</Button>

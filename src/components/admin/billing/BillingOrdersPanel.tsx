@@ -15,7 +15,7 @@ import { SoundWaveLoader } from '@/components/ui/SoundWaveLoader';
 import { fetchAdminOrders, type AdminOrdersPage } from '@/lib/billing/client';
 import { PAYMENT_ORDER_STATUS_LABELS, type PaymentOrderView } from '@/lib/billing/config';
 import { formatBillingTime } from '@/lib/billing/format';
-import { formatUsd } from '@/lib/billing/money';
+import { formatCredits } from '@/lib/billing/credits';
 
 const CARD = 'rounded-2xl border border-border bg-surface';
 const TH = 'px-3 py-2.5 text-left text-xs font-medium text-foreground-tertiary';
@@ -95,7 +95,7 @@ export function BillingOrdersPanel({ active = true }: { active?: boolean }) {
                                         {order.userEmail ?? <span className="font-mono text-xs">{order.userId.slice(0, 8)}</span>}
                                     </td>
                                     <td className={`${TD} whitespace-nowrap text-foreground`}>
-                                        {order.kind === 'topup' ? `充值 ${formatUsd(order.creditMicros ?? 0)}` : `套餐「${order.planTitle ?? '已删除'}」`}
+                                        {order.kind === 'topup' ? `充值 ${formatCredits(order.creditMicros ?? 0)}` : `套餐「${order.planTitle ?? '已删除'}」`}
                                     </td>
                                     <td className={`${TD} whitespace-nowrap tabular-nums`}>
                                         {order.payCurrency === 'CNY' ? '¥' : `${order.payCurrency} `}{order.payAmount.toFixed(2)}

@@ -26,11 +26,12 @@ import {
     DURATION_UNITS, DURATION_UNIT_LABELS, SUBSCRIPTION_WINDOWS, SUBSCRIPTION_WINDOW_LABELS, describePlanDuration, parsePlanInput,
     type DurationUnit, type SubscriptionPlanView, type SubscriptionWindow,
 } from '@/lib/billing/config';
-import { formatUsd, microsToUsd, usdToMicros } from '@/lib/billing/money';
+import { formatCredits, microsToCredits, creditsToMicros } from '@/lib/billing/credits';
+import { formatPrice } from '@/lib/billing/money';
 
 const CARD = 'rounded-2xl border border-border bg-surface';
 
-type DraftLimit = { period: SubscriptionWindow; allowanceUsd: string };
+type DraftLimit = { period: SubscriptionWindow; allowanceCredits: string };
 type Draft = {
     title: string; subtitle: string; features: string; priceUsd: string;
     durationUnit: DurationUnit; durationValue: string; limits: DraftLimit[]; maxPerUser: string;
@@ -42,8 +43,8 @@ const draftOf = (plan: SubscriptionPlanView | null): Draft => ({
     priceUsd: plan ? String(plan.priceUsd) : '',
     durationUnit: plan?.durationUnit ?? 'month', durationValue: String(plan?.durationValue ?? 1),
     limits: plan?.limits.length
-        ? plan.limits.map(limit => ({ period: limit.period, allowanceUsd: String(microsToUsd(limit.allowanceMicros)) }))
-        : [{ period: 'monthly', allowanceUsd: '' }],
+        ? plan.limits.map(limit => ({ period: limit.period, allowanceCredits: String(Math.max(1, microsToCredits(limit.allowanceMicros))) }))
+        : [{ period: 'monthly', allowanceCredits: '' }],
     maxPerUser: plan?.maxPerUser == null ? '' : String(plan.maxPerUser),
     sortOrder: String(plan?.sortOrder ?? 0), purchasable: plan?.purchasable ?? true, enabled: plan?.enabled ?? true,
 });
@@ -52,7 +53,7 @@ const bodyOf = (draft: Draft) => ({
     title: draft.title, subtitle: draft.subtitle, features: draft.features.split('\n').map(line => line.trim()).filter(Boolean),
     priceUsd: draft.priceUsd.trim() === '' ? NaN : Number(draft.priceUsd),
     durationUnit: draft.durationUnit, durationValue: Number(draft.durationValue),
-    limits: draft.limits.map(limit => ({ period: limit.period, allowanceUsd: Number(limit.allowanceUsd) })),
+    limits: draft.limits.map(limit => ({ period: limit.period, allowanceUsd: creditsToMicros(Number(limit.allowanceCredits)) / 1_000_000 })),
     maxPerUser: draft.maxPerUser.trim() === '' ? null : Number(draft.maxPerUser), sortOrder: Number(draft.sortOrder || 0),
     purchasable: draft.purchasable, enabled: draft.enabled,
 });
@@ -119,9 +120,9 @@ function PlanEditor({ plan, onClose, onSaved }: { plan: SubscriptionPlanView | n
                                     options={SUBSCRIPTION_WINDOWS.filter(period => period === limit.period || !draft.limits.some(item => item.period === period))
                                         .map(period => ({ value: period, label: SUBSCRIPTION_WINDOW_LABELS[period] }))}
                                     className="w-40" />
-                                <Input aria-label={`第 ${index + 1} 个额度金额`} inputMode="decimal" placeholder="美元"
-                                    value={limit.allowanceUsd}
-                                    onChange={event => set({ limits: draft.limits.map((item, at) => at === index ? { ...item, allowanceUsd: event.target.value.trim() } : item) })} />
+                                <Input aria-label={`第 ${index + 1} 个额度金额`} inputMode="decimal" placeholder="积分"
+                                    value={limit.allowanceCredits}
+                                    onChange={event => set({ limits: draft.limits.map((item, at) => at === index ? { ...item, allowanceCredits: event.target.value.trim() } : item) })} />
                                 {draft.limits.length > 1 ? (
                                     <IconButton label={`删除第 ${index + 1} 个额度`} onClick={() => set({ limits: draft.limits.filter((_, at) => at !== index) })}>
                                         <Trash2 className="h-4 w-4" aria-hidden="true" />
@@ -131,7 +132,7 @@ function PlanEditor({ plan, onClose, onSaved }: { plan: SubscriptionPlanView | n
                         ))}
                         {draft.limits.length < SUBSCRIPTION_WINDOWS.length ? (
                             <Button variant="ghost" size="sm" className="self-start"
-                                onClick={() => set({ limits: [...draft.limits, { period: SUBSCRIPTION_WINDOWS.find(period => !draft.limits.some(item => item.period === period)) ?? 'total', allowanceUsd: '' }] })}>
+                                onClick={() => set({ limits: [...draft.limits, { period: SUBSCRIPTION_WINDOWS.find(period => !draft.limits.some(item => item.period === period)) ?? 'total', allowanceCredits: '' }] })}>
                                 <Plus className="h-4 w-4" aria-hidden="true" />添加周期
                             </Button>
                         ) : null}
@@ -221,8 +222,8 @@ export function BillingPlansPanel() {
                                     {plan.purchasable ? null : <Badge variant="neutral">仅兑换</Badge>}
                                 </span>
                                 <span className="text-[13px] text-foreground-secondary">
-                                    {plan.priceUsd ? formatUsd(usdToMicros(plan.priceUsd)) : '免费'} / {describePlanDuration(plan)}
-                                    {` · 额度 ${plan.limits.map(limit => `${SUBSCRIPTION_WINDOW_LABELS[limit.period]} ${formatUsd(limit.allowanceMicros)}`).join('，')}`}
+                                    {plan.priceUsd ? formatPrice(plan.priceUsd) : '免费'} / {describePlanDuration(plan)}
+                                    {` · 额度 ${plan.limits.map(limit => `${SUBSCRIPTION_WINDOW_LABELS[limit.period]} ${formatCredits(limit.allowanceMicros)}`).join('，')}`}
                                     {plan.maxPerUser ? ` · 每人限 ${plan.maxPerUser} 次` : ''}
                                 </span>
                                 {plan.subtitle ? <span className="text-xs text-foreground-tertiary">{plan.subtitle}</span> : null}

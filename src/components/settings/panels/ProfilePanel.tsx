@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { Camera, ChevronRight } from 'lucide-react';
 import { ensureUserRecord, updateNickname } from '@/lib/auth';
 import { uploadAvatarForCurrentUser } from '@/lib/user/profile';
-import { formatUsd } from '@/lib/billing/money';
+import { formatCredits } from '@/lib/billing/credits';
 import { useFeatureToggles } from '@/lib/hooks/useFeatureToggles';
 import { getUserEmailDisplay } from '@/lib/user-email';
 import { getSettingsCenterRouteTarget } from '@/lib/settings-center';
@@ -162,7 +162,7 @@ export default function ProfilePanel() {
 
   const hasNicknameChanges = nickname !== originalNickname;
   const displayEmail = getUserEmailDisplay(user);
-  const balanceText = balance ? `可用 ${formatUsd(balance.spendableMicros)}` : '—';
+  const balanceText = balance ? `可用 ${formatCredits(balance.spendableMicros)}` : '—';
 
   return (
     <div>

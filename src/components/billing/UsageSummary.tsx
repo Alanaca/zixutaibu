@@ -5,13 +5,13 @@
 
 import type { UsageTotals } from '@/lib/billing/config';
 import { formatCount } from '@/lib/billing/format';
-import { formatUsd } from '@/lib/billing/money';
+import { formatCredits } from '@/lib/billing/credits';
 
 const CARD = 'rounded-2xl border border-border bg-surface';
 
 export function UsageTotalsCard({ totals }: { totals: UsageTotals }) {
     const items = [
-        { label: '消费', value: formatUsd(totals.spentMicros, { precise: true }) },
+        { label: '消费', value: formatCredits(totals.spentMicros, { precise: true }) },
         { label: '调用', value: formatCount(totals.calls) },
         { label: '输入 token', value: formatCount(totals.input) },
         { label: '输出 token', value: formatCount(totals.output) },

@@ -23,7 +23,7 @@ import {
     REDEMPTION_BATCH_MAX, REDEMPTION_CODE_STATUS_LABELS, type RedemptionCodeKind, type RedemptionCodeStatus, type RedemptionCodeView, type SubscriptionPlanView,
 } from '@/lib/billing/config';
 import { formatBillingDay, formatBillingTime } from '@/lib/billing/format';
-import { formatUsd } from '@/lib/billing/money';
+import { formatCredits, CREDITS_PER_USD } from '@/lib/billing/credits';
 
 const CARD = 'rounded-2xl border border-border bg-surface';
 const TH = 'px-3 py-2.5 text-left text-xs font-medium text-foreground-tertiary';
@@ -58,7 +58,7 @@ function Generator({ plans, onCreated }: { plans: SubscriptionPlanView[]; onCrea
         try {
             const { codes } = await createAdminCodes({
                 kind, count: Number(count), batchNote: note.trim(), expiresAt: expires ? endOfDay(expires) : null,
-                ...(kind === 'balance' ? { amountUsd: Number(amount) } : { planId }),
+                ...(kind === 'balance' ? { amountUsd: Number(amount) / CREDITS_PER_USD } : { planId }),
             });
             setCreated(codes);
             showToast('success', `已生成 ${codes.length} 个兑换码`);
@@ -88,8 +88,8 @@ function Generator({ plans, onCreated }: { plans: SubscriptionPlanView[]; onCrea
                 <div className="flex flex-wrap items-end gap-3">
                     {kind === 'balance' ? (
                         <label className="settings-field">
-                            <span>金额（美元）</span>
-                            <Input inputMode="decimal" value={amount} onChange={event => setAmount(event.target.value.trim())} placeholder="10" className="w-32" size="sm" />
+                            <span>积分</span>
+                            <Input inputMode="decimal" value={amount} onChange={event => setAmount(event.target.value.trim())} placeholder="3,000" className="w-32" size="sm" />
                         </label>
                     ) : (
                         <div className="settings-field">
@@ -210,7 +210,7 @@ export function BillingCodesPanel() {
                                     <tr key={code.id} className="border-b border-border last:border-b-0">
                                         <td className={`${TD} select-all whitespace-nowrap pl-5 font-mono text-xs text-foreground`}>{code.code}</td>
                                         <td className={`${TD} whitespace-nowrap`}>
-                                            {code.kind === 'balance' ? `余额 ${formatUsd(code.amountMicros ?? 0)}` : `套餐「${code.planTitle ?? '已删除'}」`}
+                                            {code.kind === 'balance' ? `余额 ${formatCredits(code.amountMicros ?? 0)}` : `套餐「${code.planTitle ?? '已删除'}」`}
                                         </td>
                                         <td className={TD}>
                                             <span className="flex flex-col items-start gap-0.5">

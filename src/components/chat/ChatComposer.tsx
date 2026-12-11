@@ -11,7 +11,7 @@ import { useEffect, useCallback, useMemo, useRef, useState, type ReactNode } fro
 import { Maximize2, Minimize2, Quote } from 'lucide-react';
 import type { AttachmentState, Mention } from '@/types';
 import { DEFAULT_MODEL_ID } from '@/lib/ai/ai-config';
-import { formatUsd } from '@/lib/billing/money';
+import { formatCredits } from '@/lib/billing/credits';
 import { useToast } from '@/components/ui/Toast';
 import { Button } from '@/components/ui/Button';
 import { Textarea } from '@/components/ui/Textarea';
@@ -680,7 +680,7 @@ export function ChatComposer({
         webControl,
         image: imageGeneration ? {
             active: imageMode,
-            title: imageMode ? '退出生图，回到对话' : `生图（直接生成图片，不经过对话模型）${imageGeneration.model.own ? ` · 使用 ${imageGeneration.model.name}，不计费` : imageGeneration.model.priceMicros > 0 ? ` · 每张 ${formatUsd(imageGeneration.model.priceMicros, { precise: true })}` : ''}`,
+            title: imageMode ? '退出生图，回到对话' : `生图（直接生成图片，不经过对话模型）${imageGeneration.model.own ? ` · 使用 ${imageGeneration.model.name}，不计费` : imageGeneration.model.priceMicros > 0 ? ` · 每张 ${formatCredits(imageGeneration.model.priceMicros, { precise: true })}` : ''}`,
             onToggle: () => setImageMode(value => !value),
         } : undefined,
         imageMode,
@@ -842,7 +842,7 @@ export function ChatComposer({
                             options={Array.from({ length: imageGeneration.maxCount }, (_, index) => ({ value: index + 1, label: `${index + 1} 张` }))}
                         />
                     </label>
-                    <span className="chat-image-cost">{imageGeneration.model.own ? '使用自己的生图模型，不计费' : imageGeneration.model.priceMicros > 0 ? `每张 ${formatUsd(imageGeneration.model.priceMicros, { precise: true })} · 共 ${formatUsd(imageGeneration.model.priceMicros * imageCount, { precise: true })}` : '本模型免费'}</span>
+                    <span className="chat-image-cost">{imageGeneration.model.own ? '使用自己的生图模型，不计费' : imageGeneration.model.priceMicros > 0 ? `每张 ${formatCredits(imageGeneration.model.priceMicros, { precise: true })} · 共 ${formatCredits(imageGeneration.model.priceMicros * imageCount, { precise: true })}` : '本模型免费'}</span>
                 </div>}
 
                 <ComposerStatusBar

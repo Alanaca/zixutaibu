@@ -13,7 +13,7 @@ import { Dialog } from '@/components/ui/Dialog';
 import { ModelIcon } from '@/components/ui/ModelIcon';
 import { LEDGER_KIND_LABELS, LEDGER_KIND_TONES, type LedgerEntryWithUser } from '@/lib/billing/config';
 import { billingSourceLabel, formatBillingSecond, formatCostLine, formatCount, ledgerAmount, ledgerCostBreakdown, ledgerEntryTitle, windowLabel } from '@/lib/billing/format';
-import { formatUsd } from '@/lib/billing/money';
+import { formatCredits } from '@/lib/billing/credits';
 
 const REFERENCE_LABELS: Record<string, string> = {
     conversation: '对话', agent_run: 'Agent 任务', billing_ledger: '原扣费流水', payment_order: '支付订单',
@@ -91,7 +91,7 @@ export function LedgerDetailDialog({ entry, admin = false, onClose, onModel, onU
                     {entry.userEmail ?? <span className="font-mono">{entry.userId}</span>}
                 </DetailRow> : null}
                 <ReferenceRow entry={entry} admin={admin} onNavigate={onClose} />
-                <DetailRow label="变动后余额">{formatUsd(entry.walletAfterMicros, { precise: true })}</DetailRow>
+                <DetailRow label="变动后余额">{formatCredits(entry.walletAfterMicros, { precise: true })}</DetailRow>
                 {admin && <DetailRow label="流水 ID" mono copy={entry.id}>{entry.id}</DetailRow>}
             </DetailSection>
 
@@ -105,17 +105,17 @@ export function LedgerDetailDialog({ entry, admin = false, onClose, onModel, onU
             {entry.kind === 'usage' ? <DetailSection title="计费">
                 {usage?.byok ? <DetailRow label="计费方式">自带密钥，本站不扣费</DetailRow> : <>
                     {lines ? lines.map(line => <DetailRow key={line.label} label={line.inputPrice ? `${line.label}（按输入价）` : line.label}>
-                        {formatCostLine(line)} = {formatUsd(line.micros, { precise: true })}
+                        {formatCostLine(line)} = {formatCredits(line.micros, { precise: true })}
                     </DetailRow>) : <DetailRow label="单价"><span className="text-foreground-tertiary">这条记录未保存单价</span></DetailRow>}
                     <DetailRow label="合计" total>
-                        {entry.amountMicros ? formatUsd(-entry.amountMicros, { precise: true }) : '免费'}
+                        {entry.amountMicros ? formatCredits(-entry.amountMicros, { precise: true }) : '免费'}
                         {Math.abs(exact - Math.round(exact)) > 1e-6 ? <span className="font-normal text-foreground-tertiary">（按 $0.000001 向上取整）</span> : null}
                     </DetailRow>
                 </>}
             </DetailSection> : null}
 
             {funding.length ? <CollapsibleDetailSection title={fundingTitle} count={funding.length}>
-                {funding.map(part => <DetailRow key={part.key} label={part.label}>{formatUsd(part.micros, { precise: true, signed: true })}</DetailRow>)}
+                {funding.map(part => <DetailRow key={part.key} label={part.label}>{formatCredits(part.micros, { precise: true, signed: true })}</DetailRow>)}
             </CollapsibleDetailSection> : null}
         </DetailStack>
     </Dialog>;

@@ -6,7 +6,8 @@ import {
     BILLING_SOURCE_LABELS, LEDGER_KIND_LABELS, SUBSCRIPTION_WINDOW_LABELS, type LedgerEntryView, type LedgerUsage,
     type SubscriptionWindow,
 } from './config';
-import { formatPrice, formatUsd } from './money';
+import { formatPrice } from './money';
+import { formatCredits } from './credits';
 
 const TIME = new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false });
 const SECONDS = new Intl.DateTimeFormat('zh-CN', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
@@ -75,8 +76,8 @@ export function describeUsage(usage: LedgerUsage | null): string | null {
 export function describeFunding(entry: Pick<LedgerEntryView, 'subscriptionParts' | 'walletMicros'>): string | null {
     const parts = [
         ...entry.subscriptionParts.filter(part => part.micros).map(part =>
-            `订阅「${part.title}」${part.period ? ` · ${windowLabel(part.period)}` : ''} ${formatUsd(part.micros, { precise: true, signed: true })}`),
-        entry.walletMicros ? `余额 ${formatUsd(entry.walletMicros, { precise: true, signed: true })}` : null,
+            `订阅「${part.title}」${part.period ? ` · ${windowLabel(part.period)}` : ''} ${formatCredits(part.micros, { precise: true, signed: true })}`),
+        entry.walletMicros ? `余额 ${formatCredits(entry.walletMicros, { precise: true, signed: true })}` : null,
     ].filter(Boolean);
     return parts.length ? parts.join(' · ') : null;
 }
