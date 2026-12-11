@@ -8,7 +8,6 @@
 
 Code casts the chart. AI reads it.
 
-[![Release](https://img.shields.io/github/v/release/hhszzzz/taibu?style=flat-square&label=release&color=b5651d)](https://github.com/hhszzzz/taibu/releases)
 [![taibu-mcp](https://img.shields.io/npm/v/taibu-mcp?style=flat-square&label=taibu-mcp)](https://www.npmjs.com/package/taibu-mcp)
 [![taibu-core](https://img.shields.io/npm/v/taibu-core?style=flat-square&label=taibu-core)](https://www.npmjs.com/package/taibu-core)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=next.js)](https://nextjs.org/)
@@ -17,7 +16,7 @@ Code casts the chart. AI reads it.
 
 [中文](README.md) | **English**
 
-[Live site](https://mingai.fun) · [Changelog](CHANGELOG.md) · [Self-hosting](docs/manual/Self-Hosting.md) · [MCP manual](docs/manual/MCP-Server-Manual.md) · [Issues](https://github.com/hhszzzz/taibu/issues)
+[Changelog](CHANGELOG.md) · [Self-hosting](docs/manual/Self-Hosting.md) · [MCP manual](docs/manual/MCP-Server-Manual.md) · [Issues](https://github.com/Alanaca/zixutaibu/issues)
 
 </div>
 
@@ -90,13 +89,13 @@ See the [Agent manual](docs/manual/Agent.md) for the full behaviour and limits.
   "mcpServers": {
     "taibu": {
       "type": "streamable-http",
-      "url": "https://mcp.mingai.fun/mcp"
+      "url": "https://mcp.zhibu.app/mcp"
     }
   }
 }
 ```
 
-No OAuth, API key or session header is needed. The server implements MCP `2026-07-28` and still accepts stateless 2025-era requests. If your client cannot load tools on demand, use `https://mcp.mingai.fun/mcp/core`: it lists the 11 charting tools and reaches the rest through `tool_search` / `tool_call`, cutting the tool text the model sees by about 60%.
+No OAuth, API key or session header is needed. The server implements MCP `2026-07-28` and still accepts stateless 2025-era requests. If your client cannot load tools on demand, use `https://mcp.zhibu.app/mcp/core`: it lists the 11 charting tools and reaches the rest through `tool_search` / `tool_call`, cutting the tool text the model sees by about 60%.
 
 ### Local stdio
 
@@ -177,7 +176,7 @@ Domain subpaths, the output contract and the algorithm rules are documented in [
 Requires Docker with Compose v2, Node.js 24 and pnpm 10.
 
 ```bash
-git clone https://github.com/hhszzzz/taibu.git
+git clone https://github.com/Alanaca/zixutaibu.git
 cd taibu
 pnpm install
 pnpm local:update   # first run: generate config, build the image, start db, redis, web, worker and mailpit
@@ -196,7 +195,7 @@ After signing up, make yourself an administrator and add a gateway and models un
 
 ### Production
 
-Production runs `deploy/compose.base.yml` + `deploy/compose.prod.yml` with images that CI publishes to `ghcr.io/hhszzzz/taibu`; the host pulls and never builds:
+Production runs `deploy/compose.base.yml` + `deploy/compose.prod.yml` with images that CI publishes to `zhibu-web`; the host pulls and never builds:
 
 ```bash
 # /opt/taibu/source holds the repository; /opt/taibu/env/ holds compose.env and the per-container secrets
@@ -295,6 +294,6 @@ Third-party licenses are in [licenses/](licenses/) and [THIRD_PARTY_NOTICES.md](
 
 **TaiBu** · AI for reading fate, technology for carrying tradition
 
-Made with ❤️ by [hhszzzz](https://github.com/hhszzzz)
+A second-development build of an open-source project, licensed under AGPL-3.0; see LICENSE for copyright.
 
 </div>

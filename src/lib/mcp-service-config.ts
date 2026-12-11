@@ -5,7 +5,8 @@ export type McpPublicTool = {
 
 export const MCP_STDIO_PACKAGE_NAME = 'taibu-mcp';
 export const MCP_STDIO_GLOBAL_COMMAND = 'taibu-mcp';
-export const MCP_PUBLIC_URL = 'https://mcp.mingai.fun/mcp';
+/** 公网 MCP 端点，构建期由 NEXT_PUBLIC_MCP_PUBLIC_URL 注入；未配置时用本站域名占位。 */
+export const MCP_PUBLIC_URL = process.env.NEXT_PUBLIC_MCP_PUBLIC_URL || 'https://mcp.zhibu.app/mcp';
 
 export const MCP_PUBLIC_TOOLS: McpPublicTool[] = [
   { id: 'bazi', label: '八字排盘' },

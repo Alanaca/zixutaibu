@@ -22,18 +22,18 @@ function renderHtml(paragraphs: string[]): string {
 export function renderOtpEmail({ otp, type }: { otp: string; type: OtpEmailType }): EmailTemplate {
   const { subject, action } = COPY[type];
   const text = [
-    `你正在${action}命理排盘账号，验证码：${otp}`,
+    `你正在${action}知卜账号，验证码：${otp}`,
     '',
     '验证码 10 分钟内有效，只能使用一次。',
     '如果不是你本人操作，请忽略这封邮件，不要向任何人透露验证码。',
   ].join('\n');
   const html = renderHtml([
-    `<p>你正在${action}命理排盘账号，验证码：</p>`,
+    `<p>你正在${action}知卜账号，验证码：</p>`,
     `<p style="font-size:28px;font-weight:600;letter-spacing:6px;margin:16px 0">${otp}</p>`,
     '<p>验证码 10 分钟内有效，只能使用一次。</p>',
     '<p style="color:#6b7280">如果不是你本人操作，请忽略这封邮件，不要向任何人透露验证码。</p>',
   ]);
-  return { subject: `【命理排盘】${subject}`, text, html };
+  return { subject: `【知卜】${subject}`, text, html };
 }
 
 /**
@@ -43,15 +43,15 @@ export function renderOtpEmail({ otp, type }: { otp: string; type: OtpEmailType 
  */
 export function renderExistingAccountEmail(): EmailTemplate {
   const text = [
-    '有人刚刚尝试用这个邮箱注册命理排盘账号，但该邮箱已经注册过了。',
+    '有人刚刚尝试用这个邮箱注册知卜账号，但该邮箱已经注册过了。',
     '',
     '如果这是你本人：请直接登录。忘记密码时，在登录框选择“忘记密码”并重置。',
     '如果不是你本人：无需处理，这封邮件已经说明了情况，你的账号没有被改动。',
   ].join('\n');
   const html = renderHtml([
-    '<p>有人刚刚尝试用这个邮箱注册命理排盘账号，但该邮箱已经注册过了。</p>',
+    '<p>有人刚刚尝试用这个邮箱注册知卜账号，但该邮箱已经注册过了。</p>',
     '<p>如果这是你本人：请直接登录。忘记密码时，在登录框选择“忘记密码”并重置。</p>',
     '<p style="color:#6b7280">如果不是你本人：无需处理，这封邮件已经说明了情况，你的账号没有被改动。</p>',
   ]);
-  return { subject: '【命理排盘】有人尝试用你的邮箱注册', text, html };
+  return { subject: '【知卜】有人尝试用你的邮箱注册', text, html };
 }

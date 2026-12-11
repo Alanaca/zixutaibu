@@ -1,14 +1,15 @@
 import 'server-only';
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { getRedisClient } from '@/lib/redis.server';
-import { compareVersions, type VersionInfo } from '@/lib/version';
+import { type VersionInfo } from '@/lib/version';
 
-const GITHUB_REPO = 'hhszzzz/taibu';
-const GITHUB_TIMEOUT_MS = 3000;
-const CACHE_TTL_SECONDS = 6 * 60 * 60;
-const CACHE_KEY = 'taibu:system:version-info';
-
+/**
+ * 自托管部署的版本信息。
+ *
+ * 上游实现会请求 GitHub Releases 并提示「有新版本」，但本站是二次开发版本：
+ * 指向原作者仓库会把用户引去更新成上游镜像，覆盖本地定制。因此这里只读本地
+ * package.json 的版本号，不发起任何外部请求，也不提示更新。
+ */
 export type { VersionInfo };
 
 let localVersion: Promise<string> | null = null;
@@ -29,90 +30,16 @@ async function readLocalVersion(): Promise<string> {
   }
 }
 
-type Release = { tag: string; url: string; publishedAt: string; notes: string | null };
-
-/** Latest GitHub release; null when unreachable, unauthenticated or slow. */
-async function fetchLatestRelease(): Promise<Release | null> {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), GITHUB_TIMEOUT_MS);
-  try {
-    const response = await fetch(`https://api.github.com/repos/${GITHUB_REPO}/releases/latest`, {
-      headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'taibu' },
-      signal: controller.signal,
-      cache: 'no-store',
-    });
-    if (!response.ok) {
-      console.warn(`[version] GitHub releases responded ${response.status}`);
-      return null;
-    }
-    const data = await response.json() as {
-      tag_name?: string;
-      html_url?: string;
-      published_at?: string;
-      body?: string | null;
-    };
-    if (!data.tag_name) return null;
-    return {
-      tag: data.tag_name,
-      url: data.html_url ?? '',
-      publishedAt: data.published_at ?? '',
-      notes: data.body?.trim() ? data.body : null,
-    };
-  } catch (error) {
-    console.warn('[version] GitHub release lookup failed:', error instanceof Error ? error.message : error);
-    return null;
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-function buildInfo(current: string, release: Release | null): VersionInfo {
-  const latest = release ? release.tag.replace(/^v/u, '') : null;
-  return {
-    current,
-    latest,
-    needsUpdate: latest !== null && compareVersions(latest, current) > 0,
-    releaseUrl: release?.url || null,
-    releaseName: release?.tag ?? null,
-    publishedAt: release?.publishedAt || null,
-    releaseNotes: release?.notes ?? null,
-  };
-}
-
-/**
- * Current version plus the latest release, cached for six hours. A failed
- * GitHub lookup never fails the request: the last cached release is reused.
- */
+/** Current version only: no upstream release lookup, so nothing ever reports "an update is available". */
 export async function getVersionInfo(): Promise<VersionInfo> {
   const current = await getLocalVersion();
-
-  let redis;
-  try {
-    redis = getRedisClient();
-  } catch {
-    redis = null;
-  }
-
-  if (redis) {
-    try {
-      const cached = await redis.get(CACHE_KEY);
-      if (cached) {
-        const release = JSON.parse(cached) as Release | null;
-        return buildInfo(current, release);
-      }
-    } catch (error) {
-      console.warn('[version] cache read failed:', error);
-    }
-  }
-
-  const release = await fetchLatestRelease();
-  if (redis && release) {
-    try {
-      await redis.setex(CACHE_KEY, CACHE_TTL_SECONDS, JSON.stringify(release));
-    } catch (error) {
-      console.warn('[version] cache write failed:', error);
-    }
-  }
-
-  return buildInfo(current, release);
+  return {
+    current,
+    latest: null,
+    needsUpdate: false,
+    releaseUrl: null,
+    releaseName: null,
+    publishedAt: null,
+    releaseNotes: null,
+  };
 }

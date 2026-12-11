@@ -41,7 +41,7 @@ function buildAuth() {
   if (secret.length < 32) throw new Error('BETTER_AUTH_SECRET must be at least 32 characters');
   const origin = appOrigin();
   return betterAuth({
-    appName: '命理排盘',
+    appName: '知卜',
     baseURL: origin,
     basePath: '/api/auth',
     secret,

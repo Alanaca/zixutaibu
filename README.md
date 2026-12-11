@@ -8,16 +8,13 @@
 
 排盘交给代码，解读交给 AI
 
-[![Release](https://img.shields.io/github/v/release/hhszzzz/taibu?style=flat-square&label=release&color=b5651d)](https://github.com/hhszzzz/taibu/releases)
-[![taibu-mcp](https://img.shields.io/npm/v/taibu-mcp?style=flat-square&label=taibu-mcp)](https://www.npmjs.com/package/taibu-mcp)
-[![taibu-core](https://img.shields.io/npm/v/taibu-core?style=flat-square&label=taibu-core)](https://www.npmjs.com/package/taibu-core)
 [![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=next.js)](https://nextjs.org/)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-17-4169E1?style=flat-square&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
 [![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?style=flat-square&logo=docker&logoColor=white)](docs/manual/Self-Hosting.md)
 
 **中文** | [English](README.en.md)
 
-[在线体验](https://mingai.fun) · [更新日志](CHANGELOG.md) · [自托管](docs/manual/Self-Hosting.md) · [MCP 手册](docs/manual/MCP-Server-Manual.md) · [报告问题](https://github.com/hhszzzz/taibu/issues)
+[更新日志](CHANGELOG.md) · [自托管](docs/manual/Self-Hosting.md) · [MCP 手册](docs/manual/MCP-Server-Manual.md)
 
 </div>
 
@@ -88,13 +85,13 @@ Agent 的完整行为与边界见 [Agent 手册](docs/manual/Agent.md)。
   "mcpServers": {
     "taibu": {
       "type": "streamable-http",
-      "url": "https://mcp.mingai.fun/mcp"
+      "url": "https://mcp.zhibu.app/mcp"
     }
   }
 }
 ```
 
-无需 OAuth、API Key 或会话 Header。服务实现 MCP `2026-07-28`，同时接受 2025 年协议的无状态请求。客户端不能自行按需加载工具时，把地址换成 `https://mcp.mingai.fun/mcp/core`：只列 11 个排盘工具，其余工具经 `tool_search` / `tool_call` 使用，给模型看的工具说明约减少六成。
+无需 OAuth、API Key 或会话 Header。服务实现 MCP `2026-07-28`，同时接受 2025 年协议的无状态请求。客户端不能自行按需加载工具时，把地址换成 `https://mcp.zhibu.app/mcp/core`：只列 11 个排盘工具，其余工具经 `tool_search` / `tool_call` 使用，给模型看的工具说明约减少六成。
 
 ### 本地 stdio
 
@@ -175,7 +172,7 @@ console.log(renderToolResult('qimen', result).content[0].text);
 需要 Docker（含 Compose v2）、Node.js 24 与 pnpm 10。
 
 ```bash
-git clone https://github.com/hhszzzz/taibu.git
+git clone https://github.com/Alanaca/zixutaibu.git
 cd taibu
 pnpm install
 pnpm local:update   # 首次：生成配置，构建镜像，启动 db、redis、web、worker、mailpit
@@ -194,7 +191,7 @@ pnpm selfhost down --project taibu-v2   # 停止，保留数据卷
 
 ### 生产部署
 
-生产使用 `deploy/compose.base.yml` + `deploy/compose.prod.yml`，镜像由 CI 发布在 `ghcr.io/hhszzzz/taibu`，主机只拉取不构建：
+生产使用 `deploy/compose.base.yml` + `deploy/compose.prod.yml`，镜像由 CI 发布在 `zhibu-web`，主机只拉取不构建：
 
 ```bash
 # /opt/taibu/source 是仓库，/opt/taibu/env/ 保存 compose.env 与按容器拆分的私有配置
@@ -293,6 +290,6 @@ pnpm verify                       # 完整验收：构建、全部测试、数�
 
 **知卜** · 用 AI 解读命运，用科技传承文化
 
-Made with ❤️ by [hhszzzz](https://github.com/hhszzzz)
+本项目基于开源实现二次开发，遵循 AGPL-3.0 许可；版权声明见仓库 LICENSE。
 
 </div>

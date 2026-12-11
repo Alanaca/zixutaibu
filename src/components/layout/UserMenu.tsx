@@ -3,7 +3,7 @@
 import { createElement, Fragment, useRef, useState } from 'react';
 import { ChevronRight, ChevronsUpDown } from 'lucide-react';
 import { SoundWaveLoader } from '@/components/ui/SoundWaveLoader';
-import { BustIcon, FeedbackIcon, GaugeIcon, GithubIcon, LogoutIcon } from '@/lib/navigation/nav-icons';
+import { BustIcon, GaugeIcon, LogoutIcon } from '@/lib/navigation/nav-icons';
 import { Menu, MenuContent, MenuItem, MenuSeparator, MenuSub, MenuSubContent, MenuSubTrigger, MenuTrigger } from '@/components/ui/Menu';
 import { signOut } from '@/lib/auth';
 import { formatUsd } from '@/lib/billing/money';
@@ -65,8 +65,6 @@ function Avatar({ src, alt, size = 32, round = false }: { src: string | null; al
 // 菜单项 = claude 账户菜单 comfortable 密度：32px / r8 / 14px / 10px 内衬。
 const MENU_ITEM_CLASS = 'flex h-8 items-center gap-2.5 rounded-[8px] px-2.5 text-[14px] text-foreground transition-colors hover:bg-fill-ghost-hover';
 const MENU_ICON_CLASS = 'h-[18px] w-[18px] shrink-0 text-foreground-secondary';
-const PROJECT_REPO_URL = 'https://github.com/hhszzzz/taibu';
-const PROJECT_ISSUES_URL = 'https://docs.qq.com/smartsheet/DS3JSQ0dHTUdrVWFh';
 
 /** Name, optional balance and the menu chevron shared by both trigger appearances. */
 function AccountSummary({ displayName, billingEnabled, balanceLabel, chevronSize }: {
@@ -252,18 +250,6 @@ export function SidebarUserCard({ user, collapsed = false, appearance = 'card' }
                       {createElement(SETTINGS_CENTER_TAB_ICONS.help, { size: 18, className: MENU_ICON_CLASS })}
                       <span>帮助中心</span>
                     </SettingsCenterLink>
-                  )} />
-                  <MenuItem render={(
-                    <a href={PROJECT_REPO_URL} target="_blank" rel="noreferrer" onClick={() => setIsMenuOpen(false)} className={MENU_ITEM_CLASS}>
-                      {createElement(GithubIcon, { size: 18, className: MENU_ICON_CLASS })}
-                      <span>GitHub</span>
-                    </a>
-                  )} />
-                  <MenuItem render={(
-                    <a href={PROJECT_ISSUES_URL} target="_blank" rel="noreferrer" onClick={() => setIsMenuOpen(false)} className={MENU_ITEM_CLASS}>
-                      {createElement(FeedbackIcon, { size: 18, className: MENU_ICON_CLASS })}
-                      <span>报告错误/需求</span>
-                    </a>
                   )} />
                 </MenuSubContent>
               </MenuSub>

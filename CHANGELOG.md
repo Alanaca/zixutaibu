@@ -1,6 +1,6 @@
 # 更新日志
 
-版本号为 `x.y.z`：x 是重大架构变更，y 是功能新增，z 是问题修复。每个版本的镜像发布在 `ghcr.io/hhszzzz/taibu`，部署方法见 [自托管手册](docs/manual/Self-Hosting.md)。
+版本号为 `x.y.z`：x 是重大架构变更，y 是功能新增，z 是问题修复。每个版本的镜像发布在 `zhibu-web`，部署方法见 [自托管手册](docs/manual/Self-Hosting.md)。
 
 ## v1.4.0 · 2026-11-11
 
@@ -45,7 +45,7 @@
 
 - **Agent · 塔罗与梅花**：参数表不再向模型展示服务端固定的 `seed` 与 `seedScope`，避免模型按参数表传入后被拒绝。
 - **评测**：合盘用命盘引用调用时，评分重算前会像正式工具路径一样由服务端重建出生信息；评审请求传输失败自动重试一次。
-- **命理记录**：今日小记与待印证预测按总数分页加载，不再受单页 100 条限制；预测结论改存独立字段，同名标签不会被误判或隐藏。旧结论文字保留为普通标签，需继续追踪的预测可重新设置结论。([90bffe43](https://github.com/hhszzzz/taibu/commit/90bffe43))
+- **命理记录**：今日小记与待印证预测按总数分页加载，不再受单页 100 条限制；预测结论改存独立字段，同名标签不会被误判或隐藏。旧结论文字保留为普通标签，需继续追踪的预测可重新设置结论。([90bffe43](https://github.com/Alanaca/zixutaibu/commit/90bffe43))
 
 ### 维护
 
@@ -59,14 +59,14 @@
 
 ### 新功能
 
-- **chat**: offer the own-model API when no models exist ([1a4c8e4](https://github.com/hhszzzz/taibu/commit/1a4c8e42355f9f5bcf06daf4524ca8872f0df89e))
-- **ui**: add a reusable feature tip ([bb6d90c](https://github.com/hhszzzz/taibu/commit/bb6d90c7659c3df15b6ad152453274dd4c36bc25))
+- **chat**: offer the own-model API when no models exist ([1a4c8e4](https://github.com/Alanaca/zixutaibu/commit/1a4c8e42355f9f5bcf06daf4524ca8872f0df89e))
+- **ui**: add a reusable feature tip ([bb6d90c](https://github.com/Alanaca/zixutaibu/commit/bb6d90c7659c3df15b6ad152453274dd4c36bc25))
 
 ## v1.3.0 · 2026-11-10
 
 ### 新功能与体验
 
-- **Agent · 每用户串行执行**：同一用户同一时间只运行一个 Agent 任务，其余任务保持排队，前一个结束后按创建顺序自动开始；等待回答的任务与已取消的排队任务不占名额。多个用户仍可同时使用不同的 worker，单用户上限可用 `AGENT_USER_CONCURRENCY` 调整（默认 1）。([53f366a](https://github.com/hhszzzz/taibu/commit/53f366aa))
+- **Agent · 每用户串行执行**：同一用户同一时间只运行一个 Agent 任务，其余任务保持排队，前一个结束后按创建顺序自动开始；等待回答的任务与已取消的排队任务不占名额。多个用户仍可同时使用不同的 worker，单用户上限可用 `AGENT_USER_CONCURRENCY` 调整（默认 1）。([53f366a](https://github.com/Alanaca/zixutaibu/commit/53f366aa))
 
 ### 升级须知
 
@@ -76,8 +76,8 @@
 
 ### 修复
 
-- **Agent · 追问超时**：用户超过 5 分钟未回答时，先提醒模型按已有信息继续；模型再次提问仍无人回答，则自动结束任务并发站内通知。提醒在会话里显示为系统分隔线，不冒充用户发言，分叉、分享与导出都会跳过。后台更新不再被等待回答的任务挡住，更新弹窗也只把真正在运行的任务算作中断。([2e8d84d](https://github.com/hhszzzz/taibu/commit/2e8d84d0)) ([5335e6d](https://github.com/hhszzzz/taibu/commit/5335e6de)) ([f825a22](https://github.com/hhszzzz/taibu/commit/f825a22e))
-- **Agent · 出生时辰**：用户跳过、答不上来或超时未回复时辰时，八字类工具只排三柱，不再重复追问；提问时会写明跳过会失去哪些分析，出生时辰方法同步写清这条降级路径。([7e5e856](https://github.com/hhszzzz/taibu/commit/7e5e8567))
+- **Agent · 追问超时**：用户超过 5 分钟未回答时，先提醒模型按已有信息继续；模型再次提问仍无人回答，则自动结束任务并发站内通知。提醒在会话里显示为系统分隔线，不冒充用户发言，分叉、分享与导出都会跳过。后台更新不再被等待回答的任务挡住，更新弹窗也只把真正在运行的任务算作中断。([2e8d84d](https://github.com/Alanaca/zixutaibu/commit/2e8d84d0)) ([5335e6d](https://github.com/Alanaca/zixutaibu/commit/5335e6de)) ([f825a22](https://github.com/Alanaca/zixutaibu/commit/f825a22e))
+- **Agent · 出生时辰**：用户跳过、答不上来或超时未回复时辰时，八字类工具只排三柱，不再重复追问；提问时会写明跳过会失去哪些分析，出生时辰方法同步写清这条降级路径。([7e5e856](https://github.com/Alanaca/zixutaibu/commit/7e5e8567))
 
 ### 升级须知
 
@@ -87,19 +87,19 @@
 
 ### 新功能与体验
 
-- **命理记录 · 页面重做**：首屏是今日干支与小记卡，心情改成下拉并配一周心情条；未到期的预测单独列为「待印证」，到期后可标「已应验 / 未应验」。全部记录改为按年月排列的编年时间线，同一天的小记折成一行，置顶记录留在时间线上方。([c91da93](https://github.com/hhszzzz/taibu/commit/c91da93a))
-- **命理记录 · 详情与查找**：点一条记录打开详情弹窗，显示日期与干支、标签、关联命盘、Agent 来源和修改时间；标签可点筛选，搜索同时匹配标题、正文与标签。往日小记只读，可删除。([c91da93](https://github.com/hhszzzz/taibu/commit/c91da93a))
-- **命理记录 · 紧凑布局**：页头、今日小记卡、待印证与时间线整体收紧；置顶记录改为单行横条，近 7 天小记压成一行并保留当天心情；待印证的结果按钮移到日期前。([8491a1e](https://github.com/hhszzzz/taibu/commit/8491a1e3))
-- **命理记录 · 编辑与详情**：新建 / 编辑记录改成写作页，标题与正文在左，分类、日期与标签在右，支持 Ctrl / ⌘ + Enter 保存；详情弹窗重排状态、日期干支、正文与标签，去掉右侧空栏。([45a7eda](https://github.com/hhszzzz/taibu/commit/45a7edfa))
-- **通知与公告**：桌面侧栏铃铛打开通知面板，通知 / 公告两栏切换，可全部已读、查看更多；通知页同步这套样式，并按今天 / 昨天 / 更早分组。公告不再在打开页面时自动弹出，改为侧栏账户行上方的公告卡（手机端为页头横幅）与阅读弹窗。([b78838d](https://github.com/hhszzzz/taibu/commit/b78838d8))
-- **内置技能与连接器**：设置里只留一张「太卜占术」技能卡（内置 · 官方），写明覆盖的体系与用途；管理员接入的连接器在设置页只读列出。输入框「+」菜单同步显示内置技能与连接器，管理员添加的连接器标为「内置」。([675d877](https://github.com/hhszzzz/taibu/commit/675d877c))
-- **斜杠命令与 Tab 补全**：新增 `/skills`、`/mcp` 两个管理入口；斜杠命令菜单和 @提及菜单都支持按 Tab 选中当前高亮项。([a9c404f](https://github.com/hhszzzz/taibu/commit/a9c404f8))
-- **提及与 Agent 标识**：输入框、已发送消息和编辑态使用同一种提及胶囊；协作成员、未知模型与记录来源统一使用应用内的 Agent 图标。([9733944](https://github.com/hhszzzz/taibu/commit/9733944))
-- **设置**：模块关闭后，设置侧栏直接隐藏对应分类，不再显示带锁的入口；直接打开旧地址会回到「常规」。精简了多模型协作、可视化与个性化的说明文案，并把命盘详细级别的说明移到控件正下方。([9e9b630](https://github.com/hhszzzz/taibu/commit/9e9b630a))
+- **命理记录 · 页面重做**：首屏是今日干支与小记卡，心情改成下拉并配一周心情条；未到期的预测单独列为「待印证」，到期后可标「已应验 / 未应验」。全部记录改为按年月排列的编年时间线，同一天的小记折成一行，置顶记录留在时间线上方。([c91da93](https://github.com/Alanaca/zixutaibu/commit/c91da93a))
+- **命理记录 · 详情与查找**：点一条记录打开详情弹窗，显示日期与干支、标签、关联命盘、Agent 来源和修改时间；标签可点筛选，搜索同时匹配标题、正文与标签。往日小记只读，可删除。([c91da93](https://github.com/Alanaca/zixutaibu/commit/c91da93a))
+- **命理记录 · 紧凑布局**：页头、今日小记卡、待印证与时间线整体收紧；置顶记录改为单行横条，近 7 天小记压成一行并保留当天心情；待印证的结果按钮移到日期前。([8491a1e](https://github.com/Alanaca/zixutaibu/commit/8491a1e3))
+- **命理记录 · 编辑与详情**：新建 / 编辑记录改成写作页，标题与正文在左，分类、日期与标签在右，支持 Ctrl / ⌘ + Enter 保存；详情弹窗重排状态、日期干支、正文与标签，去掉右侧空栏。([45a7eda](https://github.com/Alanaca/zixutaibu/commit/45a7edfa))
+- **通知与公告**：桌面侧栏铃铛打开通知面板，通知 / 公告两栏切换，可全部已读、查看更多；通知页同步这套样式，并按今天 / 昨天 / 更早分组。公告不再在打开页面时自动弹出，改为侧栏账户行上方的公告卡（手机端为页头横幅）与阅读弹窗。([b78838d](https://github.com/Alanaca/zixutaibu/commit/b78838d8))
+- **内置技能与连接器**：设置里只留一张「太卜占术」技能卡（内置 · 官方），写明覆盖的体系与用途；管理员接入的连接器在设置页只读列出。输入框「+」菜单同步显示内置技能与连接器，管理员添加的连接器标为「内置」。([675d877](https://github.com/Alanaca/zixutaibu/commit/675d877c))
+- **斜杠命令与 Tab 补全**：新增 `/skills`、`/mcp` 两个管理入口；斜杠命令菜单和 @提及菜单都支持按 Tab 选中当前高亮项。([a9c404f](https://github.com/Alanaca/zixutaibu/commit/a9c404f8))
+- **提及与 Agent 标识**：输入框、已发送消息和编辑态使用同一种提及胶囊；协作成员、未知模型与记录来源统一使用应用内的 Agent 图标。([9733944](https://github.com/Alanaca/zixutaibu/commit/9733944))
+- **设置**：模块关闭后，设置侧栏直接隐藏对应分类，不再显示带锁的入口；直接打开旧地址会回到「常规」。精简了多模型协作、可视化与个性化的说明文案，并把命盘详细级别的说明移到控件正下方。([9e9b630](https://github.com/Alanaca/zixutaibu/commit/9e9b630a))
 
 ### 修复
 
-- **命理记录**：编辑旧记录不再把未填的日期改成今天；清空正文或日期会保存为空；旧版 life / work 分类按「通用」处理。只有小记没有记录时，时间线仍会列出这些往日小记；详情里的年、月、日三柱统一着色，没有关联资料的记录不再留下可点空行。([45a7eda](https://github.com/hhszzzz/taibu/commit/45a7edfa))
+- **命理记录**：编辑旧记录不再把未填的日期改成今天；清空正文或日期会保存为空；旧版 life / work 分类按「通用」处理。只有小记没有记录时，时间线仍会列出这些往日小记；详情里的年、月、日三柱统一着色，没有关联资料的记录不再留下可点空行。([45a7eda](https://github.com/Alanaca/zixutaibu/commit/45a7edfa))
 
 ### 升级须知
 
@@ -109,26 +109,26 @@
 
 ### 新功能与体验
 
-- **Agent · 盘面高亮跟随详查**：模型调用详查工具（某一年、某一宫、某一爻）时，工作区自动标出它查到的盘位；主任务的每次详查带引用编号，回答里的盘面依据可点开定位。去掉了单独的「定位」步骤，任务调用更少；旧对话里的定位步骤照旧显示。([b3cbb3c](https://github.com/hhszzzz/taibu/commit/b3cbb3c3))
-- **Agent · 指着看**：鼠标指向或键盘聚焦回答里的引用编号时，盘面临时只亮这条依据的位置，移开即恢复；盘面「N 处」清单里指着某一处，盘上也只亮这一处。([57ce43a](https://github.com/hhszzzz/taibu/commit/57ce43a2))
-- **Agent · 引用编号贯穿整个对话**：后续回答可以引用之前轮次查到的来源，编号不重复；较早的回答不会显示之后才出现的编号。([7834d4b](https://github.com/hhszzzz/taibu/commit/7834d4bf)) ([6388dac](https://github.com/hhszzzz/taibu/commit/6388dacf))
-- **Agent · 任务过程**：同一张盘的缩略图只在第一次出现时画，「查看 N 张命盘」按盘计数。([b3cbb3c](https://github.com/hhszzzz/taibu/commit/b3cbb3c3))
-- **定时任务**：需求按原文发送，不再需要 `{{date}}` 一类变量；每日早报不绑定命盘时用设置里的默认命盘，自定义任务不绑定就不带命盘。([425d15e](https://github.com/hhszzzz/taibu/commit/425d15ed)) ([8e5d433](https://github.com/hhszzzz/taibu/commit/8e5d4337))
-- **定时任务 · 页面与编辑**：任务卡片去掉重复信息，点名称直接打开对话，右上角显示已用 / 上限，运行历史改为弹窗。编辑器按「说明 → 重复 / 时间 → 高级」排列：重复新增「工作日」，每月几号、间隔与执行时间（15 分钟一档）都改为下拉；固定间隔从当前时刻起算；高级默认收起，模型默认选上次聊天用过的模型，思考强度可选，联网自动开启，时区取浏览器所在时区。([415b18d](https://github.com/hhszzzz/taibu/commit/415b18d5))
-- **Agent · 任务过程**：过程摘要按工具数统计（如「已调用 1 个工具」）；「查询当前时间」只留在过程里，不再进工作区；展开步骤后，打开工作区的入口就在步骤行右侧。未保存的成果标为「未保存」。([9bcc631](https://github.com/hhszzzz/taibu/commit/9bcc6312))
-- **聊天 · 提及**：输入框与已发送消息使用同一套提及样式——白底、logo 橙字，输入框里另加细描边便于分辨；追问命盘接在草稿同一行；答案下方重复的「参考了 N 个来源」去掉（联网搜索的来源仍按编号列出）。([9bcc631](https://github.com/hhszzzz/taibu/commit/9bcc6312))
-- **界面**：「努力程度」统一改称「思考强度」；二级菜单与主菜单、全部占术浮层与侧栏之间留出间距，弹窗内的下拉不再超出弹窗；浏览器标签统一为「太卜」。([71e3222](https://github.com/hhszzzz/taibu/commit/71e32224)) ([2f46ccf](https://github.com/hhszzzz/taibu/commit/2f46ccfa))
-- **搜索**：可按时间、占术和设置项找到已存的占术记录，更早的记录也能搜到；输入后结果不会被迟到的「最近使用」列表覆盖，方向键逐行移动。([c78f4f9](https://github.com/hhszzzz/taibu/commit/c78f4f90)) ([6979870](https://github.com/hhszzzz/taibu/commit/69798700)) ([cbcafbe](https://github.com/hhszzzz/taibu/commit/cbcafbe9))
-- **提及与引用占术记录**：聊天里可以按记录本身的内容 @ 或引用一条占术记录。([c06507c](https://github.com/hhszzzz/taibu/commit/c06507cc))
-- **Agent 会话入口**：从侧栏、搜索、通知、定时任务、记录等任何入口打开 Agent 会话，都直接进入 Agent 模式。([98219b5](https://github.com/hhszzzz/taibu/commit/98219b59)) ([85f537d](https://github.com/hhszzzz/taibu/commit/85f537da))
-- **侧栏**：置顶与最近对话在各处使用同一份列表。([0967b3a](https://github.com/hhszzzz/taibu/commit/0967b3a3))
+- **Agent · 盘面高亮跟随详查**：模型调用详查工具（某一年、某一宫、某一爻）时，工作区自动标出它查到的盘位；主任务的每次详查带引用编号，回答里的盘面依据可点开定位。去掉了单独的「定位」步骤，任务调用更少；旧对话里的定位步骤照旧显示。([b3cbb3c](https://github.com/Alanaca/zixutaibu/commit/b3cbb3c3))
+- **Agent · 指着看**：鼠标指向或键盘聚焦回答里的引用编号时，盘面临时只亮这条依据的位置，移开即恢复；盘面「N 处」清单里指着某一处，盘上也只亮这一处。([57ce43a](https://github.com/Alanaca/zixutaibu/commit/57ce43a2))
+- **Agent · 引用编号贯穿整个对话**：后续回答可以引用之前轮次查到的来源，编号不重复；较早的回答不会显示之后才出现的编号。([7834d4b](https://github.com/Alanaca/zixutaibu/commit/7834d4bf)) ([6388dac](https://github.com/Alanaca/zixutaibu/commit/6388dacf))
+- **Agent · 任务过程**：同一张盘的缩略图只在第一次出现时画，「查看 N 张命盘」按盘计数。([b3cbb3c](https://github.com/Alanaca/zixutaibu/commit/b3cbb3c3))
+- **定时任务**：需求按原文发送，不再需要 `{{date}}` 一类变量；每日早报不绑定命盘时用设置里的默认命盘，自定义任务不绑定就不带命盘。([425d15e](https://github.com/Alanaca/zixutaibu/commit/425d15ed)) ([8e5d433](https://github.com/Alanaca/zixutaibu/commit/8e5d4337))
+- **定时任务 · 页面与编辑**：任务卡片去掉重复信息，点名称直接打开对话，右上角显示已用 / 上限，运行历史改为弹窗。编辑器按「说明 → 重复 / 时间 → 高级」排列：重复新增「工作日」，每月几号、间隔与执行时间（15 分钟一档）都改为下拉；固定间隔从当前时刻起算；高级默认收起，模型默认选上次聊天用过的模型，思考强度可选，联网自动开启，时区取浏览器所在时区。([415b18d](https://github.com/Alanaca/zixutaibu/commit/415b18d5))
+- **Agent · 任务过程**：过程摘要按工具数统计（如「已调用 1 个工具」）；「查询当前时间」只留在过程里，不再进工作区；展开步骤后，打开工作区的入口就在步骤行右侧。未保存的成果标为「未保存」。([9bcc631](https://github.com/Alanaca/zixutaibu/commit/9bcc6312))
+- **聊天 · 提及**：输入框与已发送消息使用同一套提及样式——白底、logo 橙字，输入框里另加细描边便于分辨；追问命盘接在草稿同一行；答案下方重复的「参考了 N 个来源」去掉（联网搜索的来源仍按编号列出）。([9bcc631](https://github.com/Alanaca/zixutaibu/commit/9bcc6312))
+- **界面**：「努力程度」统一改称「思考强度」；二级菜单与主菜单、全部占术浮层与侧栏之间留出间距，弹窗内的下拉不再超出弹窗；浏览器标签统一为「太卜」。([71e3222](https://github.com/Alanaca/zixutaibu/commit/71e32224)) ([2f46ccf](https://github.com/Alanaca/zixutaibu/commit/2f46ccfa))
+- **搜索**：可按时间、占术和设置项找到已存的占术记录，更早的记录也能搜到；输入后结果不会被迟到的「最近使用」列表覆盖，方向键逐行移动。([c78f4f9](https://github.com/Alanaca/zixutaibu/commit/c78f4f90)) ([6979870](https://github.com/Alanaca/zixutaibu/commit/69798700)) ([cbcafbe](https://github.com/Alanaca/zixutaibu/commit/cbcafbe9))
+- **提及与引用占术记录**：聊天里可以按记录本身的内容 @ 或引用一条占术记录。([c06507c](https://github.com/Alanaca/zixutaibu/commit/c06507cc))
+- **Agent 会话入口**：从侧栏、搜索、通知、定时任务、记录等任何入口打开 Agent 会话，都直接进入 Agent 模式。([98219b5](https://github.com/Alanaca/zixutaibu/commit/98219b59)) ([85f537d](https://github.com/Alanaca/zixutaibu/commit/85f537da))
+- **侧栏**：置顶与最近对话在各处使用同一份列表。([0967b3a](https://github.com/Alanaca/zixutaibu/commit/0967b3a3))
 
 ### 修复
 
-- **工作区**：在新对话里发出草稿时，已打开的工作区不再被关闭。([0ec8835](https://github.com/hhszzzz/taibu/commit/0ec8835c))
-- **菜单**：同一时间只高亮一行，子菜单在父菜单旁边打开。([8d2f611](https://github.com/hhszzzz/taibu/commit/8d2f611a))
-- **下拉框**：选中「未设置」「不指定」这类空值项时显示该项文字，不再显示占位提示。([bc81713](https://github.com/hhszzzz/taibu/commit/bc817131))
-- **用量记录**：成员的用量日志不再显示内部标识。([0364fc8](https://github.com/hhszzzz/taibu/commit/0364fc8d))
+- **工作区**：在新对话里发出草稿时，已打开的工作区不再被关闭。([0ec8835](https://github.com/Alanaca/zixutaibu/commit/0ec8835c))
+- **菜单**：同一时间只高亮一行，子菜单在父菜单旁边打开。([8d2f611](https://github.com/Alanaca/zixutaibu/commit/8d2f611a))
+- **下拉框**：选中「未设置」「不指定」这类空值项时显示该项文字，不再显示占位提示。([bc81713](https://github.com/Alanaca/zixutaibu/commit/bc817131))
+- **用量记录**：成员的用量日志不再显示内部标识。([0364fc8](https://github.com/Alanaca/zixutaibu/commit/0364fc8d))
 
 ### 升级须知
 
@@ -138,20 +138,20 @@
 
 ### 新功能与体验
 
-- **六爻 · 铜钱起卦**：起卦页重做——三枚方孔铜钱逐爻掷出，落下后记单、拆、重、交与 ○/×；右侧六爻自下而上即时成卦，手机可开启摇一摇。([bfb43a6](https://github.com/hhszzzz/taibu/commit/bfb43a6c))
-- **六爻 · 选卦起卦**：可按卦名或上下卦选本卦，在画出的六爻上直接点选动爻；右侧实时显示变卦、宫位与动爻标记。([bfb43a6](https://github.com/hhszzzz/taibu/commit/bfb43a6c))
-- **输入框 · 引用**：回答里的引用从输入框上方的引用条改为像 @提及 一样的内联 chip（图标 + 单行预览），随正文排版、退格整体删除；发送时 chip 从正文剥掉，引用内容仍随消息交给模型。([1fc61d8](https://github.com/hhszzzz/taibu/commit/1fc61d82))
-- **输入框 · 单行布局**：会话里的单行草稿保持一行（+、输入区、发送同排），换行后输入区独占一行、工具与发送在下方；超过最大高度继续输入时，光标自动跟随。([e226089](https://github.com/hhszzzz/taibu/commit/e2260895))
-- **追问建议**：灰色幽灵建议保留到这一轮真正发出为止，中途输入再删空也还在。([3229145](https://github.com/hhszzzz/taibu/commit/3229145a))
-- **会话菜单**：每个对话的菜单新增「复制链接」与「加入知识库」，并去掉菜单图标。([a3a6078](https://github.com/hhszzzz/taibu/commit/a3a60789))
-- **Agent · 推演结果**：大运、合盘、择日、运限、飞星、候选时辰等计算只在任务过程的步骤里展开，不再占用工作区标签与概览行。([75fb9ac](https://github.com/hhszzzz/taibu/commit/75fb9acf))
-- **Agent · 过程收起**：模型开始写正文后，之前的工具调用过程自动收起；任务仍在进行时，最后一段过程保持展开。([71f183c](https://github.com/hhszzzz/taibu/commit/71f183c7))
-- **Agent · 命盘头部**：去掉盘面顶部重复的基础信息；「太卜正在查看」与复制、追问同一行，较长说明收进「N 处」展开区。([fc1dfb7](https://github.com/hhszzzz/taibu/commit/fc1dfb73))
+- **六爻 · 铜钱起卦**：起卦页重做——三枚方孔铜钱逐爻掷出，落下后记单、拆、重、交与 ○/×；右侧六爻自下而上即时成卦，手机可开启摇一摇。([bfb43a6](https://github.com/Alanaca/zixutaibu/commit/bfb43a6c))
+- **六爻 · 选卦起卦**：可按卦名或上下卦选本卦，在画出的六爻上直接点选动爻；右侧实时显示变卦、宫位与动爻标记。([bfb43a6](https://github.com/Alanaca/zixutaibu/commit/bfb43a6c))
+- **输入框 · 引用**：回答里的引用从输入框上方的引用条改为像 @提及 一样的内联 chip（图标 + 单行预览），随正文排版、退格整体删除；发送时 chip 从正文剥掉，引用内容仍随消息交给模型。([1fc61d8](https://github.com/Alanaca/zixutaibu/commit/1fc61d82))
+- **输入框 · 单行布局**：会话里的单行草稿保持一行（+、输入区、发送同排），换行后输入区独占一行、工具与发送在下方；超过最大高度继续输入时，光标自动跟随。([e226089](https://github.com/Alanaca/zixutaibu/commit/e2260895))
+- **追问建议**：灰色幽灵建议保留到这一轮真正发出为止，中途输入再删空也还在。([3229145](https://github.com/Alanaca/zixutaibu/commit/3229145a))
+- **会话菜单**：每个对话的菜单新增「复制链接」与「加入知识库」，并去掉菜单图标。([a3a6078](https://github.com/Alanaca/zixutaibu/commit/a3a60789))
+- **Agent · 推演结果**：大运、合盘、择日、运限、飞星、候选时辰等计算只在任务过程的步骤里展开，不再占用工作区标签与概览行。([75fb9ac](https://github.com/Alanaca/zixutaibu/commit/75fb9acf))
+- **Agent · 过程收起**：模型开始写正文后，之前的工具调用过程自动收起；任务仍在进行时，最后一段过程保持展开。([71f183c](https://github.com/Alanaca/zixutaibu/commit/71f183c7))
+- **Agent · 命盘头部**：去掉盘面顶部重复的基础信息；「太卜正在查看」与复制、追问同一行，较长说明收进「N 处」展开区。([fc1dfb7](https://github.com/Alanaca/zixutaibu/commit/fc1dfb73))
 
 ### 修复
 
-- **紫微**：选中宫位只保留底色、去掉描边，相邻选中宫之间不再出现缝隙与双线。([54d73ac](https://github.com/hhszzzz/taibu/commit/54d73acc))
-- **引用与追问**：发送被余额或任务状态拦下时，草稿里的引用 chip 与追问命盘不再被清掉；删掉引用 chip 后也能继续添加新的引用。([f40d17c](https://github.com/hhszzzz/taibu/commit/f40d17cb))
+- **紫微**：选中宫位只保留底色、去掉描边，相邻选中宫之间不再出现缝隙与双线。([54d73ac](https://github.com/Alanaca/zixutaibu/commit/54d73acc))
+- **引用与追问**：发送被余额或任务状态拦下时，草稿里的引用 chip 与追问命盘不再被清掉；删掉引用 chip 后也能继续添加新的引用。([f40d17c](https://github.com/Alanaca/zixutaibu/commit/f40d17cb))
 
 ### 升级须知
 
@@ -161,31 +161,31 @@
 
 ### 修复
 
-- **chat**: render markdown emphasis next to CJK punctuation ([73bc28d](https://github.com/hhszzzz/taibu/commit/73bc28d388d8394a4817fc7f1f3b74d3ea7ab705))
+- **chat**: render markdown emphasis next to CJK punctuation ([73bc28d](https://github.com/Alanaca/zixutaibu/commit/73bc28d388d8394a4817fc7f1f3b74d3ea7ab705))
 
 ## v1.1.8 · 2026-11-05
 
 ### 新功能与体验
 
-- **输入框**：任务完成后，追问建议以灰色幽灵文字出现在空输入框里——Tab 填入、回车直接发送，开始输入就消失。输入框从第二行起逐行长高，不再一换行就跳到大高度。任务进行中也可以直接输入新内容：发送键分「立即发送」与「结束后续问」，不点按钮时的默认方式在「设置 → Agent → 任务进行中的发送」里选择。([66bfae3](https://github.com/hhszzzz/taibu/commit/66bfae36))
-- **运行状态**：实时状态从输入框上方移到「太卜」名字右侧，显示正在思考（秒数每秒更新）、正在整理回答、正在执行工具或等待协作成员；任务过程条只保留进度与结果摘要。([acc13288](https://github.com/hhszzzz/taibu/commit/acc13288))
-- **提问面板**：改成一次一题的卡片。顶部分段进度可点题跳转，悬停显示该题已答内容；数字键选择或勾选、方向键在选项间移动、回车进入下一题、Esc 收起面板；「其他情况」内联在选项下方，卡片高度跟随题目内容平滑变化。([09bd4d5](https://github.com/hhszzzz/taibu/commit/09bd4d58))([817a2e1](https://github.com/hhszzzz/taibu/commit/817a2e1c))
-- **工作区**：盘面顶部去掉重复的「正在查看」图标，查看位置默认收起、点开才列出；「追问」带文字标签，「保存到命盘」改为「保存 / 已保存」文字按钮。多模型协作按主模型与子模型画成树并使用模型图标。默认宽度收窄到对话区的 42%（上限 560px），关闭时宽度与淡出一起收拢。([d2c2b80](https://github.com/hhszzzz/taibu/commit/d2c2b809))
-- **任务清单**：对话里的任务进度行可以就地展开完整清单，不再跳到工作区。([acc13288](https://github.com/hhszzzz/taibu/commit/acc13288))
+- **输入框**：任务完成后，追问建议以灰色幽灵文字出现在空输入框里——Tab 填入、回车直接发送，开始输入就消失。输入框从第二行起逐行长高，不再一换行就跳到大高度。任务进行中也可以直接输入新内容：发送键分「立即发送」与「结束后续问」，不点按钮时的默认方式在「设置 → Agent → 任务进行中的发送」里选择。([66bfae3](https://github.com/Alanaca/zixutaibu/commit/66bfae36))
+- **运行状态**：实时状态从输入框上方移到「太卜」名字右侧，显示正在思考（秒数每秒更新）、正在整理回答、正在执行工具或等待协作成员；任务过程条只保留进度与结果摘要。([acc13288](https://github.com/Alanaca/zixutaibu/commit/acc13288))
+- **提问面板**：改成一次一题的卡片。顶部分段进度可点题跳转，悬停显示该题已答内容；数字键选择或勾选、方向键在选项间移动、回车进入下一题、Esc 收起面板；「其他情况」内联在选项下方，卡片高度跟随题目内容平滑变化。([09bd4d5](https://github.com/Alanaca/zixutaibu/commit/09bd4d58))([817a2e1](https://github.com/Alanaca/zixutaibu/commit/817a2e1c))
+- **工作区**：盘面顶部去掉重复的「正在查看」图标，查看位置默认收起、点开才列出；「追问」带文字标签，「保存到命盘」改为「保存 / 已保存」文字按钮。多模型协作按主模型与子模型画成树并使用模型图标。默认宽度收窄到对话区的 42%（上限 560px），关闭时宽度与淡出一起收拢。([d2c2b80](https://github.com/Alanaca/zixutaibu/commit/d2c2b809))
+- **任务清单**：对话里的任务进度行可以就地展开完整清单，不再跳到工作区。([acc13288](https://github.com/Alanaca/zixutaibu/commit/acc13288))
 
 ### 修复
 
-- **记录混在一起**：侧栏在任何页面都按当前对话方式过滤，从设置返回太卜后 Agent 与普通对话不再合并；本地过滤已经藏掉已加载的会话时不再显示「查看更多」。([181fea2](https://github.com/hhszzzz/taibu/commit/181fea28))
-- **失败调用**：失败的工具调用只在任务过程条里留一条记录，不再进入工作区的档案、详情、记忆与协作视图，失败步骤也不会自动展开。([acc13288](https://github.com/hhszzzz/taibu/commit/acc13288))([6d36785](https://github.com/hhszzzz/taibu/commit/6d367859))
-- **多问题**：模型一次问多道题时，问题列表完整保留，工作区的提问记录能列出全部题目与作答。([acc13288](https://github.com/hhszzzz/taibu/commit/acc13288))
-- **Markdown 标记**：模型把 `##标题`、`1.内容`、`-列表` 与中文连写时补上空格，围栏代码块不受影响。([b62c7f3](https://github.com/hhszzzz/taibu/commit/b62c7f31))
-- **Agent 设置**：保存记忆开关时带上完整的聊天偏好，不再把「任务进行中的发送」等其它偏好重置为默认值。([66bfae3](https://github.com/hhszzzz/taibu/commit/66bfae36))
+- **记录混在一起**：侧栏在任何页面都按当前对话方式过滤，从设置返回太卜后 Agent 与普通对话不再合并；本地过滤已经藏掉已加载的会话时不再显示「查看更多」。([181fea2](https://github.com/Alanaca/zixutaibu/commit/181fea28))
+- **失败调用**：失败的工具调用只在任务过程条里留一条记录，不再进入工作区的档案、详情、记忆与协作视图，失败步骤也不会自动展开。([acc13288](https://github.com/Alanaca/zixutaibu/commit/acc13288))([6d36785](https://github.com/Alanaca/zixutaibu/commit/6d367859))
+- **多问题**：模型一次问多道题时，问题列表完整保留，工作区的提问记录能列出全部题目与作答。([acc13288](https://github.com/Alanaca/zixutaibu/commit/acc13288))
+- **Markdown 标记**：模型把 `##标题`、`1.内容`、`-列表` 与中文连写时补上空格，围栏代码块不受影响。([b62c7f3](https://github.com/Alanaca/zixutaibu/commit/b62c7f31))
+- **Agent 设置**：保存记忆开关时带上完整的聊天偏好，不再把「任务进行中的发送」等其它偏好重置为默认值。([66bfae3](https://github.com/Alanaca/zixutaibu/commit/66bfae36))
 
 ### 调整
 
-- **五行配色**：八字五行在图表、对话与命盘里统一使用工作区那套五行色。([664c75f](https://github.com/hhszzzz/taibu/commit/664c75f6))
-- **详情层级**：详查步骤的参数说明不再写「含口径」，改为「完整」「更多」。([acc13288](https://github.com/hhszzzz/taibu/commit/acc13288))
-- **提示与文案**：去掉任务进行中输入框下方的「后台执行中，关闭页面也会继续」，「补充到当前任务」改为「立即发送」。([66bfae3](https://github.com/hhszzzz/taibu/commit/66bfae36))
+- **五行配色**：八字五行在图表、对话与命盘里统一使用工作区那套五行色。([664c75f](https://github.com/Alanaca/zixutaibu/commit/664c75f6))
+- **详情层级**：详查步骤的参数说明不再写「含口径」，改为「完整」「更多」。([acc13288](https://github.com/Alanaca/zixutaibu/commit/acc13288))
+- **提示与文案**：去掉任务进行中输入框下方的「后台执行中，关闭页面也会继续」，「补充到当前任务」改为「立即发送」。([66bfae3](https://github.com/Alanaca/zixutaibu/commit/66bfae36))
 
 ### 升级须知
 
@@ -195,25 +195,25 @@
 
 ### 新功能与体验
 
-- **自定义模型连接**：连接编辑器改为按模型 ID 排列，每个模型分别显示用途与图片输入；Key 显示当前掩码，留空即不改动；模型列表与能力按连接缓存，重复打开不再重新请求。([d78a4f3](https://github.com/hhszzzz/taibu/commit/d78a4f34))
-- **@ 菜单顺序**：侧栏置顶的命盘与占术排在 @ 菜单最前面，其余收进「更多」，不再按子类分组。([62489fb](https://github.com/hhszzzz/taibu/commit/62489fbe))
+- **自定义模型连接**：连接编辑器改为按模型 ID 排列，每个模型分别显示用途与图片输入；Key 显示当前掩码，留空即不改动；模型列表与能力按连接缓存，重复打开不再重新请求。([d78a4f3](https://github.com/Alanaca/zixutaibu/commit/d78a4f34))
+- **@ 菜单顺序**：侧栏置顶的命盘与占术排在 @ 菜单最前面，其余收进「更多」，不再按子类分组。([62489fb](https://github.com/Alanaca/zixutaibu/commit/62489fbe))
 
 ### 修复
 
-- **自带模型思考等级**：切换到自己添加的模型时按其默认思考等级运行，不再沿用上一个模型的设置；手动选过等级后保持所选，切走再切回才恢复默认。管理员关闭计划/代码模式后，输入框不再显示对应入口。([381f519](https://github.com/hhszzzz/taibu/commit/381f5198))
+- **自带模型思考等级**：切换到自己添加的模型时按其默认思考等级运行，不再沿用上一个模型的设置；手动选过等级后保持所选，切走再切回才恢复默认。管理员关闭计划/代码模式后，输入框不再显示对应入口。([381f519](https://github.com/Alanaca/zixutaibu/commit/381f5198))
 
 ### 调整
 
-- **分析方式**：普通对话不再提供「盲派」「周公解梦」两种分析风格。盲派回到 Agent 方法，用户点名流派时加载；解梦成为无需排盘的方法，说到梦境就会自动加载，不再自动附带默认八字盘与今日运势。([b1bdefc](https://github.com/hhszzzz/taibu/commit/b1bdefc7))
-- **普通对话提示词**：取消按 @ 到的命盘自动切换的多套「人格」提示词，改为统一的对话底座（角色 + 解读通则）。通则与 Agent、MCP 共用同一来源，新增「条件不足不硬断」「不做恐吓性判定、重大现实决策提示寻求专业意见」等条目；Agent 不注入该底座，解读规则仍由方法卡提供。([c789011](https://github.com/hhszzzz/taibu/commit/c7890119))
-- **Agent 时间**：Agent 的消息不再带「发送时间」，涉及今天、今年、流年与占当下时调用 `current_time` 工具；普通对话没有工具，仍以消息时间为准。系统提示词在任何入口都不再包含时间。([c789011](https://github.com/hhszzzz/taibu/commit/c7890119))
-- **输入框面板**：斜杠面板与 @ 菜单使用同一套样式与选中态；移除「选择分析方法」命令与面板，方法由 Agent 按任务自动加载。([454807f](https://github.com/hhszzzz/taibu/commit/454807f3))
+- **分析方式**：普通对话不再提供「盲派」「周公解梦」两种分析风格。盲派回到 Agent 方法，用户点名流派时加载；解梦成为无需排盘的方法，说到梦境就会自动加载，不再自动附带默认八字盘与今日运势。([b1bdefc](https://github.com/Alanaca/zixutaibu/commit/b1bdefc7))
+- **普通对话提示词**：取消按 @ 到的命盘自动切换的多套「人格」提示词，改为统一的对话底座（角色 + 解读通则）。通则与 Agent、MCP 共用同一来源，新增「条件不足不硬断」「不做恐吓性判定、重大现实决策提示寻求专业意见」等条目；Agent 不注入该底座，解读规则仍由方法卡提供。([c789011](https://github.com/Alanaca/zixutaibu/commit/c7890119))
+- **Agent 时间**：Agent 的消息不再带「发送时间」，涉及今天、今年、流年与占当下时调用 `current_time` 工具；普通对话没有工具，仍以消息时间为准。系统提示词在任何入口都不再包含时间。([c789011](https://github.com/Alanaca/zixutaibu/commit/c7890119))
+- **输入框面板**：斜杠面板与 @ 菜单使用同一套样式与选中态；移除「选择分析方法」命令与面板，方法由 Agent 按任务自动加载。([454807f](https://github.com/Alanaca/zixutaibu/commit/454807f3))
 
 ### 重构
 
-- **Agent 运行时**：提示词片段改为具名常量，命盘来源文本按需格式化；token 估算按模型家族取权重，超长字母/数字串按子词计；MCP、Skills 与连接器共用的扩展策略、归属校验和数量配额从 MCP 模块移出，收进统一的扩展层；评测辅助函数与提示词选项一并整理。([9428655](https://github.com/hhszzzz/taibu/commit/9428655e))([3071d87](https://github.com/hhszzzz/taibu/commit/3071d872))([52ab7b5](https://github.com/hhszzzz/taibu/commit/52ab7b5e))
-- **对话与模型调用**：普通对话的请求构造、启动失败处理和结束规则改为发送、编辑、重新生成共用；各模型调用变体共用请求准备（来源解析、系统提示词与消息构建）；人格层与分析方式开关按下述「调整」移除。([7a58648](https://github.com/hhszzzz/taibu/commit/7a586488))([8988b7d](https://github.com/hhszzzz/taibu/commit/8988b7d2))
-- **非 Agent 与对话模块**：把重复的日期格式化、鉴权上下文与特性开关、错误响应、事务类型、队列与邮件创建、模型来源与 BYOK、历史摘要与恢复、社区作者资料、后台设置存储、路由守卫等收敛到共享模块；删除无引用组件与死导出，合并部署锚点、CI 版本检查与脚本参数解析。正常流程下的界面与接口不变。([整理范围](https://github.com/hhszzzz/taibu/compare/8988b7d2...711cf9f5))
+- **Agent 运行时**：提示词片段改为具名常量，命盘来源文本按需格式化；token 估算按模型家族取权重，超长字母/数字串按子词计；MCP、Skills 与连接器共用的扩展策略、归属校验和数量配额从 MCP 模块移出，收进统一的扩展层；评测辅助函数与提示词选项一并整理。([9428655](https://github.com/Alanaca/zixutaibu/commit/9428655e))([3071d87](https://github.com/Alanaca/zixutaibu/commit/3071d872))([52ab7b5](https://github.com/Alanaca/zixutaibu/commit/52ab7b5e))
+- **对话与模型调用**：普通对话的请求构造、启动失败处理和结束规则改为发送、编辑、重新生成共用；各模型调用变体共用请求准备（来源解析、系统提示词与消息构建）；人格层与分析方式开关按下述「调整」移除。([7a58648](https://github.com/Alanaca/zixutaibu/commit/7a586488))([8988b7d](https://github.com/Alanaca/zixutaibu/commit/8988b7d2))
+- **非 Agent 与对话模块**：把重复的日期格式化、鉴权上下文与特性开关、错误响应、事务类型、队列与邮件创建、模型来源与 BYOK、历史摘要与恢复、社区作者资料、后台设置存储、路由守卫等收敛到共享模块；删除无引用组件与死导出，合并部署锚点、CI 版本检查与脚本参数解析。正常流程下的界面与接口不变。([整理范围](https://github.com/Alanaca/zixutaibu/compare/8988b7d2...711cf9f5))
 - **边界对齐**：无效日期的历史记录不再显示 `Invalid Date`，年度报告在功能用量全为零时不再显示「最常用功能」；节气计算改为一次取表，结果与逐月遍历一致。
 
 ### 升级须知
@@ -224,14 +224,14 @@
 
 ### 修复
 
-- **工具失败**：同一对话的后续提问会继续提供前一个任务加载过的低频工具，不再出现「工具不可用」。模型直接调用尚未加载的低频工具时，这次调用会先加载该工具、再让模型重新调用，不再报错；回答里只显示真正执行的那一步。低频工具的正常用法仍是先用 `tool_search` 检索再调用，编造的工具名与协作成员没有被授予的工具照旧拒绝。这是线上反复出现的工具失败的两个来源。([83a4eb4](https://github.com/hhszzzz/taibu/commit/83a4eb4d))
+- **工具失败**：同一对话的后续提问会继续提供前一个任务加载过的低频工具，不再出现「工具不可用」。模型直接调用尚未加载的低频工具时，这次调用会先加载该工具、再让模型重新调用，不再报错；回答里只显示真正执行的那一步。低频工具的正常用法仍是先用 `tool_search` 检索再调用，编造的工具名与协作成员没有被授予的工具照旧拒绝。这是线上反复出现的工具失败的两个来源。([83a4eb4](https://github.com/Alanaca/zixutaibu/commit/83a4eb4d))
 
 ### 调整
 
-- **模型超时**：单次模型请求改为「连续 5 分钟没有返回数据」才中止，与 Pi 的默认一致，另设 30 分钟总上限；持续输出但较慢的模型不再被总时长切断。这是 11-03 线上 7 次失败的原因（全部来自同一用户的自带模型）。([9cd870d](https://github.com/hhszzzz/taibu/commit/9cd870d4))
-- **崩溃恢复**：某一步连续 5 次让 worker 意外中断时，工具调用以错误结果结束，模型据此继续回答，不再让整个任务失败；模型请求进行中 worker 崩溃时，这次请求按失败计入原有的两次重试，不会在接管后原样重发，重试用完后任务以失败结束并提示重新发起。([d305a32](https://github.com/hhszzzz/taibu/commit/d305a32f))
-- **运行指标**：管理后台「日志 → Agent 任务 → 性能」中的「挂起」改为「中断」，统计 Pi 因崩溃结束的步骤。([50fa428](https://github.com/hhszzzz/taibu/commit/50fa4280))
-- **Agent 运行时**：升级到 Pi Durable 1.5.0，工具参数改用官方 JSON Schema 校验，模型看到的参数说明不变。([d305a32](https://github.com/hhszzzz/taibu/commit/d305a32f))
+- **模型超时**：单次模型请求改为「连续 5 分钟没有返回数据」才中止，与 Pi 的默认一致，另设 30 分钟总上限；持续输出但较慢的模型不再被总时长切断。这是 11-03 线上 7 次失败的原因（全部来自同一用户的自带模型）。([9cd870d](https://github.com/Alanaca/zixutaibu/commit/9cd870d4))
+- **崩溃恢复**：某一步连续 5 次让 worker 意外中断时，工具调用以错误结果结束，模型据此继续回答，不再让整个任务失败；模型请求进行中 worker 崩溃时，这次请求按失败计入原有的两次重试，不会在接管后原样重发，重试用完后任务以失败结束并提示重新发起。([d305a32](https://github.com/Alanaca/zixutaibu/commit/d305a32f))
+- **运行指标**：管理后台「日志 → Agent 任务 → 性能」中的「挂起」改为「中断」，统计 Pi 因崩溃结束的步骤。([50fa428](https://github.com/Alanaca/zixutaibu/commit/50fa4280))
+- **Agent 运行时**：升级到 Pi Durable 1.5.0，工具参数改用官方 JSON Schema 校验，模型看到的参数说明不变。([d305a32](https://github.com/Alanaca/zixutaibu/commit/d305a32f))
 
 ### 升级须知
 
@@ -241,23 +241,23 @@
 
 ### 新功能与体验
 
-- **出生时间**：时间输入框不再被中文输入法打断，数字可以直接键入；保留精确时间输入，同时恢复子、丑、寅、卯等十二时辰下拉，选中后显示单个时辰字。小时与分钟分别校验，越界时用 Toast 说明范围，空值显示 `08:30` 作为输入提示。([7a56cd1](https://github.com/hhszzzz/taibu/commit/7a56cd11422189e9a6a1ead7a8b93b29a8021a80))
-- **Beta 功能弹窗**：空对话页改为弹窗卡片，左侧列出 Agent、多模型协作、长期记忆、技能、连接器、定时任务、钱包与用量日志，右侧给出说明、三条能力点和直达入口。被管理员关闭的功能不会出现在列表里；Agent 整体不可用时，Agent 相关条目才会隐藏。只有「不再显示」会永久关闭，Esc、遮罩与关闭按钮只收起本次。([39494c1a](https://github.com/hhszzzz/taibu/commit/39494c1adb4b0bd65cde6018304bbf4241277b58))
-- **思考过程**：普通对话的思考改为与 Agent 一致：默认只显示折叠的状态行，展开后是带框的思考正文；去掉多余的分隔线，并收紧与回答之间的间距。([db8686d](https://github.com/hhszzzz/taibu/commit/db8686dff4223735b0b07a6d4f4806191ca3377d))
-- **运行模式管理**：管理员「功能开关 → Agent 工具范围」新增「计划模式」。关闭「代码模式」或「计划模式」后，输入框不再提供该选项，已保存的开关会自动失效；新建任务与运行中的工具调用都会被服务端拒绝。([d525f19](https://github.com/hhszzzz/taibu/commit/d525f19b9644880c1f617b345cfc938abd300938))
+- **出生时间**：时间输入框不再被中文输入法打断，数字可以直接键入；保留精确时间输入，同时恢复子、丑、寅、卯等十二时辰下拉，选中后显示单个时辰字。小时与分钟分别校验，越界时用 Toast 说明范围，空值显示 `08:30` 作为输入提示。([7a56cd1](https://github.com/Alanaca/zixutaibu/commit/7a56cd11422189e9a6a1ead7a8b93b29a8021a80))
+- **Beta 功能弹窗**：空对话页改为弹窗卡片，左侧列出 Agent、多模型协作、长期记忆、技能、连接器、定时任务、钱包与用量日志，右侧给出说明、三条能力点和直达入口。被管理员关闭的功能不会出现在列表里；Agent 整体不可用时，Agent 相关条目才会隐藏。只有「不再显示」会永久关闭，Esc、遮罩与关闭按钮只收起本次。([39494c1a](https://github.com/Alanaca/zixutaibu/commit/39494c1adb4b0bd65cde6018304bbf4241277b58))
+- **思考过程**：普通对话的思考改为与 Agent 一致：默认只显示折叠的状态行，展开后是带框的思考正文；去掉多余的分隔线，并收紧与回答之间的间距。([db8686d](https://github.com/Alanaca/zixutaibu/commit/db8686dff4223735b0b07a6d4f4806191ca3377d))
+- **运行模式管理**：管理员「功能开关 → Agent 工具范围」新增「计划模式」。关闭「代码模式」或「计划模式」后，输入框不再提供该选项，已保存的开关会自动失效；新建任务与运行中的工具调用都会被服务端拒绝。([d525f19](https://github.com/Alanaca/zixutaibu/commit/d525f19b9644880c1f617b345cfc938abd300938))
 
 ### 修复
 
-- **图表渲染**：模型返回的五行能量、大运趋势等图表如果字段形状与模板不同，不再显示不完整；渲染器兼容数组式五行、简化的大运数据，历史图表也能正常展示。([84052bc](https://github.com/hhszzzz/taibu/commit/84052bc8e0844ab944d74beb7064457cd728f0ac))
-- **Agent 通知**：修正数据库监听通道名未加引号导致的 PostgreSQL 语法错误，Agent 事件订阅不再反复报错。([7f7d70a](https://github.com/hhszzzz/taibu/commit/7f7d70a86762b7862207cae7b1b874bda501bbba))
-- **输入框菜单**：普通对话的「+」菜单只保留可直接使用的项目，技能与连接器只在 Agent 对话中显示，避免点选后才发现不可用。([a0aa982](https://github.com/hhszzzz/taibu/commit/a0aa982b564723cbbcfe269eb23a190c824ff71c))
-- **图表兜底**：图表只在类型与核心字段齐全时才渲染；未知类型、字段缺失或渲染出错时，正文位置显示一行「图表暂不可用，文字解读仍保留」并提示一次，不再出现半张图或原始源码。五行图不再从最旺、最弱的五行推断喜用神与忌神，模型没给出时显示「未判定」。([d59dc0bf](https://github.com/hhszzzz/taibu/commit/d59dc0bfbda77a2a9a6a3d0b9b47ad5eb657a8d8))
-- **计划模式关闭**：管理员关闭计划模式时，正在等待批准的任务不再把用户的「批准」当作通过；受计划审批保护的工具保持禁止，任务整理已完成的研究后收尾，不再反复催促提交计划，工作区显示「计划模式已关闭」。([66c90136](https://github.com/hhszzzz/taibu/commit/66c90136d2c69e8536918da8558109582afbb184))
-- **侧栏入口**：侧栏改为按功能开关 ID 过滤，关闭「定时任务」后入口会立即消失（此前 `scheduled` 与 `schedules` 不一致，入口一直保留）。([cdad8503](https://github.com/hhszzzz/taibu/commit/cdad850317ccd170b157f8b3bab24c16c795a676))
+- **图表渲染**：模型返回的五行能量、大运趋势等图表如果字段形状与模板不同，不再显示不完整；渲染器兼容数组式五行、简化的大运数据，历史图表也能正常展示。([84052bc](https://github.com/Alanaca/zixutaibu/commit/84052bc8e0844ab944d74beb7064457cd728f0ac))
+- **Agent 通知**：修正数据库监听通道名未加引号导致的 PostgreSQL 语法错误，Agent 事件订阅不再反复报错。([7f7d70a](https://github.com/Alanaca/zixutaibu/commit/7f7d70a86762b7862207cae7b1b874bda501bbba))
+- **输入框菜单**：普通对话的「+」菜单只保留可直接使用的项目，技能与连接器只在 Agent 对话中显示，避免点选后才发现不可用。([a0aa982](https://github.com/Alanaca/zixutaibu/commit/a0aa982b564723cbbcfe269eb23a190c824ff71c))
+- **图表兜底**：图表只在类型与核心字段齐全时才渲染；未知类型、字段缺失或渲染出错时，正文位置显示一行「图表暂不可用，文字解读仍保留」并提示一次，不再出现半张图或原始源码。五行图不再从最旺、最弱的五行推断喜用神与忌神，模型没给出时显示「未判定」。([d59dc0bf](https://github.com/Alanaca/zixutaibu/commit/d59dc0bfbda77a2a9a6a3d0b9b47ad5eb657a8d8))
+- **计划模式关闭**：管理员关闭计划模式时，正在等待批准的任务不再把用户的「批准」当作通过；受计划审批保护的工具保持禁止，任务整理已完成的研究后收尾，不再反复催促提交计划，工作区显示「计划模式已关闭」。([66c90136](https://github.com/Alanaca/zixutaibu/commit/66c90136d2c69e8536918da8558109582afbb184))
+- **侧栏入口**：侧栏改为按功能开关 ID 过滤，关闭「定时任务」后入口会立即消失（此前 `scheduled` 与 `schedules` 不一致，入口一直保留）。([cdad8503](https://github.com/Alanaca/zixutaibu/commit/cdad850317ccd170b157f8b3bab24c16c795a676))
 
 ### 调整
 
-- **图表输出**：默认不再要求模型生成图表，八字命盘、解梦和提及命盘都不会自动附带图表；可视化偏好暂时只影响文字分析中的关注维度。历史消息里的图表照常显示，设置页会说明当前状态。([84052bc](https://github.com/hhszzzz/taibu/commit/84052bc8e0844ab944d74beb7064457cd728f0ac))
+- **图表输出**：默认不再要求模型生成图表，八字命盘、解梦和提及命盘都不会自动附带图表；可视化偏好暂时只影响文字分析中的关注维度。历史消息里的图表照常显示，设置页会说明当前状态。([84052bc](https://github.com/Alanaca/zixutaibu/commit/84052bc8e0844ab944d74beb7064457cd728f0ac))
 
 ### 升级须知
 
@@ -267,21 +267,21 @@
 
 ### 新功能与体验
 
-- **出生信息**：八字与紫微的年月日和时间可以直接输入，并使用匹配建议；出生地点改为省、市、区内联选择。农历日期使用「廿一」等中文日名，切换公历与农历时转换到同一个真实日期，未填写时辰也不会再报错。([321f679](https://github.com/hhszzzz/taibu/commit/321f67934b584ad8af103f73c674c69f67667785))
-- **时区与时间**：定时任务和出生时间共用统一的时区处理；遇到夏令时造成的重复或不存在时间，会直接显示对应说明。([31b2572](https://github.com/hhszzzz/taibu/commit/31b2572127c64c33644fc16585f2c9d29de384e7))
-- **塔罗**：结果页会逐张自动翻开牌面，加入完整的翻转效果与纯白牌背，并补齐「力量」牌图片；牌阵与出生日期控件更紧凑，操作时不会挤动其他内容。([538a41d](https://github.com/hhszzzz/taibu/commit/538a41d79141a1acb4621a6eb2bd80085a35d132))
+- **出生信息**：八字与紫微的年月日和时间可以直接输入，并使用匹配建议；出生地点改为省、市、区内联选择。农历日期使用「廿一」等中文日名，切换公历与农历时转换到同一个真实日期，未填写时辰也不会再报错。([321f679](https://github.com/Alanaca/zixutaibu/commit/321f67934b584ad8af103f73c674c69f67667785))
+- **时区与时间**：定时任务和出生时间共用统一的时区处理；遇到夏令时造成的重复或不存在时间，会直接显示对应说明。([31b2572](https://github.com/Alanaca/zixutaibu/commit/31b2572127c64c33644fc16585f2c9d29de384e7))
+- **塔罗**：结果页会逐张自动翻开牌面，加入完整的翻转效果与纯白牌背，并补齐「力量」牌图片；牌阵与出生日期控件更紧凑，操作时不会挤动其他内容。([538a41d](https://github.com/Alanaca/zixutaibu/commit/538a41d79141a1acb4621a6eb2bd80085a35d132))
 
 ### 修复
 
-- **对话引用**：之前消息中 @ 的命盘会继续携带到后续追问，并缓存已解析的内容；命盘新增、修改或删除时会及时更新，不会因发送「继续」而丢失上下文。([0c4369a](https://github.com/hhszzzz/taibu/commit/0c4369ab6f97807dc9117819c767d569ef0d1864))
-- **对话显示**：模型只返回推理或空内容时会显示明确错误，不再留下空白回答；同时修复用户消息气泡过窄导致的异常换行。([d5c15f2](https://github.com/hhszzzz/taibu/commit/d5c15f2ab738e8474b7932ef247d353353291e4c))
-- **四柱反推**：关闭候选时间后可以重新打开，反推失败会显示原因，确定时间后也会保留结果，不再出现无法继续排盘的情况。([5b271d1](https://github.com/hhszzzz/taibu/commit/5b271d16d8513c0de841c37fcabf8002a5235bab))
-- **Toast 提示**：多条提示以真实卡片重叠，悬停或键盘聚焦时展开；连续新增与超限退场可以同时进行，卡片间隙不会引发展开、收起来回闪烁。([e478787](https://github.com/hhszzzz/taibu/commit/e47878793698589a8b8038d664b35c5e3a07fb1c))
-- **界面操作**：统一结果页「问太卜」与相邻按钮的尺寸，以及各排盘错误页的重试和返回按钮。([b87e1d1](https://github.com/hhszzzz/taibu/commit/b87e1d1b9153eacf32e64f1ffaba7d0810254bb6))
+- **对话引用**：之前消息中 @ 的命盘会继续携带到后续追问，并缓存已解析的内容；命盘新增、修改或删除时会及时更新，不会因发送「继续」而丢失上下文。([0c4369a](https://github.com/Alanaca/zixutaibu/commit/0c4369ab6f97807dc9117819c767d569ef0d1864))
+- **对话显示**：模型只返回推理或空内容时会显示明确错误，不再留下空白回答；同时修复用户消息气泡过窄导致的异常换行。([d5c15f2](https://github.com/Alanaca/zixutaibu/commit/d5c15f2ab738e8474b7932ef247d353353291e4c))
+- **四柱反推**：关闭候选时间后可以重新打开，反推失败会显示原因，确定时间后也会保留结果，不再出现无法继续排盘的情况。([5b271d1](https://github.com/Alanaca/zixutaibu/commit/5b271d16d8513c0de841c37fcabf8002a5235bab))
+- **Toast 提示**：多条提示以真实卡片重叠，悬停或键盘聚焦时展开；连续新增与超限退场可以同时进行，卡片间隙不会引发展开、收起来回闪烁。([e478787](https://github.com/Alanaca/zixutaibu/commit/e47878793698589a8b8038d664b35c5e3a07fb1c))
+- **界面操作**：统一结果页「问太卜」与相邻按钮的尺寸，以及各排盘错误页的重试和返回按钮。([b87e1d1](https://github.com/Alanaca/zixutaibu/commit/b87e1d1b9153eacf32e64f1ffaba7d0810254bb6))
 
 ### 调整
 
-- 长命盘与引用内容不再受固定的 4000 token 提示词份额限制，可用长度由模型上下文窗口及输出、历史消息的预留空间决定。([738dee4](https://github.com/hhszzzz/taibu/commit/738dee4ecad0b350615cf5729d4b2d2549cd196c))
+- 长命盘与引用内容不再受固定的 4000 token 提示词份额限制，可用长度由模型上下文窗口及输出、历史消息的预留空间决定。([738dee4](https://github.com/Alanaca/zixutaibu/commit/738dee4ecad0b350615cf5729d4b2d2549cd196c))
 
 ### 升级须知
 
@@ -291,7 +291,7 @@
 
 ### 修复
 
-- 塔罗与六爻记录可以正常保存，并可以再次带入「问太卜」：`cards` 与 `changed_lines` 是 `jsonb` 列，此前按 PostgreSQL 数组写入导致保存失败。([ab8bf2b](https://github.com/hhszzzz/taibu/commit/ab8bf2b1a45556274cb91b7a76fdc4944428cf65))
+- 塔罗与六爻记录可以正常保存，并可以再次带入「问太卜」：`cards` 与 `changed_lines` 是 `jsonb` 列，此前按 PostgreSQL 数组写入导致保存失败。([ab8bf2b](https://github.com/Alanaca/zixutaibu/commit/ab8bf2b1a45556274cb91b7a76fdc4944428cf65))
 
 ### 升级须知
 
@@ -301,7 +301,7 @@
 
 ### 修复
 
-- 知识库检索开关现在可以正常保存：关闭或启用知识库时不再提示「保存知识库失败」。([fefc260](https://github.com/hhszzzz/taibu/commit/fefc260656599d187e31c168ba029de0ce84e697))
+- 知识库检索开关现在可以正常保存：关闭或启用知识库时不再提示「保存知识库失败」。([fefc260](https://github.com/Alanaca/zixutaibu/commit/fefc260656599d187e31c168ba029de0ce84e697))
 
 ### 升级须知
 
@@ -311,7 +311,7 @@
 
 ### 修复
 
-- 后台「一键更新」完成后，部署日志不再停留在「进行中」，会正常记录成功或失败与完整日志。([b70112e](https://github.com/hhszzzz/taibu/commit/b70112ea2e6babf23e1c46043b40732c2ba5e25a))
+- 后台「一键更新」完成后，部署日志不再停留在「进行中」，会正常记录成功或失败与完整日志。([b70112e](https://github.com/Alanaca/zixutaibu/commit/b70112ea2e6babf23e1c46043b40732c2ba5e25a))
 
 ### 升级须知
 
@@ -323,7 +323,7 @@
 
 ### 新功能
 
-- **模型连接**：在「设置 → 自定义模型」添加 OpenAI 兼容或 Anthropic Messages 连接，每个连接下可放多个模型，并分别标为对话或生图。「测试连接」只检查地址是否连通，不需要先填 Key；只有加上或去掉 `/v1` 才能连通时可一键改用该地址。点「获取模型」读取服务商的模型列表，之后直接在模型 ID 的下拉列表里选中，上下文、识图与努力程度档位按 models.dev 自动填写。每个对话模型可单独测试，模型不接受努力程度参数时默认改为「模型默认」。([b544148](https://github.com/hhszzzz/taibu/commit/b544148e0737c2e188154e561120ecd026f6ad7b))
+- **模型连接**：在「设置 → 自定义模型」添加 OpenAI 兼容或 Anthropic Messages 连接，每个连接下可放多个模型，并分别标为对话或生图。「测试连接」只检查地址是否连通，不需要先填 Key；只有加上或去掉 `/v1` 才能连通时可一键改用该地址。点「获取模型」读取服务商的模型列表，之后直接在模型 ID 的下拉列表里选中，上下文、识图与努力程度档位按 models.dev 自动填写。每个对话模型可单独测试，模型不接受努力程度参数时默认改为「模型默认」。([b544148](https://github.com/Alanaca/zixutaibu/commit/b544148e0737c2e188154e561120ecd026f6ad7b))
 - **Key 保存位置**：Key 默认只保存在当前设备的浏览器里，按账户分开，退出登录时清除。连接打开「保存到本站」后，Key 加密保存在服务器上、只写不回显，请求改由服务器发出，这样的模型也能用于定时任务。
 - **全面接入**：模型菜单在平台模型之后按连接列出自己的模型，显示模型图标，努力程度按模型的档位提供（查不到档位的模型提供全部档位）；识图、生图（新增生图模型选择，Agent 的生图工具同样使用）、多模型协作与定时任务都可以用自己的模型，同一任务里平台模型与自己的模型可以混用、各自结算。当前设备没有 Key 时会提示填写。
 - **错误信息**：自定义模型请求失败时显示 HTTP 状态码、服务商返回的原文和中文建议；浏览器请求因跨域被拒时，建议改为保存到本站。
@@ -332,17 +332,17 @@
 
 ### 修复
 
-- 余额用完时不再锁住输入框：发送时才判断余额并提示充值，草稿保留；免费模型与自己的模型不受余额限制。([8655d74](https://github.com/hhszzzz/taibu/commit/8655d7455b76e219541a27837066c124bc39a9c1))
-- 计费模块关闭后，侧栏、账户菜单、个人页与各处充值入口不再显示余额和钱包。([fe6c625](https://github.com/hhszzzz/taibu/commit/fe6c6257ee2e89396e8c3cc8c011ae9fdeb1cce4))
-- 未登录时，「+」菜单与侧栏照常列出需要账号的条目，点按时提示登录；平台没有可用模型时，模型菜单仍可打开。([1855c0e](https://github.com/hhszzzz/taibu/commit/1855c0e5a8ac28677a8585158b5b8cf8f6965be2))
-- 从各结果页「问太卜」进入对话时会带上本次排盘结果，尚未保存的结果先保存。([6e283f3](https://github.com/hhszzzz/taibu/commit/6e283f3248d772f538d80aa781ff24f9fd6260d3))
-- 自定义模型保存的上下文窗口与输出上限现在会作用到实际请求；API 对超限的请求体返回 413，并限制服务商响应的读取大小。([4ec34ff](https://github.com/hhszzzz/taibu/commit/4ec34ffd), [a370770](https://github.com/hhszzzz/taibu/commit/a370770f))
+- 余额用完时不再锁住输入框：发送时才判断余额并提示充值，草稿保留；免费模型与自己的模型不受余额限制。([8655d74](https://github.com/Alanaca/zixutaibu/commit/8655d7455b76e219541a27837066c124bc39a9c1))
+- 计费模块关闭后，侧栏、账户菜单、个人页与各处充值入口不再显示余额和钱包。([fe6c625](https://github.com/Alanaca/zixutaibu/commit/fe6c6257ee2e89396e8c3cc8c011ae9fdeb1cce4))
+- 未登录时，「+」菜单与侧栏照常列出需要账号的条目，点按时提示登录；平台没有可用模型时，模型菜单仍可打开。([1855c0e](https://github.com/Alanaca/zixutaibu/commit/1855c0e5a8ac28677a8585158b5b8cf8f6965be2))
+- 从各结果页「问太卜」进入对话时会带上本次排盘结果，尚未保存的结果先保存。([6e283f3](https://github.com/Alanaca/zixutaibu/commit/6e283f3248d772f538d80aa781ff24f9fd6260d3))
+- 自定义模型保存的上下文窗口与输出上限现在会作用到实际请求；API 对超限的请求体返回 413，并限制服务商响应的读取大小。([4ec34ff](https://github.com/Alanaca/zixutaibu/commit/4ec34ffd), [a370770](https://github.com/Alanaca/zixutaibu/commit/a370770f))
 
 ### 调整
 
 - 用量日志与钱包分开控制：关闭「钱包」后用量日志仍可查看，由新增的「用量日志」开关单独控制；账户菜单在钱包关闭时保留用量日志入口。
-- 每日运势页的「问问这一天」改为「问太卜」，在对话里回答当天的宜忌。([b822b1b](https://github.com/hhszzzz/taibu/commit/b822b1bd2ee122a9d26040046e9841848582f9fc))
-- 八字结果页去掉重复的 AI 对话入口。([4c810e4](https://github.com/hhszzzz/taibu/commit/4c810e4645132cbdafdca5e1f84c95ae34569939))
+- 每日运势页的「问问这一天」改为「问太卜」，在对话里回答当天的宜忌。([b822b1b](https://github.com/Alanaca/zixutaibu/commit/b822b1bd2ee122a9d26040046e9841848582f9fc))
+- 八字结果页去掉重复的 AI 对话入口。([4c810e4](https://github.com/Alanaca/zixutaibu/commit/4c810e4645132cbdafdca5e1f84c95ae34569939))
 
 ### 升级须知
 
@@ -354,8 +354,8 @@
 
 ### 修复
 
-- 版本号只对管理员显示：侧栏品牌旁的版本标签与「设置 › 帮助」页脚的版本链接，此前对访客和普通用户也可见。版本号仍包含在前端资源里，这项修复只调整界面显示。([f9e7a31](https://github.com/hhszzzz/taibu/commit/f9e7a3183de0d9c456835e591202f2b77bd872d3))
-- 新克隆的仓库首次执行 `pnpm local:update` 不再因为缺少 `.taibu-local` 目录而失败。([639ccf8](https://github.com/hhszzzz/taibu/commit/639ccf864c72551952adb90850151f1e756c5664))
+- 版本号只对管理员显示：侧栏品牌旁的版本标签与「设置 › 帮助」页脚的版本链接，此前对访客和普通用户也可见。版本号仍包含在前端资源里，这项修复只调整界面显示。([f9e7a31](https://github.com/Alanaca/zixutaibu/commit/f9e7a3183de0d9c456835e591202f2b77bd872d3))
+- 新克隆的仓库首次执行 `pnpm local:update` 不再因为缺少 `.taibu-local` 目录而失败。([639ccf8](https://github.com/Alanaca/zixutaibu/commit/639ccf864c72551952adb90850151f1e756c5664))
 
 ### 升级须知
 
@@ -416,7 +416,7 @@
 
 - 服务：`db`、`redis`、`db-setup`、`db-init`、`web`、`worker`、`backup`。生产主机可以由本栈的 Caddy 接管 80/443，也可以复用宿主已有的 Caddy（`EDGE_MODE=host`）。
 - 数据库：`database/` 保存当前 SQL。`db:init` 先执行编号迁移（账本记录校验和），再自动补齐缺失的表、列与约束，并收敛函数、视图、策略、触发器、索引与权限。RLS 配合 `ScopedDb`，应用角色本身没有任何权限。
-- 发布：`pnpm release` 生成版本提交与标签；推送标签后 CI 构建 `ghcr.io/hhszzzz/taibu` 镜像并创建 GitHub Release。主机执行 `deploy/deploy.sh <tag>`，带预检备份、一次性初始化、健康检查与失败回退。
+- 发布：`pnpm release` 生成版本提交与标签；推送标签后 CI 构建 `zhibu-web` 镜像并创建 GitHub Release。主机执行 `deploy/deploy.sh <tag>`，带预检备份、一次性初始化、健康检查与失败回退。
 - 备份：每小时备份 PostgreSQL 与文件卷，可选同步到 restic 异地仓库；`restore-check` 在临时库里验证备份能否恢复。
 - 邮件：任意 SMTP 中转，内置 Brevo、Resend、腾讯云与自建 Postfix 预设。
 

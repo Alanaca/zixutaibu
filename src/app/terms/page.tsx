@@ -87,7 +87,7 @@ const TERMS_OF_SERVICE: LegalDocumentContent = {
             id: 'contact',
             title: '联系我们',
             paragraphs: ['如果您对本服务条款有任何疑问，欢迎随时联系我们。'],
-            email: 'support@mingai.fun',
+            email: process.env.NEXT_PUBLIC_SUPPORT_EMAIL || 'wangsixu7@gmail.com',
         },
     ],
 };

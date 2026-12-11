@@ -27,7 +27,7 @@ export async function GET(request: NextRequest) {
         };
 
         const json = JSON.stringify(exportData, null, 2);
-        const filename = `mingai-records-${now.toISOString().split('T')[0]}.json`;
+        const filename = `zhibu-records-${now.toISOString().split('T')[0]}.json`;
 
         return new NextResponse(json, {
             headers: {

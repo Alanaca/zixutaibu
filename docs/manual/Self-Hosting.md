@@ -167,7 +167,7 @@ SMTP_FROM=<已验证发信域名下的地址>
 EMAIL_PROVIDER=brevo
 SMTP_USER=1234567@smtp-brevo.com
 SMTP_PASS=<生成的 SMTP 密钥>
-SMTP_FROM=命理排盘 <noreply@mingai.fun>
+SMTP_FROM="知卜 <noreply@你的域名>"
 ```
 
 `SMTP_FROM` 用 `显示名 <地址>` 的形式，收件人看到的是「命理排盘」而不是 `noreply`。只写地址也能发信，但多数邮件客户端会把 `noreply` 直接显示成发件人名称。
@@ -178,7 +178,7 @@ SMTP_FROM=命理排盘 <noreply@mingai.fun>
 
 Brevo 用的是共享 IP，此时**不需要改 SPF**：发信信封的 Return-Path 落在 Brevo 自己的域名（`smtp-relay.sendinblue.com`）上，SPF 由 Brevo 那边通过；DMARC 对齐靠你自己域名的 DKIM 签名。只有开通独立 IP 才需要把 Brevo 加进 SPF。
 
-在 Brevo 的 **Senders, Domains & Dedicated IPs → Domains** 里添加 `mingai.fun`，点 **Authenticate this email domain**，它会给出三条记录：
+在 Brevo 的 **Senders, Domains & Dedicated IPs → Domains** 里添加你的发信域名，点 **Authenticate this email domain**，它会给出三条记录：
 
 | 记录 | 用途 |
 |---|---|
@@ -218,11 +218,11 @@ git push origin master v1.1.0
 
 首个版本 `v1.0.0` 与主版本的更新说明是手写的概要段落，格式与要求见 [文档与发布规范](../engineering/documentation.md#6-更新日志与发布说明)。
 
-推送 `v*` 标签后，`.github/workflows/release.yml` 先确认标签与 `package.json` 的版本一致，再构建 `linux/amd64` 镜像并推送为 `ghcr.io/hhszzzz/taibu:<标签>`，正式版本同时更新 `latest`。镜像的 OCI 标签与索引注解写明标题、带版本号和更新说明链接的描述、源码仓库、许可证与本手册地址，GHCR 包页面据此显示描述并关联仓库。镜像推送成功后，工作流用该版本的 CHANGELOG 段落、拉取命令和镜像摘要创建 GitHub Release，预发布版本标为 Pre-release。
+推送 `v*` 标签后，`.github/workflows/release.yml` 先确认标签与 `package.json` 的版本一致，再构建 `linux/amd64` 镜像并推送为 `zhibu-web:<标签>`，正式版本同时更新 `latest`。镜像的 OCI 标签与索引注解写明标题、带版本号和更新说明链接的描述、源码仓库、许可证与本手册地址，GHCR 包页面据此显示描述并关联仓库。镜像推送成功后，工作流用该版本的 CHANGELOG 段落、拉取命令和镜像摘要创建 GitHub Release，预发布版本标为 Pre-release。
 
 更新说明来自 Conventional Commits：`feat`、`fix`、`perf`、`refactor`、`docs` 各成一栏，`chore`、`build`、`ci` 归入维护，`test`、`style` 不写入。带 `!` 或 `BREAKING CHANGE:` 脚注的提交排在最前面的「升级须知」；需要手动执行 SQL、重新填写配置的变更必须这样标记，并把完整步骤写进提交说明。
 
-其他架构的主机在 Actions 页面手动运行 release 工作流，填写已有标签并选择架构，得到 `v1.0.0-arm64` 这样的镜像，不会移动正式标签和 `latest`。部署时 `compose.env` 的 `TAIBU_IMAGE` 指向 `ghcr.io/hhszzzz/taibu`，再执行 `deploy/deploy.sh <标签>`。
+其他架构的主机在 Actions 页面手动运行 release 工作流，填写已有标签并选择架构，得到 `v1.0.0-arm64` 这样的镜像，不会移动正式标签和 `latest`。部署时 `compose.env` 的 `TAIBU_IMAGE` 指向 `zhibu-web`，再执行 `deploy/deploy.sh <标签>`。
 
 ## 生产部署与备份
 

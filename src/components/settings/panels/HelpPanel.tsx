@@ -9,7 +9,7 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import Link from 'next/link';
-import { ChevronDown, Github, Mail } from 'lucide-react';
+import { ChevronDown, Mail } from 'lucide-react';
 import { useCurrentUserProfile } from '@/lib/hooks/useCurrentUserProfile';
 import { useFeatureToggles } from '@/lib/hooks/useFeatureToggles';
 
@@ -48,9 +48,9 @@ const FAQ_LIST: FAQItem[] = [
   },
 ];
 
-const SUPPORT_EMAIL = 'support@mingai.fun';
+/** 支持邮箱从构建期环境变量注入（NEXT_PUBLIC_SUPPORT_EMAIL），未配置时不显示邮件入口。 */
+const SUPPORT_EMAIL = process.env.NEXT_PUBLIC_SUPPORT_EMAIL ?? 'wangsixu7@gmail.com';
 const APP_VERSION = process.env.NEXT_PUBLIC_APP_VERSION;
-const PROJECT_REPO_URL = 'https://github.com/hhszzzz/taibu';
 const CONTACT_LINK = 'inline-flex h-10 min-w-0 items-center gap-2 rounded-xl border border-border-hover px-3.5 text-sm text-foreground transition-colors duration-150 hover:bg-background-secondary';
 const FOOTER_LINK = 'text-foreground-secondary underline decoration-border-hover underline-offset-4 transition-colors duration-150 hover:text-foreground';
 
@@ -105,17 +105,17 @@ export default function HelpPanel() {
         </div>
         <div className="settings-section-body">
           <div className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-5">
-            <p className="text-pretty text-sm leading-relaxed text-foreground">没有找到答案？可以发邮件，或在 GitHub 仓库提 Issue。</p>
-            <div className="flex flex-wrap gap-2">
-              <a href={`mailto:${SUPPORT_EMAIL}`} className={CONTACT_LINK}>
-                <Mail aria-hidden="true" className="h-4 w-4 flex-shrink-0 text-foreground-secondary" />
-                <span className="truncate">{SUPPORT_EMAIL}</span>
-              </a>
-              <a href={PROJECT_REPO_URL} target="_blank" rel="noreferrer" className={CONTACT_LINK}>
-                <Github aria-hidden="true" className="h-4 w-4 flex-shrink-0 text-foreground-secondary" />
-                <span className="truncate">github.com/hhszzzz/taibu</span>
-              </a>
-            </div>
+            <p className="text-pretty text-sm leading-relaxed text-foreground">
+              {SUPPORT_EMAIL ? '没有找到答案？可以发邮件联系我们。' : '没有找到答案？可以联系站长反馈。'}
+            </p>
+            {SUPPORT_EMAIL ? (
+              <div className="flex flex-wrap gap-2">
+                <a href={`mailto:${SUPPORT_EMAIL}`} className={CONTACT_LINK}>
+                  <Mail aria-hidden="true" className="h-4 w-4 flex-shrink-0 text-foreground-secondary" />
+                  <span className="truncate">{SUPPORT_EMAIL}</span>
+                </a>
+              </div>
+            ) : null}
           </div>
         </div>
       </section>
@@ -124,9 +124,7 @@ export default function HelpPanel() {
         <Link href="/privacy" className={FOOTER_LINK}>隐私政策</Link>
         <Link href="/terms" className={FOOTER_LINK}>服务条款</Link>
         {isAdmin && APP_VERSION && (
-          <a href={`${PROJECT_REPO_URL}/releases`} target="_blank" rel="noreferrer" className={FOOTER_LINK} aria-label={`版本 ${APP_VERSION}，查看更新记录`}>
-            v{APP_VERSION}
-          </a>
+          <span className="text-foreground-tertiary" aria-label={`版本 ${APP_VERSION}`}>v{APP_VERSION}</span>
         )}
       </footer>
     </div>

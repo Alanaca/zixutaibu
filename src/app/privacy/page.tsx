@@ -78,7 +78,7 @@ const PRIVACY_POLICY: LegalDocumentContent = {
             id: 'contact',
             title: '联系我们',
             paragraphs: ['如果您对本隐私政策有任何疑问、意见或建议，欢迎随时联系我们。'],
-            email: 'support@mingai.fun',
+            email: process.env.NEXT_PUBLIC_SUPPORT_EMAIL || 'wangsixu7@gmail.com',
         },
     ],
 };
