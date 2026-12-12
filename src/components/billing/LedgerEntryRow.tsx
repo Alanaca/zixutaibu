@@ -32,11 +32,11 @@ export function LedgerAmount({ micros, signed = true }: { micros: number; signed
 export function LedgerModel({ entry, size = 12 }: { entry: Pick<LedgerEntryView, 'modelKey' | 'modelLabel'>; size?: number }) {
     if (!entry.modelKey) return null;
     return entry.modelLabel ? (
-        <span className="inline-flex min-w-0 max-w-full items-center gap-1" title={entry.modelKey}>
+        <span className="inline-flex min-w-0 max-w-full items-center gap-1" title={entry.modelLabel.name}>
             <ModelIcon icon={entry.modelLabel.icon} vendor={entry.modelLabel.vendor} size={size} />
             <span className="truncate">{entry.modelLabel.name}</span>
         </span>
-    ) : <span className="max-w-full truncate font-mono">{entry.modelKey}</span>;
+    ) : <span className="max-w-full truncate text-foreground-tertiary">未知模型</span>;
 }
 
 export function LedgerEntryRow({ entry, onOpen, meta }: { entry: LedgerEntryView; onOpen: (entry: LedgerEntryView) => void; meta?: ReactNode }) {

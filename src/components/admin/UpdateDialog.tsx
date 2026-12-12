@@ -143,7 +143,7 @@ export function UpdateDialog({ versionInfo, onClose, onIgnore }: UpdateDialogPro
           <section>
             <h3 className="mb-1 font-medium text-foreground">已删除的旧数据</h3>
             <p className="text-foreground-secondary">
-              旧积分、会员、每日签到与激活码的数据会在首次升级时删除，无法恢复。
+              旧灵签、会员、每日签到与激活码的数据会在首次升级时删除，无法恢复。
             </p>
           </section>
           <section>

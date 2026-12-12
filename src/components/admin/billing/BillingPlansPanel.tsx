@@ -120,7 +120,7 @@ function PlanEditor({ plan, onClose, onSaved }: { plan: SubscriptionPlanView | n
                                     options={SUBSCRIPTION_WINDOWS.filter(period => period === limit.period || !draft.limits.some(item => item.period === period))
                                         .map(period => ({ value: period, label: SUBSCRIPTION_WINDOW_LABELS[period] }))}
                                     className="w-40" />
-                                <Input aria-label={`第 ${index + 1} 个额度金额`} inputMode="decimal" placeholder="积分"
+                                <Input aria-label={`第 ${index + 1} 个额度金额`} inputMode="decimal" placeholder="灵签"
                                     value={limit.allowanceCredits}
                                     onChange={event => set({ limits: draft.limits.map((item, at) => at === index ? { ...item, allowanceCredits: event.target.value.trim() } : item) })} />
                                 {draft.limits.length > 1 ? (

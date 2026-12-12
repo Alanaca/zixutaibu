@@ -338,11 +338,11 @@ export async function adminSearchUsers(request: NextRequest) {
     const admin = await administrator(request);
     if (admin instanceof Response) return admin;
     const email = request.nextUrl.searchParams.get('email')?.trim() ?? '';
-    if (!email) return jsonError('请输入邮箱', 400);
     if (email.length > 254) return jsonError('邮箱过长', 400);
+    // 空查询列出最近的账号，管理员不必先知道邮箱才看得到人。
     try {
         const db = systemDb();
-        const found = await db.rpc('admin_find_users_by_email', { p_query: email, p_limit: 20 });
+        const found = await db.rpc('admin_find_users_by_email', { p_query: email, p_limit: email ? 20 : 100 });
         const ids = found.map(row => row.user_id);
         const [wallets, profiles] = ids.length ? await Promise.all([
             db.tx((trx) => trx.selectFrom('billing_accounts').select(['user_id', 'balance_micros']).where('user_id', 'in', ids).execute()),

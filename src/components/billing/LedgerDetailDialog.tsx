@@ -78,12 +78,11 @@ export function LedgerDetailDialog({ entry, admin = false, onClose, onModel, onU
                 <DetailRow label="金额"><LedgerAmount {...ledgerAmount(entry)} /></DetailRow>
                 <DetailRow label="时间">{formatBillingSecond(entry.createdAt)}</DetailRow>
                 {entry.source ? <DetailRow label="来源">{billingSourceLabel(entry.source)}</DetailRow> : null}
-                {entry.modelKey ? <DetailRow label="模型" copy={entry.modelKey}
+                {entry.modelKey ? <DetailRow label="模型" copy={entry.modelLabel?.name ?? '未知模型'}
                     action={onModel ? <Button variant="ghost" size="xs" onClick={() => onModel(entry.modelKey as string)}>只看这个模型</Button> : null}>
                     <span className="inline-flex flex-wrap items-center gap-x-1.5">
                         {entry.modelLabel ? <ModelIcon icon={entry.modelLabel.icon} vendor={entry.modelLabel.vendor} size={14} /> : null}
-                        {entry.modelLabel ? <span>{entry.modelLabel.name}</span> : null}
-                        <span className="font-mono text-foreground-tertiary">{entry.modelKey}</span>
+                        {entry.modelLabel ? <span>{entry.modelLabel.name}</span> : <span className="text-foreground-tertiary">未知模型</span>}
                     </span>
                 </DetailRow> : null}
                 {admin && entry.userId ? <DetailRow label="用户" copy={entry.userEmail ?? entry.userId}

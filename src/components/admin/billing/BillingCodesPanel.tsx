@@ -88,7 +88,7 @@ function Generator({ plans, onCreated }: { plans: SubscriptionPlanView[]; onCrea
                 <div className="flex flex-wrap items-end gap-3">
                     {kind === 'balance' ? (
                         <label className="settings-field">
-                            <span>积分</span>
+                            <span>灵签</span>
                             <Input inputMode="decimal" value={amount} onChange={event => setAmount(event.target.value.trim())} placeholder="3,000" className="w-32" size="sm" />
                         </label>
                     ) : (

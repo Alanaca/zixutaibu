@@ -74,7 +74,7 @@ function BalanceCard({ summary, onDeductOrder }: { summary: BillingSummary; onDe
                 ))}
             </div>
             <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-                <p className="text-[13px] leading-relaxed text-foreground-secondary">免费模型记为 0 积分；自带 API Key 的自定义模型同样记一条日志，不扣费。</p>
+                <p className="text-[13px] leading-relaxed text-foreground-secondary">免费模型记为 0 灵签，同样记一条日志，不扣费。</p>
                 <SettingsCenterLink tab="usage-log" className="text-[13px] font-medium text-accent hover:underline">查看用量日志</SettingsCenterLink>
             </div>
         </section>
@@ -358,7 +358,7 @@ function BillingContent() {
                                 <Input id="billing-topup-amount" inputMode="decimal" value={amount} onChange={event => setAmount(event.target.value.trim())}
                                     placeholder={`最低 ¥${(settings.minTopupUsd * settings.cnyPerUsd).toFixed(2)}`} aria-invalid={amountError ? true : undefined} className="max-w-xs tabular-nums" />
                                 <p className={`text-[13px] ${amountError ? 'text-danger' : 'text-foreground-secondary'}`}>
-                                    {amountError ?? (amount ? `支付 ¥${Number(amount).toFixed(2)}，到账 ${formatCredits(usdToMicros(Number(amount) / settings.cnyPerUsd))}` : '按积分到账，1 元 ≈ 342 积分')}
+                                    {amountError ?? (amount ? `支付 ¥${Number(amount).toFixed(2)}，到账 ${formatCredits(usdToMicros(Number(amount) / settings.cnyPerUsd))}` : '按灵签到账，1 元 ≈ 342 灵签')}
                                 </p>
                             </div>
                             <div className="flex flex-wrap gap-2">

@@ -73,7 +73,7 @@ export function LedgerFilterBar({ value, onChange, kinds, showUser = false, onRe
             <Select ariaLabel="时间范围" value={draft.range} options={RANGES} onChange={range => set({ range })} className="w-28" />
             <Select ariaLabel="类型" value={draft.kind} options={kindOptions} onChange={kind => set({ kind })} className="w-28" />
             <Select ariaLabel="来源" value={draft.source} options={sourceOptions} onChange={source => set({ source })} className="w-28" />
-            <Input value={draft.model ?? ''} onChange={event => set({ model: event.target.value })} placeholder="模型 ID" aria-label="按模型筛选" className="w-40" size="sm" />
+            <Input value={draft.model ?? ''} onChange={event => set({ model: event.target.value })} placeholder="模型名称" aria-label="按模型筛选" className="w-40" size="sm" />
             <Input value={draft.query} onChange={event => set({ query: event.target.value })} placeholder="搜索说明" aria-label="搜索说明" className="w-44" size="sm" />
             <Button type="submit" variant="secondary" size="sm">查询</Button>
             <Button type="button" variant="ghost" size="sm" onClick={reset}>重置</Button>

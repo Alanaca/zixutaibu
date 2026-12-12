@@ -17,6 +17,9 @@ function buildLinuxDoLoginUrl() {
 }
 
 export function OAuthButtons() {
+    // Linux DO 是上游开源社区的登录方式，本站未接入（无 client id/secret）。
+    // 不渲染按钮，避免用户点击后跳到一个会失败的授权地址。
+    if (!process.env.NEXT_PUBLIC_LINUXDO_ENABLED) return null;
     return (
         <>
             <div className="auth-divider">或</div>

@@ -216,7 +216,7 @@ export function SidebarUserCard({ user, collapsed = false, appearance = 'card' }
                             <span className="text-foreground-secondary">订阅剩余</span>
                             <span className="tabular-nums text-foreground-tertiary">{balance ? formatCredits(balance.subscriptionMicros) : '—'}</span>
                           </div>
-                          <p className="px-1.5 pb-1 pt-1 text-[11px] leading-[1.5] text-foreground-tertiary">平台模型按实际用量计费，先扣订阅额度再扣余额；使用自己的 API 不计费。</p>
+                          <p className="px-1.5 pb-1 pt-1 text-[11px] leading-[1.5] text-foreground-tertiary">平台模型按实际用量计费，先扣订阅额度再扣余额。</p>
                           <div className="mx-1.5 my-1 h-px bg-border" />
                           <MenuItem className="flex w-full items-center justify-between gap-3 px-1.5 py-1.5 text-xs text-foreground-secondary"
                             onClick={() => { setIsMenuOpen(false); openSettingsCenter('billing'); }}>

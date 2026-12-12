@@ -112,7 +112,7 @@ export function LedgerTable({ entries, label, showUser = false, onOpen, onModel,
                             </td>
                             <td className={TD}>
                                 {entry.modelKey ? (
-                                    <Button unstyled type="button" title={onModel ? `只看 ${entry.modelKey}` : entry.modelKey} onClick={() => onModel?.(entry.modelKey as string)}
+                                    <Button unstyled type="button" title={onModel ? `只看 ${entry.modelLabel?.name ?? '该模型'}` : entry.modelLabel?.name ?? '该模型'} onClick={() => onModel?.(entry.modelKey as string)}
                                         className={`inline-flex max-w-[10rem] items-center gap-1.5 rounded-md bg-fill-field px-1.5 py-0.5 text-xs text-foreground ${onModel ? 'hover:text-accent' : ''}`}>
                                         <LedgerModel entry={entry} size={14} />
                                     </Button>

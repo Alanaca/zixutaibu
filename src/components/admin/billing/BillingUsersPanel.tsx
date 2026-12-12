@@ -87,7 +87,7 @@ function UserDetail({ userId, plans, onClose, onChanged }: {
         event.preventDefault();
         const credits = Number(amount);
         if (!amount.trim() || !Number.isFinite(credits) || credits === 0) {
-            showToast('error', '请输入不为 0 的积分数；负数表示扣减');
+            showToast('error', '请输入不为 0 的灵签数；负数表示扣减');
             return;
         }
         setBusy('adjust');
@@ -176,13 +176,13 @@ function UserDetail({ userId, plans, onClose, onChanged }: {
                 <form onSubmit={event => void adjust(event)} className="flex flex-col gap-2">
                     <span className={HEADING}>加减余额</span>
                     <div className="flex flex-wrap gap-2">
-                        <Input inputMode="decimal" value={amount} onChange={event => setAmount(event.target.value.trim())} placeholder="积分，负数为扣减"
-                            aria-label="调整积分" className="w-40 tabular-nums" size="sm" />
+                        <Input inputMode="decimal" value={amount} onChange={event => setAmount(event.target.value.trim())} placeholder="灵签，负数为扣减"
+                            aria-label="调整灵签" className="w-40 tabular-nums" size="sm" />
                         <Input value={note} onChange={event => setNote(event.target.value)} placeholder="说明（可选）" maxLength={200}
                             aria-label="调整说明" className="min-w-0 flex-1" size="sm" />
                         <Button type="submit" size="sm" loading={busy === 'adjust'} disabled={!!busy || !amount}>确定</Button>
                     </div>
-                    <p className="text-xs text-foreground-tertiary">按积分数加减；正数为加，负数为扣。扣减不会让余额低于 0，用户会在用量日志里看到这条调整。</p>
+                    <p className="text-xs text-foreground-tertiary">按灵签数加减；正数为加，负数为扣。扣减不会让余额低于 0，用户会在用量日志里看到这条调整。</p>
                 </form>
                 <form onSubmit={event => void grant(event)} className="flex flex-col gap-2">
                     <span className={HEADING}>赠送套餐</span>
@@ -275,13 +275,14 @@ export function BillingUsersPanel() {
     useEffect(() => {
         let current = true;
         fetchAdminPlans().then(result => { if (current) setPlans(result.plans); }, () => {});
+        // 打开页面就先列出账号，不用先知道邮箱。
+        searchAdminUsers('').then(result => { if (current) setUsers(result.users); }, () => {});
         return () => { current = false; };
     }, []);
 
     const search = async (event: FormEvent<HTMLFormElement>) => {
         event.preventDefault();
         const email = query.trim();
-        if (!email) return;
         setSearching(true);
         try {
             const result = await searchAdminUsers(email);
@@ -302,7 +303,7 @@ export function BillingUsersPanel() {
     return (
         <div className="flex flex-col gap-4">
             <form role="search" onSubmit={event => void search(event)} className="flex items-center gap-1.5">
-                <Input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="用户邮箱（可只输前缀）"
+                <Input type="search" value={query} onChange={event => setQuery(event.target.value)} placeholder="用户邮箱（留空看全部）"
                     aria-label="按邮箱查找用户" className="w-72 max-w-full" />
                 <Button type="submit" variant="secondary" loading={searching} disabled={!query.trim()}>
                     <Search aria-hidden="true" className="h-3.5 w-3.5" />查找

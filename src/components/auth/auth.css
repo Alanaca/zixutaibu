@@ -182,3 +182,11 @@
 .auth-strength-checks li[data-met]::before { display: none; }
 .auth-strength-checks li > svg { width: 14px; height: 14px; flex-shrink: 0; }
 .auth-strength-checks li > svg :is(path, polyline) { stroke-dasharray: 24; animation: motion-check-draw .24s var(--ease-out) both; }
+
+/* 新用户礼：注册页顶部的送积分提示。浅色底 + 细边框，克制不抢焦点。 */
+.auth-gift { display: flex; align-items: flex-start; gap: 10px; padding: 11px 13px; margin-bottom: 18px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent); background: color-mix(in srgb, var(--accent) 5%, transparent); }
+.auth-gift-badge { flex-shrink: 0; margin-top: 1px; padding: 2px 7px; border-radius: 6px; background: var(--accent); color: #fff; font-size: calc(11 / 16 * 1rem); font-weight: 500; line-height: 1.5; letter-spacing: 0.02em; }
+.auth-gift-copy { min-width: 0; }
+.auth-gift-title { margin: 0; font-size: calc(13 / 16 * 1rem); line-height: 1.5; color: var(--foreground); }
+.auth-gift-title strong { color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
+.auth-gift-sub { margin: 2px 0 0; font-size: calc(12 / 16 * 1rem); line-height: 1.5; color: var(--foreground-secondary); }

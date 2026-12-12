@@ -400,7 +400,7 @@ test('chat stream manager handles SSE structured error event without throwing', 
             const stream = new ReadableStream<Uint8Array>({
                 start(controller) {
                     controller.enqueue(encoder.encode('data: {"type":"text-delta","delta":"partial"}\n\n'));
-                    controller.enqueue(encoder.encode('data: {"type":"error","errorText":"积分不足"}\n\n'));
+                    controller.enqueue(encoder.encode('data: {"type":"error","errorText":"灵签不足"}\n\n'));
                     controller.enqueue(encoder.encode('data: [DONE]\n\n'));
                     controller.close();
                 },
@@ -435,7 +435,7 @@ test('chat stream manager handles SSE structured error event without throwing', 
     await waitFor(() => events.some(e => e.type === 'task_failed'));
     const failedEvent = events.find(e => e.type === 'task_failed');
     assert.equal(failedEvent?.errorCode, 'REQUEST_FAILED');
-    assert.equal(failedEvent?.errorMessage, '积分不足');
+    assert.equal(failedEvent?.errorMessage, '灵签不足');
 
     unsubscribe();
 });

@@ -62,6 +62,13 @@ export function RegisterForm({
     const confirmMismatch = Boolean(confirmPassword) && password !== confirmPassword;
     return (
         <>
+            <div className="auth-gift" role="note" aria-label="新用户专享">
+                <span className="auth-gift-badge">新人礼</span>
+                <div className="auth-gift-copy">
+                    <p className="auth-gift-title">注册即得 <strong>2,500 灵签</strong></p>
+                    <p className="auth-gift-sub">可免费体验约 10 次完整解读，先试后付费</p>
+                </div>
+            </div>
             <div className="auth-field">
                 <div className="auth-field-head">
                     <label htmlFor={nicknameId} className="auth-label">昵称</label>

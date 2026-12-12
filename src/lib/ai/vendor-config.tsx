@@ -45,6 +45,11 @@ const vendorIcons: Record<string, VendorIconComponent> = {
     minimax: Minimax,
 };
 
+/** 是否是我们认识的第三方供应商；不是的（如本站自有模型）一律用本站标记，不露上游。 */
+export function isKnownVendor(vendor: string): boolean {
+    return Object.prototype.hasOwnProperty.call(vendorIcons, vendor);
+}
+
 // 认不出供应商的模型用本站的 Agent 标记（∞），与模式切换、Agent 入口同一枚。
 const fallbackIcon = (s = 18) => <AgentIcon size={s} className="text-foreground-secondary" />;
 
